@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SULFUR — демо-казино</title>
+  <title>SULFUR — демо-казино (Crash v4.2)</title>
   <link rel="icon" href="logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +40,19 @@
     }
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+    }
+    :focus-visible {
+      outline: 2px solid #d4f833;
+      outline-offset: 3px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
     body {
       background-color: #0c0e14;
@@ -71,6 +84,324 @@
     .b-subtle {
       border: 1px solid rgba(255, 255, 255, 0.07);
     }
+
+    /* Спокойный интерактив: световой штрих и небольшой подъём без резкого свечения */
+    button {
+      transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease,
+        border-color .2s ease, background-color .2s ease, color .2s ease;
+    }
+    button:active {
+      transform: translateY(1px) scale(.98);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      button:not(:disabled):hover {
+        transform: translateY(-1px);
+        box-shadow: 0 5px 18px rgba(0, 0, 0, .22);
+      }
+      button:not(:disabled):active {
+        transform: translateY(0) scale(.985);
+      }
+      button:disabled {
+        cursor: not-allowed;
+        box-shadow: none !important;
+        filter: saturate(.55);
+      }
+      .side-link {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        transition: background-color .2s ease, color .2s ease, transform .2s ease;
+      }
+      .side-link::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 5px auto 5px 0;
+        width: 3px;
+        border-radius: 0 4px 4px 0;
+        background: #d4f833;
+        transform: scaleY(0);
+        transform-origin: center;
+        transition: transform .2s ease;
+      }
+      .side-link:not(.bg-panel):hover {
+        background: rgba(255,255,255,.055) !important;
+        color: #fff !important;
+        transform: translateX(3px);
+      }
+      .side-link:not(.bg-panel):hover::before,
+      .side-link.bg-panel::before {
+        transform: scaleY(1);
+      }
+      .side-link:hover svg {
+        filter: drop-shadow(0 0 5px currentColor);
+        transform: scale(1.1);
+        transition: transform .2s ease, filter .2s ease;
+      }
+      #sideOrigList button[data-open-orig] {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        transition: background-color .2s ease, color .2s ease, transform .2s ease;
+      }
+      #sideOrigList button[data-open-orig]::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 5px auto 5px 0;
+        width: 3px;
+        border-radius: 0 4px 4px 0;
+        background: #d4f833;
+        transform: scaleY(0);
+        transition: transform .2s ease;
+      }
+      #sideOrigList button[data-open-orig]:hover,
+      #sideOrigList button[data-open-orig].is-active {
+        background: rgba(212,248,51,.09) !important;
+        color: #f4f7e8 !important;
+        transform: translateX(3px);
+      }
+      #sideOrigList button[data-open-orig]:hover::before,
+      #sideOrigList button[data-open-orig].is-active::before {
+        transform: scaleY(1);
+      }
+      #sideOrigList button[data-open-orig].is-active {
+        box-shadow: inset 0 0 0 1px rgba(212,248,51,.11);
+      }
+      #sideOrigList button[data-open-orig]:hover svg {
+        filter: drop-shadow(0 0 5px currentColor);
+        transform: scale(1.12);
+        transition: transform .2s ease, filter .2s ease;
+      }
+      button.bg-sulfur:hover {
+        box-shadow: 0 5px 20px rgba(212,248,51,.22);
+        filter: brightness(1.06);
+      }
+      button.bg-violet:hover {
+        box-shadow: 0 5px 20px rgba(124,92,255,.24);
+        filter: brightness(1.08);
+      }
+      .auth-tab:hover,
+      .cab-tab:hover,
+      .cat-tab:hover,
+      .feed-tab:hover {
+        background-color: rgba(255,255,255,.07);
+      }
+      #authModal form button[type="submit"]:hover,
+      #profileModal form button[type="submit"]:hover,
+      #profileModal form button:not([type]):hover {
+        box-shadow: 0 7px 24px rgba(212,248,51,.18);
+      }
+      #profileModal [data-cab-tab]:not(.bg-surface):hover {
+        color: #fff;
+        background: rgba(255,255,255,.045);
+      }
+      #profileModal [data-avcol]:hover,
+      #profileModal [data-avicon]:hover {
+        transform: translateY(-2px) scale(1.08);
+        box-shadow: 0 0 0 2px rgba(212,248,51,.3), 0 5px 16px rgba(0,0,0,.3);
+      }
+    }
+    /* VIP club visual system */
+    #vipModal > div {
+      border-color: rgba(255,255,255,.09);
+      background: linear-gradient(155deg,#171b25 0%,#10131b 78%);
+      box-shadow: 0 30px 90px rgba(0,0,0,.65),0 0 70px rgba(124,92,255,.08);
+    }
+    #vipModal > div > div:first-of-type {
+      background: linear-gradient(90deg,rgba(124,92,255,.12),transparent 58%),#191d28;
+    }
+    .vip-emblem {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 0 10px rgba(212,248,51,.28));
+    }
+    .vip-current-emblem {
+      width: 32px;
+      height: 32px;
+      flex: 0 0 auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 7px rgba(0,0,0,.38));
+    }
+    .vip-rank-emblem {
+      width: 27px;
+      height: 27px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 3px 8px rgba(0,0,0,.28));
+    }
+    #vipModal [data-vip-progress] {
+      height: 12px;
+      border: 1px solid rgba(255,255,255,.09);
+      background: #0b0d13;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,.5);
+    }
+    #vmBar {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(90deg,#7857ff 0%,#a16cff 48%,#d4f833 100%);
+      box-shadow: 0 0 14px rgba(124,92,255,.35),0 0 20px rgba(212,248,51,.18);
+      transition: width 900ms cubic-bezier(.2,.8,.2,1) !important;
+    }
+    #vmBar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg,transparent 25%,rgba(255,255,255,.5) 50%,transparent 72%);
+      transform: translateX(-100%);
+      animation: vipProgressShine 2.8s ease-in-out infinite;
+    }
+    @keyframes vipProgressShine {
+      55%,100% { transform: translateX(110%); }
+    }
+    #vipTiersList .vip-tier-row {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(255,255,255,.07);
+      background: linear-gradient(110deg,rgba(28,32,44,.95),rgba(20,23,32,.96));
+      transition: border-color .2s ease,transform .2s ease,background .2s ease;
+    }
+    #vipTiersList .vip-tier-row.is-current {
+      border-color: rgba(124,92,255,.55);
+      background: linear-gradient(110deg,rgba(124,92,255,.14),rgba(28,32,44,.96) 58%);
+      box-shadow: inset 3px 0 #d4f833;
+    }
+    #vipTiersList .vip-tier-row:hover { transform: translateX(2px); border-color: rgba(212,248,51,.24); }
+    #vipTiersList .vip-tier-reward {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid rgba(255,255,255,.07);
+      color: #a1a8b8;
+      background: rgba(8,10,15,.48);
+    }
+    #vipTiersList .vip-tier-reward-mark {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #71798a;
+      box-shadow: 0 0 0 3px rgba(113,121,138,.12);
+    }
+    #vipTiersList .vip-tier-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 108px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 10px;
+      background: rgba(8,10,15,.4);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #vmBar { transition: none !important; }
+      #vmBar::after { animation: none; }
+    }
+
+    /* Кабинет: единые поверхности, выразительные иконки и типографика */
+    #profileModal > div {
+      border-color: rgba(255,255,255,.09);
+      background: linear-gradient(155deg, #171b25 0%, #11141c 72%);
+      box-shadow: 0 28px 90px rgba(0,0,0,.62), 0 0 0 1px rgba(212,248,51,.025);
+    }
+    #profileModal > div > div:first-child {
+      background: linear-gradient(90deg, rgba(212,248,51,.055), transparent 55%), #191d28;
+    }
+    #profileModal .cab-tab {
+      position: relative;
+      border-radius: 10px 10px 0 0;
+    }
+    .cab-tab-icon {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+      opacity: .92;
+      transition: transform .18s ease, opacity .18s ease;
+    }
+    .cab-tab:hover .cab-tab-icon,
+    .cab-tab[aria-selected="true"] .cab-tab-icon,
+    [data-dd-tab]:hover .cab-tab-icon {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+    #profileDropdown [data-dd-tab] > span:first-child {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #profileDropdown .cab-tab-icon {
+      width: 17px;
+      height: 17px;
+    }
+    #profileModal .cab-tab[aria-selected="true"] {
+      color: #f8fafc !important;
+      background: rgba(212,248,51,.085);
+      box-shadow: inset 0 -2px #d4f833;
+    }
+    #profileModal #profAvatar {
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(124,92,255,.25), inset 0 1px rgba(255,255,255,.22);
+      outline: 1px solid rgba(255,255,255,.12);
+      outline-offset: 3px;
+    }
+    #profileModal #avatarColors button {
+      width: 22px;
+      height: 22px;
+      border: 2px solid #171b25;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.14);
+    }
+    #profileModal #avatarColors button[aria-pressed="true"] {
+      box-shadow: 0 0 0 2px #f8fafc, 0 0 0 4px rgba(212,248,51,.7);
+    }
+    #profileModal #cabPaneOverview > .grid > div {
+      position: relative;
+      overflow: hidden;
+      min-height: 78px;
+      border-radius: 14px;
+      padding: 15px;
+      background: linear-gradient(145deg, rgba(30,35,48,.92), rgba(15,18,25,.96));
+      border-color: rgba(255,255,255,.075);
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    #profileModal #cabPaneOverview > .grid > div::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(212,248,51,.65), transparent);
+      opacity: .55;
+    }
+    #profileModal #cabPaneOverview > .grid > div:hover {
+      transform: translateY(-2px);
+      border-color: rgba(212,248,51,.2);
+      background: linear-gradient(145deg, rgba(35,41,54,.98), rgba(17,20,28,.98));
+    }
+    #profileModal #cabPaneOverview > .grid > div > div:first-child {
+      letter-spacing: .025em;
+    }
+    #profileModal #profNickForm input,
+    #profileModal input {
+      border-color: rgba(255,255,255,.09);
+      background: #0e1118;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    #profileModal #profNickForm input:focus,
+    #profileModal input:focus {
+      border-color: rgba(212,248,51,.52);
+      box-shadow: 0 0 0 3px rgba(212,248,51,.09);
+    }
+    #profileModal #profToVipBtn {
+      box-shadow: inset 0 1px rgba(255,255,255,.16), 0 6px 18px rgba(124,92,255,.18);
+    }
+    #profileModal #profLogoutBtn {
+      border: 1px solid rgba(244,63,94,.12);
+    }
+    @media (max-width: 520px) {
+      #profileModal > div { max-width: calc(100vw - 20px); }
+      #profileModal > div > div:nth-child(2) { padding-inline: 12px; gap: 2px; }
+      #profileModal .cab-tab { padding-inline: 10px; font-size: 11px; }
+      #profileModal > div > div:nth-child(3) { padding: 16px; }
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -244,8 +575,117 @@
       border: 3px solid #ffffff;
     }
     @keyframes dealIn {
-      from { transform: translate(40px, -30px) scale(0.85); opacity: 0; }
+      from { transform: translate(40px, -30px) scale(0.85) rotate(5deg); opacity: 0; }
       to { transform: none; opacity: 1; }
+    }
+    @keyframes holdemCardDeal {
+      0% { opacity: 0; transform: translate3d(0,-34px,0) rotate(-8deg) scale(.72); filter: blur(3px) brightness(1.8); }
+      55% { opacity: 1; transform: translate3d(0,5px,0) rotate(2deg) scale(1.04); filter: blur(0) brightness(1.08); }
+      78% { transform: translate3d(0,-2px,0) rotate(-.7deg) scale(.99); }
+      100% { opacity: 1; transform: translate3d(0,0,0) rotate(0) scale(1); filter: none; }
+    }
+    @keyframes holdemCardGlow {
+      0%, 100% { box-shadow: 0 10px 18px rgba(0,0,0,.38), 0 0 0 rgba(212,248,51,0); }
+      45% { box-shadow: 0 12px 22px rgba(0,0,0,.38), 0 0 22px rgba(212,248,51,.2); }
+    }
+    /* Texas Hold'em table styling */
+    #gameModal [data-game="holdem"] .th-payout-card {
+      position: relative;
+      padding: 13px 12px;
+      border-radius: 14px;
+      background: linear-gradient(145deg,rgba(28,34,46,.95),rgba(12,15,22,.98));
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: inset 0 1px rgba(255,255,255,.04),0 8px 20px rgba(0,0,0,.16);
+    }
+    #gameModal [data-game="holdem"] .th-payout-card:nth-child(2) {
+      border-color: rgba(124,92,255,.42);
+      background: linear-gradient(145deg,rgba(46,35,76,.5),rgba(15,16,27,.98));
+    }
+    #gameModal [data-game="holdem"] .th-payout-card > div:first-child {
+      margin-bottom: 8px;
+      font-size: 10px;
+      letter-spacing: .02em;
+    }
+    #gameModal [data-game="holdem"] .th-payout-card .text-muted {
+      color: #8993a6;
+    }
+    #gameModal [data-game="holdem"] .th-payout-card .text-sulfur,
+    #gameModal [data-game="holdem"] .th-payout-card .text-emerald {
+      text-shadow: 0 0 10px rgba(212,248,51,.16);
+    }
+    #gameModal [data-game="holdem"] .th-panel-title {
+      padding-bottom: 4px;
+      color: #dce5ef;
+      letter-spacing: .12em;
+    }
+    #gameModal [data-game="holdem"] > :last-child {
+      position: relative;
+      padding: 22px 24px;
+      background: radial-gradient(ellipse at 50% 48%, rgba(32,91,64,.18), transparent 62%), #10151a;
+      overflow: hidden;
+    }
+    #gameModal [data-game="holdem"] > :last-child::before {
+      content: "";
+      position: absolute;
+      inset: 9% 6%;
+      border: 1px solid rgba(90,210,135,.18);
+      border-radius: 48% 48% 42% 42%;
+      box-shadow: inset 0 0 50px rgba(22,123,76,.08), 0 0 40px rgba(22,123,76,.08);
+      pointer-events: none;
+    }
+    #gameModal [data-game="holdem"] > :last-child > * { position: relative; z-index: 1; }
+    #gameModal [data-game="holdem"] #thBoardCards {
+      min-height: 116px;
+      gap: 10px;
+      padding: 10px 14px;
+    }
+    #gameModal [data-game="holdem"] #thPotLbl {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(212,248,51,.1);
+      border: 1px solid rgba(212,248,51,.16);
+    }
+    #gameModal [data-game="holdem"] #thDealerCards,
+    #gameModal [data-game="holdem"] #thPlayerCards {
+      min-height: 112px;
+      gap: 10px;
+    }
+    #gameModal [data-game="holdem"] .pcard {
+      width: 82px;
+      height: 118px;
+      filter: drop-shadow(0 10px 13px rgba(0,0,0,.28));
+      animation: holdemCardDeal .72s cubic-bezier(.18,.82,.24,1) both;
+    }
+    #gameModal [data-game="holdem"] .pcard:nth-child(2) { animation-delay: .13s; }
+    #gameModal [data-game="holdem"] .pcard:nth-child(3) { animation-delay: .26s; }
+    #gameModal [data-game="holdem"] .pcard:nth-child(4) { animation-delay: .39s; }
+    #gameModal [data-game="holdem"] .pcard:nth-child(5) { animation-delay: .52s; }
+    #gameModal [data-game="holdem"] .pcard:nth-child(6) { animation-delay: .65s; }
+    #gameModal [data-game="holdem"] .pcard-face { animation: holdemCardGlow 1.3s ease-out both; }
+    #gameModal [data-game="holdem"] .pcard:nth-child(2) .pcard-face { animation-delay: .13s; }
+    #gameModal [data-game="holdem"] .pcard:nth-child(3) .pcard-face { animation-delay: .26s; }
+    #gameModal [data-game="holdem"] .pcard:nth-child(4) .pcard-face { animation-delay: .39s; }
+    #gameModal [data-game="holdem"] .pcard:nth-child(5) .pcard-face { animation-delay: .52s; }
+    #gameModal [data-game="holdem"] .pcard:nth-child(6) .pcard-face { animation-delay: .65s; }
+    #gameModal [data-game="holdem"] .pcard-face {
+      border-radius: 13px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.38), inset 0 0 0 1px rgba(15,23,42,.1);
+    }
+    #gameModal [data-game="holdem"] .pcard-front {
+      padding: 9px;
+      font-size: 22px;
+      background: linear-gradient(145deg,#fff,#edf1f7);
+    }
+    #gameModal [data-game="holdem"] .pcard-back {
+      border: 3px solid #c4b5fd;
+      background: radial-gradient(circle at center, transparent 0 17%, rgba(212,248,51,.85) 18% 20%, transparent 21%), repeating-linear-gradient(45deg,#4f2bc2 0 7px,#784cff 7px 14px);
+    }
+    #gameModal [data-game="holdem"] .rounded-2xl.bg-gradient-to-b {
+      margin-inline: 8px;
+      padding: 15px 18px;
+      border-color: rgba(69,211,126,.32);
+      background: linear-gradient(145deg,rgba(16,58,42,.78),rgba(8,25,23,.92));
+      box-shadow: 0 12px 32px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.05);
     }
 
     /* Mines tiles */
@@ -315,12 +755,175 @@
       transition: transform 4.1s cubic-bezier(0.12, 0.78, 0.12, 1);
     }
 
-    /* Crash grid background */
+    /* Crash: SULFUR Reference-Inspired Stage */
+    #gameModal [data-game="crash"] > :last-child {
+      background: radial-gradient(ellipse at 55% 42%, rgba(124, 92, 255, 0.14), transparent 62%), #0c0a17;
+    }
     .crash-grid {
+      position: relative;
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 74% 24%, rgba(212, 248, 51, 0.11), transparent 26%),
+        radial-gradient(ellipse at 52% 62%, rgba(124, 92, 255, 0.24), transparent 58%),
+        linear-gradient(180deg, #130f26 0%, #0e0b1d 55%, #090814 100%);
+      border: 1px solid rgba(124, 92, 255, 0.28);
+      box-shadow: inset 0 0 80px rgba(4, 3, 10, 0.72), 0 18px 48px rgba(0, 0, 0, 0.36);
+    }
+    .crash-grid::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.45;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 48px 42px;
+        radial-gradient(1.5px 1.5px at 14% 22%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1.2px 1.2px at 31% 14%, rgba(212,248,51,0.55), transparent),
+        radial-gradient(1.8px 1.8px at 58% 18%, rgba(196,181,253,0.7), transparent),
+        radial-gradient(1.2px 1.2px at 84% 34%, rgba(255,255,255,0.55), transparent),
+        radial-gradient(1.5px 1.5px at 24% 48%, rgba(196,181,253,0.45), transparent),
+        radial-gradient(1.2px 1.2px at 68% 46%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(1.6px 1.6px at 42% 33%, rgba(212,248,51,0.45), transparent);
+      animation: crashStarDrift 14s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes crashStarDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-10px, -6px, 0) scale(1.03); }
+    }
+    .crash-top-hist {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(10, 8, 20, 0.68);
+      backdrop-filter: blur(8px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .crash-top-hist::-webkit-scrollbar { display: none; }
+    .cr-hist-chip {
+      flex: 0 0 auto;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cr-hist-chip.is-hi {
+      background: rgba(124, 92, 255, 0.28);
+      border-color: rgba(167, 139, 250, 0.45);
+      color: #ede9fe;
+    }
+    .cr-hist-chip.is-gold {
+      background: rgba(212, 248, 51, 0.16);
+      border-color: rgba(212, 248, 51, 0.45);
+      color: #d4f833;
+    }
+    .cr-hist-chip.is-low {
+      background: rgba(30, 36, 56, 0.78);
+      border-color: rgba(255, 255, 255, 0.07);
+      color: #94a3b8;
+    }
+    .cr-hist-chip.is-bust {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.36);
+      color: #fda4af;
+    }
+    .cr-win-banner {
+      position: relative;
+      z-index: 5;
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(88, 56, 198, 0.92), rgba(55, 34, 134, 0.95));
+      border: 1.5px solid rgba(196, 181, 253, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 24px rgba(124, 92, 255, 0.35);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+    .cr-win-banner-left {
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .cr-win-banner-right {
+      padding: 8px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(212, 248, 51, 0.12);
+    }
+    #gameModal [data-game="crash"] #crMult {
+      text-shadow: 0 0 36px rgba(167, 139, 250, 0.45), 0 4px 18px rgba(0, 0, 0, 0.65);
+    }
+    #gameModal [data-game="crash"] .crash-flight-logo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 4;
+      width: clamp(46px, 7.2vw, 68px);
+      height: clamp(46px, 7.2vw, 68px);
+      object-fit: contain;
+      border-radius: 16px;
+      padding: 4px;
+      background: radial-gradient(circle, rgba(212, 248, 51, 0.24), rgba(124, 92, 255, 0.16) 70%, transparent 100%);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.75) rotate(-8deg);
+      transform-origin: center;
+      filter: drop-shadow(0 0 12px rgba(212, 248, 51, 0.72)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+      transition: opacity 0.25s ease, transform 0.2s ease, filter 0.25s ease;
+      pointer-events: none;
+    }
+    #gameModal [data-game="crash"] .crash-flight-logo.is-flying {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotate(var(--cr-tilt, -8deg));
+    }
+    #gameModal [data-game="crash"] .crash-flight-logo.is-crashed {
+      opacity: 0;
+      transform: translate(-50%, -42%) scale(1.22) rotate(22deg);
+      filter: drop-shadow(0 0 18px rgba(244, 63, 94, 0.85));
+    }
+    #gameModal [data-game="crash"] .crash-flight-trail {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 3;
+      width: 96px;
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0), rgba(251, 146, 60, 0.55), rgba(212, 248, 51, 0.85));
+      filter: blur(5px);
+      opacity: 0;
+      transform: translate(-92%, -50%) rotate(var(--cr-trail-rot, -26deg));
+      transform-origin: 90% 50%;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+    #gameModal [data-game="crash"] .crash-flight-trail.is-flying {
+      opacity: 0.9;
+    }
+    #gameModal [data-game="crash"] .crash-control-title {
+      padding: 10px 12px;
+      border: 1px solid rgba(167, 139, 250, 0.24);
+      border-radius: 12px;
+      background: linear-gradient(100deg, rgba(124, 92, 255, 0.16), rgba(212, 248, 51, 0.08));
+      color: #f1f5f9;
+      letter-spacing: 0.09em;
+    }
+    #gameModal [data-game="crash"] #crBtn {
+      box-shadow: 0 8px 24px rgba(124, 92, 255, 0.22), inset 0 1px rgba(255, 255, 255, 0.28);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .crash-grid::before { animation: none; }
     }
 
     /* Toast */
@@ -549,9 +1152,22 @@
     #chkCanvas{width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
 
     /* ===== 16. Sulfur Reactor (Exclusive) ===== */
-    .rx-stage{position:relative;width:100%;height:300px;border-radius:18px;overflow:hidden;background:#080a10;border:1px solid rgba(212,248,51,.18);box-shadow:inset 0 0 48px rgba(0,0,0,.85),0 18px 42px -16px rgba(0,0,0,.8)}
+    .rx-readouts>div{box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+    .rx-stage{position:relative;width:100%;height:300px;border-radius:18px;overflow:hidden;background:#080a10;border:1px solid rgba(212,248,51,.18);box-shadow:inset 0 0 48px rgba(0,0,0,.85),0 18px 42px -16px rgba(0,0,0,.8);isolation:isolate}
+    .rx-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.07) 48%,transparent 57%);mix-blend-mode:screen;opacity:.48}
+    .rx-stamp{position:absolute;z-index:3;left:14px;top:12px;display:flex;align-items:center;gap:7px;padding:6px 8px;border:1px solid rgba(255,255,255,.12);border-radius:7px;background:rgba(6,8,13,.68);color:#cbd5e1;font:700 9px/1 Inter,sans-serif;letter-spacing:.13em;pointer-events:none}
+    .rx-stamp span:last-child{color:#d4f833;font-weight:500;letter-spacing:.08em}
+    .rx-stamp-led{width:6px;height:6px;border-radius:50%;background:#64748b;box-shadow:0 0 8px currentColor}
+    #rxStage[data-rx-state="active"] .rx-stamp-led,#rxStage[data-rx-state="charging"] .rx-stamp-led{background:#d4f833;color:#d4f833;animation:rxLed 1s ease-in-out infinite alternate}
+    #rxStage[data-rx-state="meltdown"] .rx-stamp-led{background:#f43f5e;color:#f43f5e}
+    #rxStage[data-rx-state="cashed"] .rx-stamp-led{background:#22c55e;color:#22c55e}
+    .rx-scanlines{position:absolute;z-index:2;inset:0;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.08) 4px)}
+    #rxCanvas{width:100%;height:100%;display:block;position:relative;z-index:1}
+    @keyframes rxLed{to{opacity:.35;box-shadow:0 0 2px currentColor}}
+    .rx-stage.rx-hit{animation:rxImpact .44s cubic-bezier(.2,.8,.3,1)}
+    @keyframes rxImpact{0%{filter:brightness(1)}35%{filter:brightness(1.65) saturate(1.3)}100%{filter:brightness(1)}}
     @media (min-width:640px){.rx-stage{height:380px}}
-    #rxCanvas{width:100%;height:100%;display:block}
+    @media (prefers-reduced-motion:reduce){.rx-stage.rx-hit{animation:none}}
     .rx-charge-btn{position:relative;overflow:hidden;border-radius:12px;padding:10px 12px;text-align:left;transition:transform .14s ease,border-color .18s ease,background .18s ease,opacity .18s ease}
     .rx-charge-btn:not(:disabled):hover{transform:translateY(-1px)}
     .rx-charge-btn:not(:disabled):active{transform:scale(.97)}
@@ -568,6 +1184,26 @@
       max-height: 94dvh;
     }
     @media (max-width: 767px) {
+      #sidebar {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      #catTabs {
+        max-width: 100%;
+        overscroll-behavior-x: contain;
+      }
+      #searchInput {
+        min-height: 46px;
+      }
+      #toggleSidebar, #sideCloseMobile, #origPrev, #origNext {
+        min-width: 44px;
+        min-height: 44px;
+      }
+      .orig-card {
+        touch-action: manipulation;
+      }
+      .promo-card {
+        min-height: 148px;
+      }
       /* Полноэкранное окно игры на телефонах */
       dialog#gameModal {
         width: 100vw;
@@ -594,6 +1230,12 @@
         padding: 14px !important;
         gap: 12px !important;
         padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      .game-pane.active[data-game="crash"] > :first-child {
+        order: 2 !important;
+      }
+      .game-pane.active[data-game="crash"] > :nth-child(2) {
+        order: 1 !important;
       }
       .game-pane.active > :nth-child(2) {
         order: 1;
@@ -801,11 +1443,11 @@
         </a>
       </div>
 
-      <!-- Balance Capsule + Wallet -->
-      <div class="flex items-center bg-panel b-subtle rounded-xl p-1 shadow-sm">
+      <!-- Balance Capsule + Wallet (Authorized only) -->
+      <div id="hdrWalletWrap" hidden class="flex items-center bg-panel b-subtle rounded-xl p-1 shadow-sm">
         <div class="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5">
           <span class="w-5 h-5 rounded-full bg-sulfur/15 text-sulfur flex items-center justify-center text-xs font-bold">₽</span>
-          <span id="balDisplay" class="font-display font-bold text-sm sm:text-[16px] text-white tabular-nums">1 000</span>
+          <span id="balDisplay" class="font-display font-bold text-sm sm:text-[16px] text-white tabular-nums">0</span>
         </div>
         <button id="openWalletBtn" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-violet hover:bg-[#8c6eff] text-white font-semibold text-xs sm:text-sm transition active:scale-95">
           Кошелёк
@@ -833,28 +1475,27 @@
 
         <div id="profileDropdown" hidden class="prof-dd dd-closed absolute right-0 mt-2 w-60 rounded-2xl bg-surface/95 backdrop-blur-xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.75)] p-1.5 z-50 space-y-0.5">
           <button type="button" data-dd-tab="overview" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-panel2 text-xs font-semibold text-white transition">
-            <span class="flex items-center gap-2.5"><span>👤</span><span>Профиль</span></span>
+            <span class="flex items-center gap-2.5"><svg class="cab-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path stroke-linecap="round" d="M5.5 20v-1.2a6.5 6.5 0 0 1 13 0V20"/></svg><span>Профиль</span></span>
             <span class="text-[10px] text-muted">→</span>
           </button>
           <button type="button" data-dd-tab="vault" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-panel2 text-xs font-semibold text-sulfur transition">
-            <span class="flex items-center gap-2.5"><span>🔒</span><span>Сейф</span></span>
-            <span id="ddVaultVal" class="px-2 py-0.5 rounded-md bg-sulfur/15 text-[10px] font-bold tabular-nums">0 ₽</span>
+            <span class="flex items-center gap-2.5"><svg class="cab-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 9v6m-3-3h6"/></svg><span>Сейф</span></span>
           </button>
           <button type="button" data-dd-tab="tx" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-panel2 text-xs font-semibold text-slate-200 hover:text-white transition">
-            <span class="flex items-center gap-2.5"><span>🧾</span><span>Транзакции</span></span>
+            <span class="flex items-center gap-2.5"><svg class="cab-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3.75h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5.25a1.5 1.5 0 0 1 1-1.5Z"/><path stroke-linecap="round" d="M14 4v4h4M9 13h6M9 17h6"/></svg><span>Транзакции</span></span>
             <span class="text-[10px] text-muted">→</span>
           </button>
           <button type="button" data-dd-tab="ref" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-panel2 text-xs font-semibold text-[#c4b5fd] hover:text-white transition">
-            <span class="flex items-center gap-2.5"><span>🤝</span><span>Рефералы</span></span>
+            <span class="flex items-center gap-2.5"><svg class="cab-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19h-11Zm11-11a3 3 0 1 1 2.6 4.46M17 15a4 4 0 0 1 3.5 4"/></svg><span>Рефералы</span></span>
             <span id="ddRefVal" class="px-2 py-0.5 rounded-md bg-violet/20 text-[10px] font-bold tabular-nums">0</span>
           </button>
           <button type="button" data-dd-tab="settings" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-panel2 text-xs font-semibold text-slate-200 hover:text-white transition">
-            <span class="flex items-center gap-2.5"><span>⚙️</span><span>Настройки</span></span>
+            <span class="flex items-center gap-2.5"><svg class="cab-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 1 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 1 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 1 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 1 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg><span>Настройки</span></span>
             <span class="text-[10px] text-muted">→</span>
           </button>
           <div class="my-1 border-t border-white/[0.07]"></div>
           <button type="button" id="ddLogoutBtn" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-rose/15 text-xs font-semibold text-rose transition">
-            <span>⏏</span><span>Выйти</span>
+            <svg class="cab-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H10M14 16l4-4-4-4m4 4H9"/></svg><span>Выйти</span>
           </button>
         </div>
       </div>
@@ -909,10 +1550,10 @@
       </section>
 
       <!-- 2. VIP PROGRESS BAR (Interactive Stake / Shuffle style) -->
-      <section id="vipSection" class="rounded-2xl bg-panel b-subtle p-4 sm:p-5 flex flex-col md:flex-row md:items-center gap-4 hover:border-white/15 transition">
+      <section id="vipSection" hidden class="rounded-2xl bg-panel b-subtle p-4 sm:p-5 flex flex-col md:flex-row md:items-center gap-4 hover:border-white/15 transition">
         <div class="flex items-center gap-3.5 shrink-0">
           <div id="vipIconBox" class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-700/10 border border-amber-400/30 flex items-center justify-center text-amber-300">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <img id="vipCurrentEmblem" class="vip-current-emblem" src="noxp.png" alt="" aria-hidden="true">
           </div>
           <div>
             <div class="text-xs text-muted font-medium">VIP-статус · Рейкбек <span id="vipRateLbl" class="text-sulfur font-semibold">1%</span></div>
@@ -945,17 +1586,18 @@
         </div>
       </section>
 
+
       <!-- 3. NAVIGATION TABS & SEARCH BAR -->
       <section class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         <div id="catTabs" class="flex items-center gap-1 p-1 rounded-xl bg-panel b-subtle overflow-x-auto no-scrollbar">
-          <button data-cat="all" class="cat-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-panel2 text-white whitespace-nowrap transition">Лобби</button>
-          <button data-cat="orig" class="cat-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-white whitespace-nowrap transition">Оригиналы</button>
-          <button data-cat="table" class="cat-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-white whitespace-nowrap transition">Настольные игры</button>
+          <button data-cat="all" aria-pressed="true" class="cat-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-panel2 text-white whitespace-nowrap transition">Лобби</button>
+          <button data-cat="orig" aria-pressed="false" class="cat-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-white whitespace-nowrap transition">Оригиналы</button>
+          <button data-cat="table" aria-pressed="false" class="cat-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-white whitespace-nowrap transition">Настольные игры</button>
         </div>
 
         <div class="relative md:w-72">
           <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
-          <input id="searchInput" type="text" placeholder="Поиск игры..." class="w-full pl-10 pr-16 py-2.5 rounded-xl bg-panel b-subtle text-sm text-white placeholder-muted focus:outline-none focus:border-violet transition">
+          <input id="searchInput" type="search" aria-label="Поиск по играм" autocomplete="off" placeholder="Поиск игры..." class="w-full pl-10 pr-16 py-2.5 rounded-xl bg-panel b-subtle text-sm text-white placeholder-muted focus:outline-none focus:border-violet transition">
           <kbd class="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-md bg-base b-subtle text-[10px] font-semibold text-muted">Ctrl K</kbd>
         </div>
       </section>
@@ -1085,15 +1727,22 @@
       <div class="px-5 sm:px-6 pt-3 bg-panel/40 border-b border-white/[0.07] flex items-center gap-1.5 shrink-0 overflow-x-auto no-scrollbar">
         <button type="button" data-cab-tab="overview" class="cab-tab px-3.5 py-2 rounded-t-xl text-xs font-bold bg-surface text-white border-t border-x border-white/[0.08] transition whitespace-nowrap">Профиль</button>
         <button type="button" data-cab-tab="vault" class="cab-tab px-3.5 py-2 rounded-t-xl text-xs font-bold text-sulfur hover:text-white transition flex items-center gap-1.5 whitespace-nowrap">
-          <span>🔒 Сейф</span>
-          <span id="cabVaultBadge" class="px-1.5 py-0.2 rounded bg-sulfur/15 text-[10px] tabular-nums">0 ₽</span>
+          <svg class="cab-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 9v6m-3-3h6"/></svg>
+          <span>Сейф</span>
         </button>
-        <button type="button" data-cab-tab="tx" class="cab-tab px-3.5 py-2 rounded-t-xl text-xs font-bold text-muted hover:text-white transition whitespace-nowrap">Транзакции</button>
+        <button type="button" data-cab-tab="tx" class="cab-tab px-3.5 py-2 rounded-t-xl text-xs font-bold text-muted hover:text-white transition whitespace-nowrap">
+          <svg class="cab-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3.75h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5.25a1.5 1.5 0 0 1 1-1.5Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 4v4h4M9 13h6M9 17h6"/></svg>
+          Транзакции
+        </button>
         <button type="button" data-cab-tab="ref" class="cab-tab px-3.5 py-2 rounded-t-xl text-xs font-bold text-muted hover:text-white transition flex items-center gap-1.5 whitespace-nowrap">
-          <span>🤝 Рефералы</span>
+          <svg class="cab-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 19v-1.5a5.5 5.5 0 0 1 11 0V19h-11Zm11-11a3 3 0 1 1 2.6 4.46M17 15a4 4 0 0 1 3.5 4"/></svg>
+          <span>Рефералы</span>
           <span id="cabRefBadge" class="px-1.5 py-0.2 rounded bg-violet/20 text-[#c4b5fd] text-[10px] tabular-nums">0</span>
         </button>
-        <button type="button" data-cab-tab="settings" class="cab-tab px-3.5 py-2 rounded-t-xl text-xs font-bold text-muted hover:text-white transition whitespace-nowrap">⚙️ Настройки</button>
+        <button type="button" data-cab-tab="settings" class="cab-tab px-3.5 py-2 rounded-t-xl text-xs font-bold text-muted hover:text-white transition whitespace-nowrap">
+          <svg class="cab-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 1 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 1 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 1 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 1 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg>
+          Настройки
+        </button>
       </div>
 
       <div class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
@@ -1327,7 +1976,7 @@
     <div class="w-[680px] max-w-[95vw] max-h-[90dvh] rounded-2xl bg-surface b-subtle shadow-2xl flex flex-col overflow-hidden">
       <div class="px-6 py-4 bg-panel/80 border-b border-white/[0.07] flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-lg bg-violet/20 text-violet flex items-center justify-center">★</span>
+          <span class="w-9 h-9 rounded-xl bg-violet/15 border border-violet/25 flex items-center justify-center"><svg class="vip-emblem" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3.5 32.5 10.7v14.5L20 32.5 7.5 25.2V10.7L20 3.5Z" fill="url(#vipCore)" fill-opacity=".18" stroke="url(#vipRing)" stroke-width="1.8"/><path d="m20 8 9 5.2v10.4L20 28.8l-9-5.2V13.2L20 8Z" stroke="#d4f833" stroke-opacity=".9" stroke-width="1.5"/><path d="m20 12 2.3 5.2 5.7.5-4.3 3.7 1.3 5.5-5-2.9-5 2.9 1.3-5.5-4.3-3.7 5.7-.5L20 12Z" fill="#d4f833"/><defs><linearGradient id="vipRing" x1="7" y1="5" x2="33" y2="33"><stop stop-color="#d4f833"/><stop offset=".52" stop-color="#9a6bff"/><stop offset="1" stop-color="#d4f833"/></linearGradient><linearGradient id="vipCore" x1="10" y1="8" x2="31" y2="30"><stop stop-color="#d4f833"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs></svg></span>
           <div>
             <h3 class="font-display font-bold text-lg text-white leading-tight">SULFUR VIP-клуб</h3>
             <p class="text-[11px] text-muted">Рейкбек, бонусы за уровни, релоад и промокоды</p>
@@ -1352,7 +2001,7 @@
               <div id="vmPct" class="font-display font-bold text-xl text-sulfur tabular-nums">0.00%</div>
             </div>
           </div>
-          <div class="h-2.5 w-full rounded-full bg-base overflow-hidden b-subtle">
+          <div data-vip-progress class="w-full rounded-full overflow-hidden">
             <div id="vmBar" class="h-full rounded-full bg-gradient-to-r from-violet to-sulfur transition-all duration-500" style="width: 0%"></div>
           </div>
           <div class="flex justify-between text-xs text-muted">
@@ -1479,8 +2128,8 @@
           <button id="openLiveStatsBtn" type="button" title="Live Stats (статистика сессии)" class="px-2 sm:px-2.5 h-8 rounded-lg bg-base hover:bg-panel2 b-subtle text-[11px] font-semibold text-sulfur flex items-center gap-1 transition"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 7h4v4"/></svg><span class="hidden sm:inline">Live Stats</span></button>
           <button id="openPfGameBtn" type="button" title="Проверить честность (Provably Fair)" class="px-2 sm:px-2.5 h-8 rounded-lg bg-base hover:bg-panel2 b-subtle text-[11px] font-semibold text-emerald flex items-center gap-1 transition"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5l1.8 1.8 3.7-4"/></svg><span class="hidden sm:inline">Честность</span></button>
           <button id="sfxBtn" type="button" class="w-8 h-8 rounded-lg bg-base hover:bg-panel2 b-subtle text-sm flex items-center justify-center transition" aria-label="Звук">🔊</button>
-          <div class="px-2.5 sm:px-3 py-1 rounded-lg bg-base b-subtle text-xs text-muted whitespace-nowrap">
-            <span class="hidden sm:inline">Баланс: </span><span id="gmBal" class="font-display font-bold text-white tabular-nums">1 000</span> ₽
+          <div id="gmBalWrap" hidden class="px-2.5 sm:px-3 py-1 rounded-lg bg-base b-subtle text-xs text-muted whitespace-nowrap">
+            <span class="hidden sm:inline">Баланс: </span><span id="gmBal" class="font-display font-bold text-white tabular-nums">0</span> ₽
           </div>
           <button data-close class="w-8 h-8 rounded-lg bg-base hover:bg-panel2 b-subtle text-muted hover:text-white flex items-center justify-center transition" aria-label="Закрыть">✕</button>
         </div>
@@ -1494,7 +2143,11 @@
 
         <!-- 1. CRASH -->
         <div class="game-pane" data-game="crash">
-          <div class="p-5 bg-panel/50 border-b md:border-b-0 md:border-r border-white/[0.07] flex flex-col gap-4">
+          <div class="p-5 bg-panel/60 border-b md:border-b-0 md:border-r border-white/[0.07] flex flex-col gap-3.5">
+            <div class="crash-control-title flex items-center justify-between text-xs font-bold uppercase tracking-wider text-white">
+              <span class="flex items-center gap-2"><img src="logo.png" alt="SULFUR" class="w-5 h-5 object-contain"><span>SULFUR / CRASH</span></span>
+              <span class="px-2 py-0.5 rounded-md bg-sulfur/15 text-sulfur text-[10px] font-display">RTP 96%</span>
+            </div>
             <div>
               <label class="block text-xs font-medium text-muted mb-1.5">Ставка, ₽</label>
               <div class="flex gap-1.5">
@@ -1502,32 +2155,65 @@
                 <button type="button" data-half="crBet" class="px-3 rounded-xl bg-panel2 hover:bg-white/10 text-xs font-bold text-slate-200">½</button>
                 <button type="button" data-dbl="crBet" class="px-3 rounded-xl bg-panel2 hover:bg-white/10 text-xs font-bold text-slate-200">2×</button>
               </div>
+              <div class="grid grid-cols-4 gap-1.5 mt-1.5">
+                <button type="button" data-cr-add="50" class="py-1.5 rounded-lg bg-base hover:bg-panel2 b-subtle text-[11px] font-bold text-slate-300 tabular-nums">+50</button>
+                <button type="button" data-cr-add="100" class="py-1.5 rounded-lg bg-base hover:bg-panel2 b-subtle text-[11px] font-bold text-slate-300 tabular-nums">+100</button>
+                <button type="button" data-cr-add="250" class="py-1.5 rounded-lg bg-base hover:bg-panel2 b-subtle text-[11px] font-bold text-slate-300 tabular-nums">+250</button>
+                <button type="button" data-cr-add="500" class="py-1.5 rounded-lg bg-base hover:bg-panel2 b-subtle text-[11px] font-bold text-sulfur tabular-nums">+500</button>
+              </div>
             </div>
             <div>
-              <label class="block text-xs font-medium text-muted mb-1.5">Авто-вывод, x (0 — выключен)</label>
-              <input id="crAuto" type="number" min="0" step="0.01" value="0" class="w-full px-3 py-2.5 rounded-xl bg-base b-subtle text-sm font-semibold text-white focus:outline-none focus:border-sulfur">
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-medium text-muted">Авто-вывод, x</label>
+                <span class="text-[10px] text-muted">0 — вручную</span>
+              </div>
+              <div class="flex gap-1.5">
+                <input id="crAuto" type="number" min="0" step="0.01" value="0" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-base b-subtle text-sm font-semibold text-white focus:outline-none focus:border-sulfur">
+                <button type="button" data-cr-auto="1.50" class="px-2.5 rounded-xl bg-base hover:bg-panel2 b-subtle text-[11px] font-bold text-slate-300">1.5x</button>
+                <button type="button" data-cr-auto="2.00" class="px-2.5 rounded-xl bg-base hover:bg-panel2 b-subtle text-[11px] font-bold text-sulfur">2.0x</button>
+              </div>
             </div>
             <button id="crBtn" class="w-full py-3.5 rounded-xl bg-sulfur hover:bg-[#e1ff57] text-base font-bold text-sm transition active:scale-95">Ставка</button>
             <p id="crMsg" class="text-xs text-muted leading-relaxed">Нажмите «Ставка» и заберите выигрыш до краша графика.</p>
-            <div class="mt-auto pt-2">
-              <div class="text-[11px] text-muted mb-1.5 font-medium">История раундов</div>
-              <div id="crHist" class="flex flex-wrap gap-1.5 min-h-[24px]"></div>
+            <div class="mt-auto pt-2 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-muted">
+              <span>Раунд <b id="crRoundNum" class="text-white tabular-nums">#—</b></span>
+              <span id="crHash" class="font-mono text-[10px] text-muted/80 truncate max-w-[165px]">Hash: —</span>
             </div>
           </div>
-          <div class="p-3.5 sm:p-5 flex flex-col justify-center">
-            <div class="relative h-[220px] sm:h-[320px] md:h-[380px] rounded-xl bg-base b-subtle crash-grid overflow-hidden">
-              <svg viewBox="0 0 500 300" preserveAspectRatio="none" class="absolute inset-0 w-full h-full">
-                <defs>
-                  <linearGradient id="crLineGrad" x1="0" x2="1"><stop offset="0%" stop-color="#7c5cff"/><stop offset="100%" stop-color="#d4f833"/></linearGradient>
-                  <linearGradient id="crAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c5cff" stop-opacity="0.38"/><stop offset="100%" stop-color="#7c5cff" stop-opacity="0"/></linearGradient>
-                </defs>
-                <path id="crArea" fill="url(#crAreaGrad)"/>
-                <path id="crLine" fill="none" stroke="url(#crLineGrad)" stroke-width="4" stroke-linecap="round"/>
-              </svg>
-              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                <div id="crMult" class="font-display font-bold text-5xl sm:text-6xl text-white tracking-tight tabular-nums">1.00x</div>
-                <div id="crSub" class="text-xs font-semibold text-muted mt-2">Ожидание старта</div>
-                <div id="crHash" class="text-[10px] font-mono text-muted/70 mt-2 px-2.5 py-0.5 rounded-md bg-panel/70 b-subtle">Hash: —</div>
+          <div class="p-3 sm:p-5 flex flex-col justify-center">
+            <div class="relative h-[250px] sm:h-[340px] md:h-[400px] rounded-2xl bg-base b-subtle crash-grid overflow-hidden flex flex-col">
+              <!-- Top multiplier history strip like reference -->
+              <div id="crHist" class="crash-top-hist"></div>
+
+              <!-- Canvas graph + Horizon & Logo -->
+              <div class="relative flex-1 w-full min-h-0 overflow-hidden">
+                <canvas id="crCanvas" class="absolute inset-0 w-full h-full block z-[1]"></canvas>
+                <svg viewBox="0 0 500 300" preserveAspectRatio="none" class="hidden" aria-hidden="true">
+                  <path id="crArea"/>
+                  <path id="crLine"/>
+                </svg>
+                <div id="crFlightTrail" class="crash-flight-trail" aria-hidden="true"></div>
+                <img id="crFlightLogo" class="crash-flight-logo" src="logo.png" alt="SULFUR" aria-hidden="true">
+
+                <!-- Cashout win banner (reference style) -->
+                <div id="crWinBanner" hidden class="absolute left-1/2 top-5 -translate-x-1/2 z-[5] pointer-events-none">
+                  <div class="cr-win-banner">
+                    <div class="cr-win-banner-left">
+                      <span class="text-[10px] font-semibold text-purple-100/90 leading-tight">Вы успели забрать!</span>
+                      <span id="crWinMult" class="font-display font-bold text-sm text-white tabular-nums leading-tight mt-0.5">x2.00</span>
+                    </div>
+                    <div class="cr-win-banner-right">
+                      <span id="crWinAmt" class="font-display font-bold text-sm text-sulfur tabular-nums leading-tight">+100.00 ₽</span>
+                      <span class="text-[10px] font-medium text-purple-100/80 leading-tight mt-0.5">Ваш выигрыш</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Center Multiplier & Status -->
+                <div class="absolute inset-0 z-[2] flex flex-col items-center justify-center pointer-events-none px-4 text-center">
+                  <div id="crMult" class="font-display font-bold text-5xl sm:text-6xl md:text-7xl text-white tracking-tight tabular-nums">1.00x</div>
+                  <div id="crSub" class="text-xs font-semibold text-purple-200/80 mt-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.08]">Ожидание старта</div>
+                </div>
               </div>
             </div>
           </div>
@@ -2106,17 +2792,24 @@
           </div>
 
           <div class="p-3.5 sm:p-5 flex flex-col justify-center gap-3 min-h-[320px] md:min-h-[430px]">
-            <div class="flex items-center justify-between gap-2 px-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
               <div class="flex items-center gap-2">
                 <span id="rxStatusDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
                 <span id="rxStatusLbl" class="text-xs font-semibold text-muted uppercase tracking-wider">Режим ожидания</span>
               </div>
               <span class="text-xs text-muted">Зарядов: <b id="rxStepsLbl" class="text-white tabular-nums">0</b></span>
             </div>
-            <div id="rxStage" class="rx-stage">
-              <canvas id="rxCanvas"></canvas>
+            <div class="rx-readouts grid grid-cols-3 gap-2">
+              <div class="rounded-xl bg-base/80 border border-white/[0.07] px-3 py-2"><div class="text-[9px] uppercase tracking-widest text-muted">Температура</div><div id="rxTempReadout" class="font-display text-sm font-bold text-sulfur tabular-nums">320 K</div></div>
+              <div class="rounded-xl bg-base/80 border border-white/[0.07] px-3 py-2"><div class="text-[9px] uppercase tracking-widest text-muted">Давление</div><div id="rxPressureReadout" class="font-display text-sm font-bold text-sky tabular-nums">018 bar</div></div>
+              <div class="rounded-xl bg-base/80 border border-white/[0.07] px-3 py-2"><div class="text-[9px] uppercase tracking-widest text-muted">Стабильность</div><div id="rxStabilityReadout" class="font-display text-sm font-bold text-emerald tabular-nums">100%</div></div>
             </div>
-            <div class="flex items-center justify-between text-[11px] text-muted px-1">
+            <div id="rxStage" class="rx-stage" role="img" aria-label="Анимированная симуляция ядра реактора">
+              <canvas id="rxCanvas" aria-hidden="true"></canvas>
+              <div class="rx-stamp"><span class="rx-stamp-led"></span> SULFUR LABS <span id="rxTelemetry">CORE / STANDBY</span></div>
+              <div class="rx-scanlines" aria-hidden="true"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted px-1">
               <span>След. Импульс: <b id="rxNextP" class="text-sulfur tabular-nums">x1.14</b></span>
               <span>Форсаж: <b id="rxNextB" class="text-[#c4b5fd] tabular-nums">x1.58</b></span>
               <span>Сверхзаряд: <b id="rxNextO" class="text-rose tabular-nums">x2.88</b></span>
@@ -2127,6 +2820,9 @@
         <!-- 17. TEXAS HOLD'EM (CASINO HOLD'EM 1v1 VS DEALER + AA BONUS) -->
         <div class="game-pane" data-game="holdem">
           <div class="p-5 bg-panel/50 border-b md:border-b-0 md:border-r border-white/[0.07] flex flex-col gap-3">
+            <div class="th-panel-title flex items-center gap-2 text-xs font-bold text-white uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse"></span> Texas Hold’em
+            </div>
             <div>
               <label class="block text-xs font-medium text-muted mb-1.5">Ставка Ante, ₽</label>
               <div class="flex gap-1.5">
@@ -2155,8 +2851,8 @@
               <button id="thFoldBtn" disabled class="py-2.5 rounded-xl bg-rose/20 hover:bg-rose/30 disabled:opacity-40 text-rose font-bold text-xs sm:text-sm transition active:scale-95">Фолд</button>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 text-[10px]">
-              <div class="rounded-xl bg-base b-subtle p-2.5 space-y-0.5">
+            <div class="th-payout-grid grid grid-cols-2 gap-2 text-[10px]">
+              <div class="th-payout-card rounded-xl bg-base b-subtle p-2.5 space-y-0.5">
                 <div class="font-bold text-white mb-0.5">Ante (выплата):</div>
                 <div class="flex justify-between text-muted"><span>Рояль</span><span class="text-sulfur font-bold">100:1</span></div>
                 <div class="flex justify-between text-muted"><span>Стрит-флеш</span><span class="text-sulfur font-bold">20:1</span></div>
@@ -2164,7 +2860,7 @@
                 <div class="flex justify-between text-muted"><span>Фулл / Флеш</span><span class="text-white">3:1 / 2:1</span></div>
                 <div class="flex justify-between text-muted"><span>Стрит и ниже</span><span class="text-white">1:1</span></div>
               </div>
-              <div class="rounded-xl bg-base border border-violet/25 p-2.5 space-y-0.5">
+              <div class="th-payout-card rounded-xl bg-base border border-violet/25 p-2.5 space-y-0.5">
                 <div class="font-bold text-[#c4b5fd] mb-0.5">AA Bonus (флоп):</div>
                 <div class="flex justify-between text-muted"><span>Рояль</span><span class="text-sulfur font-bold">100:1</span></div>
                 <div class="flex justify-between text-muted"><span>Стрит-флеш</span><span class="text-sulfur font-bold">50:1</span></div>
@@ -2451,7 +3147,7 @@
           if (!ctx) {
             try {
               const AC = window.AudioContext || window.webkitAudioContext;
-              ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.55; master.connect(ctx.destination);
+              ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.28; master.connect(ctx.destination);
             } catch (e) { return null; }
           }
           if (ctx.state === 'suspended') ctx.resume();
@@ -2483,20 +3179,21 @@
           get muted() { return muted; },
           setMuted(v) { muted = v; try { localStorage.setItem('sulfur_mute', v ? '1' : '0'); } catch (e) {} },
           unlock() { ensure(); },
-          click() { tone(520, 0.05, 'square', 0.05); },
-          start() { tone(300, 0.14, 'sine', 0.1, 700); },
-          tick(p = 0) { tone(820 + (p % 6) * 70, 0.045, 'triangle', 0.07); },
-          deal() { noise(0.09, 0.2, 3600, 0.8, 'highpass'); },
-          flip() { noise(0.07, 0.12, 2200, 1.4); tone(320, 0.06, 'sine', 0.05, 180); },
+          click() { tone(460, 0.045, 'sine', 0.025); },
+          start() { tone(240, 0.12, 'sine', 0.045, 520); },
+          tick(p = 0) { tone(620 + (p % 4) * 45, 0.035, 'sine', 0.025); },
+          deal() { tone(520, 0.055, 'sine', 0.022, 420); },
+          flip() { tone(360, 0.08, 'sine', 0.028, 240); },
           gem(k = 1) { const b = 72 + Math.min(k * 2, 18); tone(N(b), 0.24, 'triangle', 0.15); tone(N(b + 7), 0.3, 'sine', 0.08, null, 0.05); tone(N(b + 12), 0.34, 'sine', 0.05, null, 0.1); },
-          boom() { noise(0.65, 0.5, 900, 0.7, 'lowpass', 0, 60); tone(95, 0.55, 'sawtooth', 0.17, 30); },
+          boom() { tone(120, 0.22, 'sine', 0.045, 72); },
+
           win(m = 2) {
             const seq = m >= 10 ? [72, 76, 79, 84, 88, 91] : m >= 3 ? [72, 76, 79, 84] : [74, 79, 83];
             seq.forEach((n, i) => { tone(N(n), 0.32, 'triangle', 0.13, null, i * 0.08); tone(N(n + 12), 0.26, 'sine', 0.045, null, i * 0.08); });
           },
-          lose() { tone(220, 0.3, 'sawtooth', 0.08, 110); tone(165, 0.36, 'sawtooth', 0.06, 80, 0.1); },
-          cash() { [84, 88, 91].forEach((n, i) => tone(N(n), 0.2, 'square', 0.05, null, i * 0.05)); noise(0.3, 0.1, 6000, 2, 'highpass', 0.1); },
-          rattle() { for (let i = 0; i < 9; i++) tone(300 + Math.random() * 500, 0.03, 'square', 0.045, null, i * 0.055); },
+          lose() { tone(210, 0.22, 'sine', 0.035, 145); },
+          cash() { [76, 81, 86].forEach((n, i) => tone(N(n), 0.16, 'sine', 0.028, null, i * 0.06)); },
+          rattle() { for (let i = 0; i < 4; i++) tone(360 + i * 55, 0.035, 'sine', 0.018, null, i * 0.065); },
           crashTone(m) { const t = performance.now(); if (t - lastCT < 110) return; lastCT = t; tone(220 + Math.min(m, 20) * 52, 0.1, 'triangle', 0.045); },
           sweep(ms) { tone(180, ms / 1000, 'sawtooth', 0.05, 1100); },
           wheel(ms = 4200) { for (let i = 1; i <= 96; i++) { const t = 1 - Math.pow(1 - i / 96, 1 / 3.2); tone(720 + (i % 2) * 130, 0.03, 'square', 0.04, null, t * ms / 1000 * 0.97); } },
@@ -2551,6 +3248,26 @@
         { id: 'platinum', name: 'Platinum',    min: 3000000, bonus: 12000, rake: 0.005, daily: 2000, color: 'text-sky-300',     pill: 'bg-sky-400/20 text-sky-300',       icon: 'from-sky-400/25 to-cyan-700/10 border-sky-400/40 text-sky-300' },
         { id: 'diamond',  name: 'Diamond',     min: 8000000, bonus: 35000, rake: 0.01,  daily: 5000, color: 'text-violet-300',  pill: 'bg-violet/25 text-[#c4b5fd]',      icon: 'from-violet/30 to-fuchsia-600/15 border-violet/50 text-[#d8b4fe]' }
       ];
+      const VIP_EMBLEMS = {
+        none: '<path d="M20 4 6 20M7 6h.01M19 18h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="13" r="9" stroke="currentColor" stroke-opacity=".28"/>',
+        bronze: '<path d="M12 2.8 20 7v6c0 4.2-3.2 6.7-8 8.2C7.2 19.7 4 17.2 4 13V7l8-4.2Z" fill="url(#vipBronze)" fill-opacity=".24" stroke="url(#vipBronze)" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16 9" stroke="url(#vipBronze)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+        silver: '<path d="m12 2.5 2.7 5.7 6.3.9-4.5 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.1l6.3-.9L12 2.5Z" fill="url(#vipSilver)" fill-opacity=".25" stroke="url(#vipSilver)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="11.5" r="2.2" fill="#f8fafc" fill-opacity=".8"/>',
+        gold: '<path d="M4 8h16l-1.7 11H5.7L4 8Z" fill="url(#vipGold)" fill-opacity=".24" stroke="url(#vipGold)" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 5v3l4 4 5-5 5 5 4-4V5" stroke="url(#vipGold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 15h6" stroke="#fff2b0" stroke-width="1.6" stroke-linecap="round"/>',
+        platinum: '<path d="M12 2.5 21 7v6c0 4.4-3.8 7.1-9 8.6C6.8 20.1 3 17.4 3 13V7l9-4.5Z" fill="url(#vipPlatinum)" fill-opacity=".2" stroke="url(#vipPlatinum)" stroke-width="1.7"/><path d="m12 6 1.7 4.2 4.5.3-3.5 2.8 1.2 4.3-3.9-2.4-3.9 2.4 1.2-4.3-3.5-2.8 4.5-.3L12 6Z" fill="#d9f5ff"/>',
+        diamond: '<path d="m12 2.5 8.5 7-8.5 12-8.5-12 8.5-7Z" fill="url(#vipDiamond)" fill-opacity=".24" stroke="url(#vipDiamond)" stroke-width="1.7" stroke-linejoin="round"/><path d="m3.5 9.5 17 0M8 4.5l4 17 4-17" stroke="#eadbff" stroke-opacity=".85" stroke-width="1.2"/>'
+      };
+      function vipEmblem(id, className = 'vip-rank-emblem') {
+        const files = {
+          none: 'noxp.png',
+          bronze: 'bronze.png',
+          silver: 'silver.png',
+          gold: 'gold.png',
+          platinum: 'platinum.png',
+          diamond: 'diamond.png'
+        };
+        const file = files[id] || files.none;
+        return `<img class="${className}" src="${file}" alt="" aria-hidden="true" loading="lazy">`;
+      }
       const PROMO_CODES = {
         SULFUR200: { amount: 500,  label: '+500 ₽ к балансу' },
         VIP500:    { amount: 1000, label: '+1 000 ₽ VIP-бонус' },
@@ -2691,14 +3408,26 @@
           applyState(rec.data);
         } else {
           currentUser = null;
-          applyState(readJSON(STORE_GUEST, null));
+          bal = 0;
+          vault = 0;
+          txHistory = [];
+          wagered = 0;
+          rakeback = 0;
+          claimedTiers = ['none'];
+          usedPromos = [];
+          lastDailyAt = 0;
+          stats = { bets: 0, maxMult: 0, netProfit: 0 };
         }
       }
 
       function updateBalanceUI() {
-        $('balDisplay').textContent = fmt(bal);
-        $('gmBal').textContent = fmt(bal);
-        saveProgress();
+        const isAuth = Boolean(currentUser);
+        if (!isAuth) bal = 0;
+        if ($('hdrWalletWrap')) $('hdrWalletWrap').hidden = !isAuth;
+        if ($('gmBalWrap')) $('gmBalWrap').hidden = !isAuth;
+        $('balDisplay').textContent = isAuth ? fmt(bal) : '—';
+        $('gmBal').textContent = isAuth ? fmt(bal) : '—';
+        if (isAuth) saveProgress();
       }
 
       function hasClaimableVip() {
@@ -2736,7 +3465,6 @@
           $('authBtns').hidden = true;
           if ($('userProfileWrap')) $('userProfileWrap').hidden = false;
           $('userProfileBtn').hidden = false;
-          if ($('ddVaultVal')) $('ddVaultVal').textContent = fmt(vault) + ' ₽';
           if ($('ddRefVal')) $('ddRefVal').textContent = String((refState.referrals || []).length);
           const col = currentUser.avatarColor || '#7c5cff';
           paintAvatarEl($('hdrAvatar'), currentUser);
@@ -2754,8 +3482,10 @@
           if ($('profGhostPill')) $('profGhostPill').hidden = !userSettings.ghost;
 
           $('avatarColors').querySelectorAll('button').forEach(b => {
-            b.classList.toggle('ring-2', b.dataset.avcol === col);
-            b.classList.toggle('ring-white', b.dataset.avcol === col);
+            const selected = b.dataset.avcol === col;
+            b.classList.toggle('ring-2', selected);
+            b.classList.toggle('ring-white', selected);
+            b.setAttribute('aria-pressed', String(selected));
           });
           if ($('avatarPresets')) {
             const curIc = currentUser.avatarImg ? '__img__' : (currentUser.avatarIcon || '');
@@ -2785,6 +3515,13 @@
       }
 
       function updateVipUI() {
+        const isAuth = Boolean(currentUser);
+        if ($('vipSection')) $('vipSection').hidden = !isAuth;
+        if (!isAuth) {
+          if ($('vipNotifDot')) $('vipNotifDot').hidden = true;
+          updateAccountUI();
+          return;
+        }
         const idx = getTierIndex();
         const cur = VIP_TIERS[idx];
         const next = VIP_TIERS[idx + 1] || null;
@@ -2794,6 +3531,7 @@
 
         // Main page VIP bar
         $('vipIconBox').className = `w-11 h-11 rounded-xl bg-gradient-to-br border flex items-center justify-center ${cur.icon}`;
+        $('vipCurrentEmblem').src = ({ none: 'noxp.png', bronze: 'bronze.png', silver: 'silver.png', gold: 'gold.png', platinum: 'platinum.png', diamond: 'diamond.png' })[cur.id] || 'noxp.png';
         $('vipRank').textContent = cur.name;
         $('vipRank').className = cur.color;
         $('vipNextRank').textContent = next ? `→ ${next.name}` : '· MAX';
@@ -2807,7 +3545,8 @@
 
         // VIP Modal elements
         $('vmRank').textContent = cur.name;
-        $('vmRank').className = cur.color;
+        $('vmRank').className = `flex items-center gap-2 ${cur.color}`;
+        $('vmRank').innerHTML = `${vipEmblem(cur.id)}<span>${cur.name}</span>`;
         $('vmNext').textContent = next ? `→ ${next.name}` : '· Максимальный уровень';
         $('vmPct').textContent = pct.toFixed(2) + '%';
         $('vmBar').style.width = pct + '%';
@@ -2841,12 +3580,12 @@
           } else if (unlocked) {
             actionHTML = `<button data-claim-tier="${t.id}" class="px-3.5 py-1.5 rounded-lg bg-sulfur hover:bg-[#e1ff57] text-base text-[11px] font-bold transition active:scale-95">Забрать +${fmtInt(t.bonus)} ₽</button>`;
           } else {
-            actionHTML = `<span class="px-3 py-1.5 rounded-lg bg-base text-[11px] font-semibold text-muted">🔒 +${fmtInt(t.bonus)} ₽</span>`;
+            actionHTML = `<span class="vip-tier-reward px-3 py-1.5 rounded-lg bg-base text-[11px] font-semibold text-muted"><span class="vip-tier-reward-mark" aria-hidden="true"></span>+${fmtInt(t.bonus)} ₽</span>`;
           }
           return `
-            <div class="rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 ${isCurrent ? 'bg-panel2 border border-violet/50' : 'bg-panel b-subtle'}">
+            <div class="vip-tier-row rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 ${isCurrent ? 'is-current bg-panel2 border border-violet/50' : 'bg-panel b-subtle'}">
               <div class="flex items-center gap-3">
-                <span class="px-2.5 py-1 rounded-lg text-xs font-display font-bold ${t.pill}">${t.name}</span>
+                <span class="vip-tier-label ${t.pill}">${vipEmblem(t.id)}<span>${t.name}</span></span>
                 <div class="text-xs">
                   <div class="text-white font-semibold">Оборот от ${fmtInt(t.min)} ₽</div>
                   <div class="text-[11px] text-muted">Рейкбек ${+(t.rake * 100).toFixed(2)}% · Релоад ${fmtInt(t.daily)} ₽</div>
@@ -2876,6 +3615,7 @@
       }
 
       function addWager(amount, meta = {}) {
+        if (!currentUser) return;
         const prevIdx = getTierIndex();
         const weight = calcWagerWeight(meta);
         wagered = +(wagered + amount * weight).toFixed(2);
@@ -3086,7 +3826,7 @@
         {
           id: 'holdem', name: 'Texas Hold’em', cat: 'table', online: 1645, color: 'text-emerald',
           icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M12 3C9.5 6.5 5 9.5 5 13.5a3.5 3.5 0 0 0 6 2.4V20h2v-4.1a3.5 3.5 0 0 0 6-2.4C19 9.5 14.5 6.5 12 3Z" fill="currentColor" fill-opacity="0.2"/></svg>`,
-          img: '',
+          img: 'TexasHoldem.jpg',
           svg: `<svg viewBox="0 0 130 120" class="w-[82%] h-auto">
             <rect x="20" y="28" width="42" height="58" rx="8" fill="#1c2030" stroke="#d4f833" stroke-width="2.5" transform="rotate(-14 41 57)"/>
             <rect x="44" y="24" width="42" height="58" rx="8" fill="#ffffff" transform="rotate(6 65 53)"/>
@@ -3126,7 +3866,7 @@
       /* Render sidebar quick list & modal tabs */
       function renderSidebarOriginals() {
         $('sideOrigList').innerHTML = ORIGINALS.map(g => `
-          <button data-open-orig="${g.id}" class="group w-full flex items-center gap-3 px-3 py-2 rounded-xl text-muted hover:text-white hover:bg-panel/70 text-xs font-medium transition">
+          <button data-open-orig="${g.id}" aria-current="${g.id === activeGameId ? 'page' : 'false'}" class="group w-full flex items-center gap-3 px-3 py-2 rounded-xl text-muted hover:text-white hover:bg-panel/70 text-xs font-medium transition${g.id === activeGameId ? ' is-active' : ''}">
             <span class="w-4 h-4 shrink-0 ${g.color} transition-transform duration-200 group-hover:scale-110">${g.icon}</span>
             <span class="side-label truncate">${g.name}</span>
           </button>`).join('');
@@ -3159,6 +3899,8 @@
         const origList = $('origList');
         $('origSection').hidden = false;
         const asGrid = origExpanded || Boolean(q) || currentCat !== 'all';
+        $('origSection').setAttribute('aria-label', q ? 'Результаты поиска по играм' : 'Каталог SULFUR Originals');
+        $('origList').setAttribute('aria-live', q ? 'polite' : 'off');
         $('origScrollBtns').classList.toggle('hidden', asGrid);
         $('origScrollBtns').classList.toggle('sm:flex', !asGrid);
 
@@ -3195,6 +3937,7 @@
         currentCat = cat;
         document.querySelectorAll('.cat-tab').forEach(b => {
           const on = b.dataset.cat === cat;
+          b.setAttribute('aria-pressed', String(on));
           b.className = `cat-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm whitespace-nowrap transition ${on ? 'font-semibold bg-panel2 text-white' : 'font-medium text-muted hover:text-white'}`;
         });
         document.querySelectorAll('.side-link').forEach(b => {
@@ -3217,6 +3960,12 @@
         $('origSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }));
       $('searchInput').addEventListener('input', renderCatalog);
+      $('searchInput').addEventListener('keydown', e => {
+        if (e.key === 'Escape' && e.currentTarget.value) {
+          e.currentTarget.value = '';
+          renderCatalog();
+        }
+      });
 
       $('toggleOrigExpand').addEventListener('click', () => {
         origExpanded = !origExpanded;
@@ -3241,11 +3990,16 @@
       function closeMobileSidebar() {
         sidebar.classList.add('-translate-x-full');
         sideScrim.classList.add('hidden');
+        $('toggleSidebar').setAttribute('aria-expanded', 'false');
       }
+      $('toggleSidebar').setAttribute('aria-expanded', 'false');
+      $('toggleSidebar').setAttribute('aria-controls', 'sidebar');
       $('toggleSidebar').addEventListener('click', () => {
         if (window.innerWidth < 1024) {
-          sidebar.classList.remove('-translate-x-full');
-          sideScrim.classList.remove('hidden');
+          const opening = sidebar.classList.contains('-translate-x-full');
+          sidebar.classList.toggle('-translate-x-full', !opening);
+          sideScrim.classList.toggle('hidden', !opening);
+          $('toggleSidebar').setAttribute('aria-expanded', String(opening));
         } else {
           desktopCollapsed = !desktopCollapsed;
           sidebar.classList.toggle('w-64', !desktopCollapsed);
@@ -3268,8 +4022,15 @@
       document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
       document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
-      // Wallet modal
-      $('openWalletBtn').addEventListener('click', () => $('walletModal').showModal());
+      // Wallet modal (authorized users only)
+      $('openWalletBtn').addEventListener('click', () => {
+        if (!currentUser) {
+          showToast('Кошелёк доступен только авторизованным игрокам');
+          openAuth('up');
+          return;
+        }
+        $('walletModal').showModal();
+      });
       document.querySelectorAll('[data-topup]').forEach(b => b.addEventListener('click', () => {
         const amt = +b.dataset.topup;
         bal += amt;
@@ -3303,6 +4064,11 @@
         if (!$('authModal').open) $('authModal').showModal();
       }
       function openVipModal() {
+        if (!currentUser) {
+          showToast('VIP-клуб доступен только после регистрации или входа');
+          openAuth('up');
+          return;
+        }
         updateVipUI();
         if (!$('vipModal').open) $('vipModal').showModal();
       }
@@ -3530,7 +4296,6 @@
       let ddOpen = false;
       let ddCloseTimer = null;
       function syncDropdownMeta() {
-        if ($('ddVaultVal')) $('ddVaultVal').textContent = fmt(vault) + ' ₽';
         if ($('ddRefVal')) $('ddRefVal').textContent = String((refState.referrals || []).length);
       }
       function openProfileDropdown() {
@@ -3688,6 +4453,7 @@
         cabTab = tab;
         document.querySelectorAll('.cab-tab').forEach(b => {
           const on = b.dataset.cabTab === tab;
+          b.setAttribute('aria-selected', String(on));
           b.className = `cab-tab px-3.5 py-2 rounded-t-xl text-xs font-bold transition flex items-center gap-1.5 ${
             on
               ? 'bg-surface text-white border-t border-x border-white/[0.08]'
@@ -3715,8 +4481,6 @@
       function renderVaultUI() {
         if (!$('vaultBalDisp')) return;
         $('vaultBalDisp').textContent = fmt(vault) + ' ₽';
-        $('cabVaultBadge').textContent = fmt(vault) + ' ₽';
-        if ($('ddVaultVal')) $('ddVaultVal').textContent = fmt(vault) + ' ₽';
         $('vaultAvailBal').textContent = fmt(bal) + ' ₽';
       }
 
@@ -3875,6 +4639,7 @@
         if (gameModal.open && activeGameId === id) return;
         if (gameModal.open && activeGameId && activeGameId !== id) settleActive();
         activeGameId = id;
+        renderSidebarOriginals();
         const meta = ORIGINALS.find(g => g.id === id);
         $('gmTitle').textContent = meta ? meta.name : 'Game';
 
@@ -3925,13 +4690,31 @@
         }
       });
 
-      /* ================= 1. LIVE CRASH (RTP ~96%, 1.00x instant crash) ================= */
+      /* ================= 1. LIVE CRASH (Canvas Curve + Logo Flight with Safe Margin) ================= */
       let cr = {
         phase: 'wait', // wait | run | crashed
-        bet: 0, queuedBet: 0, cashed: false, auto: 0,
-        t0: 0, waitEnd: 0, crashAt: 1.00, hash: '',
-        raf: 0, pts: [], hist: [], loopOn: false
+        bet: 0, queuedBet: 0, cashed: false, cashedMult: 0, cashedWin: 0, auto: 0,
+        t0: 0, waitEnd: 0, crashAt: 1.00, nonce: 0, hash: '',
+        raf: 0, pts: [], hist: [], loopOn: false,
+        smoothX: 0, smoothY: 0, bannerTimer: 0
       };
+
+      function crHideWinBanner() {
+        const b = $('crWinBanner');
+        if (b) b.hidden = true;
+        clearTimeout(cr.bannerTimer);
+      }
+
+      function crShowWinBanner(mult, win) {
+        const b = $('crWinBanner');
+        if (!b) return;
+        $('crWinMult').textContent = 'x' + mult.toFixed(2);
+        $('crWinAmt').textContent = '+' + fmt(win) + ' ₽';
+        b.hidden = false;
+        clearTimeout(cr.bannerTimer);
+        cr.bannerTimer = setTimeout(() => { b.hidden = true; }, 2600);
+      }
+
       function crUpdateBtn() {
         const btn = $('crBtn');
         if (cr.phase === 'wait') {
@@ -3940,73 +4723,264 @@
             btn.className = 'w-full py-3.5 rounded-xl bg-panel2 text-sulfur font-bold text-sm transition';
             btn.disabled = true;
           } else {
-            btn.textContent = 'Поставить';
-            btn.className = 'w-full py-3.5 rounded-xl bg-sulfur hover:bg-[#e1ff57] text-base font-bold text-sm transition active:scale-95';
+            btn.textContent = 'СТАВКА';
+            btn.className = 'w-full py-3.5 rounded-xl bg-violet hover:bg-[#8c6eff] text-white font-display font-bold tracking-wide text-sm transition active:scale-95';
             btn.disabled = false;
           }
         } else if (cr.phase === 'run') {
           if (cr.bet > 0 && !cr.cashed) {
-            btn.className = 'w-full py-3.5 rounded-xl bg-emerald hover:bg-emerald/90 text-base font-bold text-sm transition active:scale-95';
+            btn.className = 'w-full py-3.5 rounded-xl bg-emerald hover:bg-emerald/90 text-base font-display font-bold text-sm transition active:scale-95';
             btn.disabled = false;
           } else if (cr.queuedBet > 0) {
-            btn.textContent = `В очереди на след. раунд (${fmt(cr.queuedBet)} ₽)`;
+            btn.textContent = `В очереди (${fmt(cr.queuedBet)} ₽)`;
             btn.className = 'w-full py-3.5 rounded-xl bg-panel2 text-sulfur font-bold text-sm transition';
             btn.disabled = true;
           } else {
-            btn.textContent = 'На след. раунд';
-            btn.className = 'w-full py-3.5 rounded-xl bg-violet hover:bg-[#8c6eff] text-white font-bold text-sm transition active:scale-95';
+            btn.textContent = 'СТАВКА НА СЛЕД. РАУНД';
+            btn.className = 'w-full py-3.5 rounded-xl bg-panel2 hover:bg-white/10 text-slate-200 font-bold text-xs sm:text-sm transition active:scale-95';
             btn.disabled = false;
           }
         } else {
           if (cr.queuedBet > 0) {
-            btn.textContent = `В очереди на след. раунд (${fmt(cr.queuedBet)} ₽)`;
+            btn.textContent = `В очереди (${fmt(cr.queuedBet)} ₽)`;
             btn.className = 'w-full py-3.5 rounded-xl bg-panel2 text-sulfur font-bold text-sm transition';
             btn.disabled = true;
           } else {
-            btn.textContent = 'На след. раунд';
-            btn.className = 'w-full py-3.5 rounded-xl bg-violet hover:bg-[#8c6eff] text-white font-bold text-sm transition active:scale-95';
+            btn.textContent = 'СТАВКА НА СЛЕД. РАУНД';
+            btn.className = 'w-full py-3.5 rounded-xl bg-violet hover:bg-[#8c6eff] text-white font-display font-bold tracking-wide text-xs sm:text-sm transition active:scale-95';
             btn.disabled = false;
           }
         }
       }
+
       function crRenderHist() {
-        $('crHist').innerHTML = cr.hist.map(h => `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${h >= 2 ? 'bg-emerald/15 text-emerald' : h === 1 ? 'bg-rose/25 text-rose' : 'bg-panel2 text-slate-300'}">${h.toFixed(2)}x</span>`).join('');
+        const el = $('crHist');
+        if (!el) return;
+        const list = cr.hist.length ? cr.hist : [1.45, 2.18, 1.13, 4.50, 1.68, 1.07, 3.24, 1.43, 6.85, 1.52];
+        el.innerHTML = list.map(h => {
+          let cls = 'is-low';
+          if (h >= 10) cls = 'is-gold';
+          else if (h >= 2) cls = 'is-hi';
+          else if (h <= 1.01) cls = 'is-bust';
+          return `<span class="cr-hist-chip ${cls}">${h.toFixed(2)}x</span>`;
+        }).join('');
       }
+
+      // Compute tip position inside safe margins so the flying logo NEVER touches or clips against canvas edges
+      function crComputeTip(ms, m, maxT, maxM, w, h) {
+        const isSmall = w < 440;
+        const leftPad = isSmall ? 26 : 38;
+        const rightPad = isSmall ? 54 : 84;   // keeps logo well inside right edge
+        const topPad = isSmall ? 46 : 64;     // keeps logo well below top edge & banner
+        const bottomPad = isSmall ? 28 : 38;
+
+        const spanX = Math.max(80, w - leftPad - rightPad);
+        const spanY = Math.max(80, h - topPad - bottomPad);
+
+        // Ease progress so it smoothly climbs up and right while staying bounded within safe zone
+        const rawX = Math.min(1, Math.max(0, ms / maxT));
+        const rawY = Math.min(1, Math.max(0, (m - 1) / Math.max(0.05, maxM - 1)));
+
+        // Gentle curve progression: climbs faster at first, then glides smoothly along upper-right flight path
+        const progX = 1 - Math.pow(1 - rawX, 1.25);
+        const progY = 1 - Math.pow(1 - rawY, 1.35);
+
+        const px = leftPad + progX * spanX;
+        const py = (h - bottomPad) - progY * spanY;
+        return { px, py, leftPad, bottomPad };
+      }
+
+      function crDrawStage(w, h, tipX, tipY, leftPad, bottomPad, crashed = false) {
+        const cv = $('crCanvas');
+        if (!cv) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+          cv.width = Math.round(w * dpr);
+          cv.height = Math.round(h * dpr);
+        }
+        const ctx = cv.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        // Soft rolling horizon hills at bottom (reference atmosphere)
+        const hillBase = h - 6;
+        ctx.save();
+        const hillGrad1 = ctx.createLinearGradient(0, hillBase - 46, 0, hillBase);
+        hillGrad1.addColorStop(0, 'rgba(58, 39, 118, 0.36)');
+        hillGrad1.addColorStop(1, 'rgba(18, 13, 38, 0.72)');
+        ctx.fillStyle = hillGrad1;
+        ctx.beginPath();
+        ctx.moveTo(0, hillBase);
+        const stepH = 24;
+        for (let x = 0; x <= w + stepH; x += stepH) {
+          const y = hillBase - 22 - Math.sin(x * 0.014 + 0.6) * 11 - Math.cos(x * 0.029) * 5;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, hillBase);
+        ctx.closePath();
+        ctx.fill();
+
+        const hillGrad2 = ctx.createLinearGradient(0, hillBase - 30, 0, hillBase);
+        hillGrad2.addColorStop(0, 'rgba(78, 52, 156, 0.28)');
+        hillGrad2.addColorStop(1, 'rgba(12, 9, 26, 0.85)');
+        ctx.fillStyle = hillGrad2;
+        ctx.beginPath();
+        ctx.moveTo(0, hillBase);
+        for (let x = 0; x <= w + stepH; x += stepH) {
+          const y = hillBase - 12 - Math.cos(x * 0.019 + 2.1) * 8 - Math.sin(x * 0.008) * 5;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, hillBase);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        if (!cr.pts.length || cr.phase === 'wait') return;
+
+        const startX = leftPad;
+        const startY = h - bottomPad;
+        const endX = Math.max(startX + 4, tipX);
+        const endY = tipY;
+        const cp1x = startX + (endX - startX) * 0.52;
+        const cp1y = startY - (startY - endY) * 0.14;
+        const cp2x = startX + (endX - startX) * 0.84;
+        const cp2y = endY + (startY - endY) * 0.16;
+
+        // Filled ribbon under curve (reference style)
+        ctx.save();
+        const fillGrad = ctx.createLinearGradient(0, endY, 0, startY);
+        if (crashed) {
+          fillGrad.addColorStop(0, 'rgba(244, 63, 94, 0.34)');
+          fillGrad.addColorStop(1, 'rgba(244, 63, 94, 0.0)');
+        } else {
+          fillGrad.addColorStop(0, 'rgba(139, 92, 246, 0.42)');
+          fillGrad.addColorStop(0.65, 'rgba(124, 92, 255, 0.14)');
+          fillGrad.addColorStop(1, 'rgba(124, 92, 255, 0.0)');
+        }
+        ctx.fillStyle = fillGrad;
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, endX, endY);
+        ctx.lineTo(endX, startY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Crisp glowing curve stroke
+        const strokeGrad = ctx.createLinearGradient(startX, startY, endX, endY);
+        if (crashed) {
+          strokeGrad.addColorStop(0, '#fb7185');
+          strokeGrad.addColorStop(1, '#f43f5e');
+        } else {
+          strokeGrad.addColorStop(0, '#8b5cf6');
+          strokeGrad.addColorStop(0.65, '#c4b5fd');
+          strokeGrad.addColorStop(1, '#d4f833');
+        }
+        ctx.strokeStyle = strokeGrad;
+        ctx.lineWidth = w < 440 ? 3 : 3.5;
+        ctx.lineCap = 'round';
+        ctx.shadowColor = crashed ? 'rgba(244, 63, 94, 0.65)' : 'rgba(212, 248, 51, 0.55)';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, endX, endY);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function crPositionFlight(ms, m, maxT, maxM) {
+        const logo = $('crFlightLogo'), trail = $('crFlightTrail');
+        if (!logo || !trail) return;
+        const graph = logo.parentElement;
+        const w = graph.clientWidth || 500, h = graph.clientHeight || 300;
+        const { px, py, leftPad, bottomPad } = crComputeTip(ms, m, maxT, maxM, w, h);
+
+        // Smooth interpolation to avoid jitter while tracking the curve tip tightly
+        if (cr.smoothX === 0 && cr.smoothY === 0) {
+          cr.smoothX = px;
+          cr.smoothY = py;
+        } else {
+          const dx = px - cr.smoothX;
+          const dy = py - cr.smoothY;
+          cr.smoothX += dx * 0.45;
+          cr.smoothY += dy * 0.45;
+          const angleDeg = Math.max(-44, Math.min(-8, (Math.atan2(dy || -1, Math.max(12, dx)) * 180) / Math.PI));
+          logo.style.setProperty('--cr-tilt', `${(angleDeg * 0.45).toFixed(1)}deg`);
+          trail.style.setProperty('--cr-trail-rot', `${angleDeg.toFixed(1)}deg`);
+        }
+
+        logo.style.left = `${cr.smoothX.toFixed(1)}px`;
+        logo.style.top = `${cr.smoothY.toFixed(1)}px`;
+        trail.style.left = `${cr.smoothX.toFixed(1)}px`;
+        trail.style.top = `${cr.smoothY.toFixed(1)}px`;
+        logo.classList.add('is-flying');
+        logo.classList.remove('is-crashed');
+        trail.classList.add('is-flying');
+
+        crDrawStage(w, h, cr.smoothX, cr.smoothY, leftPad, bottomPad, false);
+      }
+
+      function crHideFlight(crashed = false) {
+        const logo = $('crFlightLogo'), trail = $('crFlightTrail');
+        if (logo && trail) {
+          logo.classList.toggle('is-crashed', crashed);
+          logo.classList.remove('is-flying');
+          trail.classList.remove('is-flying');
+        }
+        const graph = logo ? logo.parentElement : null;
+        if (graph) {
+          const w = graph.clientWidth || 500, h = graph.clientHeight || 300;
+          const isSmall = w < 440;
+          crDrawStage(w, h, cr.smoothX || (isSmall ? 26 : 38), cr.smoothY || (h - (isSmall ? 28 : 38)), isSmall ? 26 : 38, isSmall ? 28 : 38, crashed);
+        }
+      }
+
       function crCashout(curM) {
         if (cr.phase !== 'run' || cr.bet <= 0 || cr.cashed) return;
         let m = curM;
         if (cr.auto > 1 && m > cr.auto) m = cr.auto;
         const win = +(cr.bet * m).toFixed(2);
         cr.cashed = true;
+        cr.cashedMult = m;
+        cr.cashedWin = win;
         bal += win; updateBalanceUI();
         SFX.cash();
+        crShowWinBanner(m, win);
         $('crMsg').textContent = `Вы забрали на ${m.toFixed(2)}x · +${fmt(win)} ₽`;
         pushFeed('Crash', 'Вы', cr.bet, m, win, true);
         crUpdateBtn();
       }
+
       async function crStartRound() {
         cr.phase = 'wait';
         cr.cashed = false;
+        cr.cashedMult = 0;
+        cr.cashedWin = 0;
         cr.bet = cr.queuedBet;
         cr.queuedBet = 0;
         cr.pts = [];
-        cr.waitEnd = performance.now() + 4200;
+        cr.smoothX = 0;
+        cr.smoothY = 0;
+        crHideFlight(false);
+        cr.waitEnd = performance.now() + 3600;
         const r = await PF.roll('Crash', 1, u => PF.crashFromFloat(u).toFixed(2) + 'x');
         cr.crashAt = PF.crashFromFloat(r.floats[0]);
+        cr.nonce = r.nonce;
         cr.hash = r.hash;
-        $('crHash').textContent = `Hash: ${cr.hash.slice(0, 16)}… · #${r.nonce}`;
-        $('crLine').setAttribute('d', 'M0 290 L500 290');
-        $('crArea').setAttribute('d', '');
-        $('crMult').className = 'font-display font-bold text-5xl sm:text-6xl text-white tracking-tight tabular-nums';
-        if (cr.bet > 0) $('crMsg').textContent = `Ставка ${fmt(cr.bet)} ₽ в игре!`;
+        if ($('crRoundNum')) $('crRoundNum').textContent = `#${r.nonce}`;
+        $('crHash').textContent = `Hash: ${cr.hash.slice(0, 14)}…`;
+        $('crMult').className = 'font-display font-bold text-5xl sm:text-6xl md:text-7xl text-white tracking-tight tabular-nums';
+        if (cr.bet > 0) $('crMsg').textContent = `Ставка ${fmt(cr.bet)} ₽ принята на старт!`;
         crUpdateBtn();
       }
+
       function crLoop(now) {
         if (!cr.loopOn) return;
         if (cr.phase === 'wait') {
           const left = Math.max(0, cr.waitEnd - now);
           $('crMult').textContent = (left / 1000).toFixed(1) + 's';
           $('crSub').textContent = 'Приём ставок...';
+          const graph = $('crFlightLogo') ? $('crFlightLogo').parentElement : null;
+          if (graph) crDrawStage(graph.clientWidth || 500, graph.clientHeight || 300, 0, 0, 38, 38, false);
           if (left <= 0) {
             cr.phase = 'run';
             cr.t0 = now;
@@ -4027,27 +5001,28 @@
             crDoCrash(now);
           } else {
             $('crMult').textContent = m.toFixed(2) + 'x';
-            $('crSub').textContent = cr.cashed ? 'Вы забрали выигрыш!' : 'Полёт...';
+            $('crSub').textContent = cr.cashed
+              ? `Забрано на ${cr.cashedMult.toFixed(2)}x (+${fmt(cr.cashedWin)} ₽)`
+              : 'Полёт в разгаре...';
             if (activeGameId === 'crash' && gameModal.open && cr.bet > 0 && !cr.cashed) SFX.crashTone(m);
-            if (cr.bet > 0 && !cr.cashed) $('crBtn').textContent = `Забрать ${fmt(+(cr.bet * m).toFixed(2))} ₽`;
+            if (cr.bet > 0 && !cr.cashed) $('crBtn').textContent = `ЗАБРАТЬ ${fmt(+(cr.bet * m).toFixed(2))} ₽`;
             cr.pts.push([ms, m]);
-            const maxM = Math.max(m, 1.8), maxT = Math.max(ms, 2600);
-            const d = cr.pts.map(([a, b], i) => `${i ? 'L' : 'M'}${(a / maxT * 490 + 5).toFixed(1)} ${(290 - (b - 1) / (maxM - 1) * 250).toFixed(1)}`).join(' ');
-            $('crLine').setAttribute('d', d);
-            const last = cr.pts[cr.pts.length - 1];
-            $('crArea').setAttribute('d', d + ` L${(last[0] / maxT * 490 + 5).toFixed(1)} 300 L5 300 Z`);
+            const maxM = Math.max(m * 1.15, 2.2), maxT = Math.max(ms * 1.15, 3400);
+            crPositionFlight(ms, m, maxT, maxM);
           }
         } else if (cr.phase === 'crashed') {
           if (now >= cr.waitEnd) crStartRound();
         }
         cr.raf = requestAnimationFrame(crLoop);
       }
+
       function crDoCrash(now) {
         cr.phase = 'crashed';
-        cr.waitEnd = now + 2400;
+        crHideFlight(true);
+        cr.waitEnd = now + 2200;
         $('crMult').textContent = cr.crashAt.toFixed(2) + 'x';
-        $('crMult').className = 'font-display font-bold text-5xl sm:text-6xl text-rose tracking-tight tabular-nums';
-        $('crSub').textContent = cr.crashAt <= 1.00 ? 'Мгновенный краш 1.00x!' : 'Краш!';
+        $('crMult').className = 'font-display font-bold text-5xl sm:text-6xl md:text-7xl text-rose tracking-tight tabular-nums';
+        $('crSub').textContent = cr.crashAt <= 1.00 ? 'Мгновенный краш 1.00x!' : 'Краш графика!';
         if (activeGameId === 'crash' && gameModal.open) SFX.boom();
         if (cr.bet > 0 && !cr.cashed) {
           $('crMsg').textContent = `Краш на ${cr.crashAt.toFixed(2)}x · −${fmt(cr.bet)} ₽`;
@@ -4055,18 +5030,38 @@
         }
         cr.bet = 0;
         cr.hist.unshift(cr.crashAt);
-        cr.hist = cr.hist.slice(0, 10);
+        cr.hist = cr.hist.slice(0, 12);
         crRenderHist();
         crUpdateBtn();
       }
+
       function crashResetUI() {
+        crRenderHist();
         if (!cr.loopOn) {
           cr.loopOn = true;
           crStartRound();
           cr.raf = requestAnimationFrame(crLoop);
+        } else {
+          const graph = $('crFlightLogo') ? $('crFlightLogo').parentElement : null;
+          if (graph) {
+            const w = graph.clientWidth || 500, h = graph.clientHeight || 300;
+            crDrawStage(w, h, cr.smoothX || 38, cr.smoothY || (h - 38), 38, 38, cr.phase === 'crashed');
+          }
         }
         crUpdateBtn();
       }
+
+      document.querySelectorAll('[data-cr-add]').forEach(b => b.addEventListener('click', () => {
+        const add = +b.dataset.crAdd || 0;
+        $('crBet').value = Math.max(1, (Math.floor(+$('crBet').value) || 0) + add);
+        SFX.click();
+      }));
+
+      document.querySelectorAll('[data-cr-auto]').forEach(b => b.addEventListener('click', () => {
+        $('crAuto').value = b.dataset.crAuto;
+        SFX.click();
+      }));
+
       $('crBtn').addEventListener('click', () => {
         if (cr.phase === 'run' && cr.bet > 0 && !cr.cashed) {
           const m = Math.pow(1.045, (performance.now() - cr.t0) / 100);
@@ -4081,7 +5076,7 @@
         SFX.click();
         if (cr.phase === 'wait') {
           cr.bet = bet;
-          cr.auto = Math.max(0, +$('crAuto').value || 0);
+          cr.auto = crAutoVal;
           $('crMsg').textContent = `Ставка ${fmt(bet)} ₽ принята на текущий раунд`;
         } else {
           cr.queuedBet = bet;
@@ -5105,7 +6100,7 @@
         if (bet > bal) return ($('twMsg').textContent = 'Недостаточно демо-баланса');
         bal -= bet; addWager(bet); updateBalanceUI(); SFX.start();
         const diff = $('twDiff').value, cfg = TW_CFG[diff];
-        await PF.roll('Tower', TW_FLOORS * cfg.cols, () => $('twDiff').value);
+        await PF.roll('Tower', TW_ROWS * cfg.cols, () => $('twDiff').value);
         const bombs = [];
         for (let r = 0; r < TW_ROWS; r++) {
           const s = new Set();
@@ -6300,6 +7295,7 @@
         chargeAnim: null, // { t0, dur, mode, willBlow }
         shake: 0, flash: 0, flashCol: '#d4f833',
         bubbles: [], particles: [], shocks: [], cracks: [], popups: [],
+        motes: [], lastTick: 0, lastArc: 0, hudTick: 0,
         hist: [], raf: 0, running: false
       };
 
@@ -6311,6 +7307,14 @@
         if (heat < 0.68)          return { main: '#a78bfa', glow: 'rgba(167,139,250,', core: '#f5f3ff', liq: '#8b5cf6' };
         if (heat < 0.90)          return { main: '#f59e0b', glow: 'rgba(245,158,11,', core: '#fef3c7', liq: '#ea580c' };
         return                           { main: '#f43f5e', glow: 'rgba(244,63,94,', core: '#ffe4e6', liq: '#e11d48' };
+      }
+
+      function rxHitEffect() {
+        const stage = $('rxStage');
+        stage.classList.remove('rx-hit');
+        void stage.offsetWidth;
+        stage.classList.add('rx-hit');
+        window.setTimeout(() => stage.classList.remove('rx-hit'), 480);
       }
 
       function rxSpawnParticles(x, y, count, col, speed = 4, up = 0) {
@@ -6423,6 +7427,8 @@
 
         // Charge animation progression
         let chargeProg = 0;
+        let delta = RX.lastTick ? Math.min(2.5, (now - RX.lastTick) / 16.67) : 1;
+        RX.lastTick = now;
         if (RX.chargeAnim) {
           chargeProg = Math.min(1, (now - RX.chargeAnim.t0) / RX.chargeAnim.dur);
           if (chargeProg >= 1) {
@@ -6433,14 +7439,14 @@
         }
 
         // Smooth heat & shake decay
-        RX.heat += (RX.targetHeat - RX.heat) * 0.08;
+        RX.heat += (RX.targetHeat - RX.heat) * (1 - Math.pow(0.92, delta));
         if (RX.shake > 0.1) RX.shake *= 0.88; else RX.shake = 0;
         if (RX.flash > 0.01) RX.flash *= 0.9; else RX.flash = 0;
 
         const pal = rxPalette(RX.heat, RX.state);
         const cx = W / 2, cy = H / 2 + 4;
-        const vw = Math.min(200, W * 0.42);
-        const vh = Math.min(238, H * 0.68);
+        const vw = Math.min(238, W * 0.48);
+        const vh = Math.min(258, H * 0.74);
         const vx = cx - vw / 2, vy = cy - vh / 2;
 
         ctx.clearRect(0, 0, W, H);
@@ -6456,6 +7462,29 @@
         bg.addColorStop(1, '#07090f');
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, W, H);
+
+        if (!RX.motes.length) {
+          RX.motes = Array.from({ length: Math.min(44, Math.floor(W * H / 6500)) }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 0.5 + Math.random() * 1.5,
+            speed: 0.12 + Math.random() * 0.38,
+            drift: (Math.random() - 0.5) * 0.28,
+            phase: Math.random() * Math.PI * 2
+          }));
+        }
+        for (const mote of RX.motes) {
+          mote.y -= mote.speed * delta;
+          mote.x += mote.drift * delta;
+          if (mote.y < -3) { mote.y = H + 3; mote.x = Math.random() * W; }
+          if (mote.x < -3) mote.x = W + 3;
+          if (mote.x > W + 3) mote.x = -3;
+          const alpha = 0.18 + (Math.sin(now * 0.0015 + mote.phase) + 1) * 0.16;
+          ctx.fillStyle = `rgba(212,248,51,${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(mote.x, mote.y, mote.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
         ctx.strokeStyle = 'rgba(255,255,255,0.032)';
         ctx.lineWidth = 1;
@@ -6490,6 +7519,63 @@
           ctx.restore();
         });
 
+        // 3. Machined reactor vessel: layered steel shell, ceramic seals and recessed glass.
+        const shell = ctx.createLinearGradient(vx - 18, 0, vx + vw + 18, 0);
+        shell.addColorStop(0, '#080b12');
+        shell.addColorStop(0.08, '#465064');
+        shell.addColorStop(0.16, '#171d29');
+        shell.addColorStop(0.5, '#30394a');
+        shell.addColorStop(0.84, '#151b26');
+        shell.addColorStop(0.94, '#596275');
+        shell.addColorStop(1, '#090c13');
+        ctx.fillStyle = shell;
+        ctx.strokeStyle = 'rgba(226,232,240,.54)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.roundRect(vx - 18, vy - 8, vw + 36, vh + 16, 22);
+        ctx.fill();
+        ctx.stroke();
+
+        const innerX = vx - 10, innerY = vy + 8, innerW = vw + 20, innerH = vh - 16;
+        ctx.fillStyle = '#090c12';
+        ctx.strokeStyle = 'rgba(5,7,11,.95)';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.roundRect(innerX, innerY, innerW, innerH, 17);
+        ctx.fill();
+        ctx.stroke();
+
+        // Ceramic pressure seals and individual locking bolts.
+        [vy - 12, vy + vh - 6].forEach((y, capIndex) => {
+          const cap = ctx.createLinearGradient(0, y, 0, y + 19);
+          cap.addColorStop(0, '#8791a3');
+          cap.addColorStop(0.2, '#414b5e');
+          cap.addColorStop(0.55, '#202735');
+          cap.addColorStop(1, '#0b0e15');
+          ctx.fillStyle = cap;
+          ctx.strokeStyle = 'rgba(226,232,240,.42)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(vx - 24, y, vw + 48, 20, 6);
+          ctx.fill();
+          ctx.stroke();
+          for (let bolt = 0; bolt < 5; bolt++) {
+            const bx = vx - 13 + bolt * ((vw + 26) / 4);
+            ctx.fillStyle = '#8791a3';
+            ctx.beginPath();
+            ctx.arc(bx, y + 10, 2.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(5,8,13,.8)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(bx - 1.1, y + 10);
+            ctx.lineTo(bx + 1.1, y + 10);
+            ctx.stroke();
+          }
+          ctx.fillStyle = capIndex === 0 ? 'rgba(212,248,51,.72)' : 'rgba(255,255,255,.16)';
+          ctx.fillRect(cx - 9, y + 20, 18, 2);
+        });
+
         // 3. Glass Vessel Interior (clipped)
         ctx.save();
         ctx.beginPath();
@@ -6521,6 +7607,19 @@
         ctx.closePath();
         ctx.fill();
         ctx.globalAlpha = 1;
+
+        // Surface meniscus and slow, heat-driven currents.
+        ctx.save();
+        ctx.globalAlpha = 0.34 + RX.heat * 0.28;
+        ctx.strokeStyle = '#fff6bf';
+        ctx.lineWidth = 1.5 + RX.heat;
+        ctx.beginPath();
+        for (let lx = vx; lx <= vx + vw; lx += 4) {
+          const wy = liqY + Math.sin(lx * waveFreq + waveSpd) * waveAmp + Math.cos(lx * 0.09 - waveSpd * 1.3) * (waveAmp * 0.4);
+          if (lx === vx) ctx.moveTo(lx, wy); else ctx.lineTo(lx, wy);
+        }
+        ctx.stroke();
+        ctx.restore();
 
         // Rising bubbles inside liquid
         if (RX.bubbles.length < 18 && Math.random() < (0.25 + RX.heat * 0.45)) {
@@ -6570,6 +7669,29 @@
           ctx.arc(cx, coreY, baseR * 2.1, 0, Math.PI * 2);
           ctx.fill();
 
+          // Moving filaments make the plasma feel less like a static sphere.
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          for (let f = 0; f < 3; f++) {
+            const angle = now * (0.0008 + RX.heat * 0.0015) * (f % 2 ? -1 : 1) + f * 2.1;
+            ctx.strokeStyle = f === 1 ? '#ffffff' : pal.main;
+            ctx.globalAlpha = 0.25 + RX.heat * 0.25;
+            ctx.lineWidth = 1.2 + RX.heat;
+            ctx.shadowColor = pal.main;
+            ctx.shadowBlur = 12 + RX.heat * 12;
+            ctx.beginPath();
+            for (let p = 0; p <= 36; p++) {
+              const t = p / 36 * Math.PI * 2;
+              const radius = baseR * (0.62 + 0.16 * Math.sin(t * 3 + angle));
+              const x = cx + Math.cos(t + angle) * radius;
+              const y = coreY + Math.sin(t + angle) * radius * 0.68;
+              if (p === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.stroke();
+          }
+          ctx.restore();
+
           // Rotating orbital plasma rings
           const rotSpd = 0.0014 + RX.heat * 0.0055 + (RX.chargeAnim ? 0.006 : 0);
           for (let r = 0; r < 2; r++) {
@@ -6586,14 +7708,28 @@
             ctx.restore();
           }
 
-          // Bright center sphere
+          // Volumetric plasma body with a shaded limb and a sharp hot inner core.
+          const orbR = baseR * 0.55;
+          const orb = ctx.createRadialGradient(cx - orbR * 0.36, coreY - orbR * 0.4, orbR * 0.05, cx, coreY, orbR);
+          orb.addColorStop(0, '#ffffff');
+          orb.addColorStop(0.18, pal.core);
+          orb.addColorStop(0.48, pal.main);
+          orb.addColorStop(0.78, pal.liq);
+          orb.addColorStop(1, 'rgba(8,10,16,.82)');
           ctx.save();
-          ctx.fillStyle = pal.core;
+          ctx.globalCompositeOperation = 'screen';
+          ctx.fillStyle = orb;
           ctx.shadowColor = pal.main;
-          ctx.shadowBlur = 24;
+          ctx.shadowBlur = 20 + RX.heat * 28;
           ctx.beginPath();
-          ctx.arc(cx, coreY, baseR * 0.55, 0, Math.PI * 2);
+          ctx.arc(cx, coreY, orbR, 0, Math.PI * 2);
           ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = 'rgba(255,255,255,.68)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.ellipse(cx - orbR * .2, coreY - orbR * .12, orbR * .35, orbR * .12, -.72, Math.PI, Math.PI * 1.8);
+          ctx.stroke();
           ctx.restore();
 
           // Procedural lightning arcs from top electrode & walls
@@ -6629,34 +7765,69 @@
         ctx.fillRect(vx, vy, vw, vh);
         ctx.restore(); // end vessel clip
 
-        // 4. Glass Outer Rim + Top/Bottom Heavy Metallic Caps
-        ctx.strokeStyle = pal.glow + '0.55)';
-        ctx.lineWidth = 2;
+        // 4. Glass viewport: optical reflections, edge refraction and warm stress glow.
+        const rimGlow = ctx.createLinearGradient(vx, 0, vx + vw, 0);
+        rimGlow.addColorStop(0, 'rgba(255,255,255,.48)');
+        rimGlow.addColorStop(.05, pal.glow + '0.45)');
+        rimGlow.addColorStop(.18, 'rgba(255,255,255,.04)');
+        rimGlow.addColorStop(.82, 'rgba(255,255,255,.025)');
+        rimGlow.addColorStop(.96, pal.glow + '0.38)');
+        rimGlow.addColorStop(1, 'rgba(255,255,255,.5)');
+        ctx.strokeStyle = rimGlow;
+        ctx.lineWidth = 3;
+        ctx.shadowColor = pal.main;
+        ctx.shadowBlur = 10 + RX.heat * 20;
         ctx.beginPath();
-        ctx.roundRect(vx, vy, vw, vh, 18);
+        ctx.roundRect(vx - 9, vy + 5, vw + 18, vh - 10, 18);
         ctx.stroke();
+        ctx.shadowBlur = 0;
 
-        // Top Cap & Bottom Base
-        [vy - 14, vy + vh - 4].forEach((capY, idx) => {
-          const capGrad = ctx.createLinearGradient(vx - 12, capY, vx + vw + 12, capY);
-          capGrad.addColorStop(0, '#141826');
-          capGrad.addColorStop(0.5, '#2b334e');
-          capGrad.addColorStop(1, '#141826');
-          ctx.fillStyle = capGrad;
-          ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-          ctx.lineWidth = 1.2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(vx - 7, vy + 7, vw + 14, vh - 14, 16);
+        ctx.clip();
+        const reflection = ctx.createLinearGradient(vx, vy, vx + vw * .48, vy + vh);
+        reflection.addColorStop(0, 'rgba(255,255,255,.2)');
+        reflection.addColorStop(.2, 'rgba(255,255,255,.045)');
+        reflection.addColorStop(.55, 'rgba(255,255,255,0)');
+        reflection.addColorStop(1, 'rgba(255,255,255,.08)');
+        ctx.fillStyle = reflection;
+        ctx.beginPath();
+        ctx.moveTo(vx + 8, vy + 8);
+        ctx.lineTo(vx + vw * .42, vy + 8);
+        ctx.lineTo(vx + vw * .22, vy + vh - 8);
+        ctx.lineTo(vx + 8, vy + vh - 8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Exposed ceramic electrode shoes, bolted to the pressure shell.
+        [-1, 1].forEach(side => {
+          const ex = side < 0 ? vx - 24 : vx + vw + 10;
+          const eg = ctx.createLinearGradient(ex, 0, ex + 14, 0);
+          eg.addColorStop(0, '#090c12');
+          eg.addColorStop(.38, '#788397');
+          eg.addColorStop(.65, '#252d3b');
+          eg.addColorStop(1, '#090c12');
+          ctx.fillStyle = eg;
+          ctx.strokeStyle = 'rgba(203,213,225,.38)';
+          ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.roundRect(vx - 12, capY, vw + 24, 18, 6);
+          ctx.roundRect(ex, cy - 43, 14, 86, 5);
           ctx.fill();
           ctx.stroke();
-
-          // Status LEDs on caps
-          for (let l = -1; l <= 1; l++) {
-            const lx = cx + l * 26;
-            ctx.fillStyle = RX.state === 'meltdown' ? '#f43f5e' : (RX.on ? pal.main : '#475569');
+          ctx.fillStyle = pal.main;
+          ctx.shadowColor = pal.main;
+          ctx.shadowBlur = 8;
+          ctx.fillRect(side < 0 ? ex + 10 : ex, cy - 2, 4, 4);
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = 'rgba(226,232,240,.28)';
+          for (let fin = 0; fin < 5; fin++) {
+            const fy = cy - 33 + fin * 16;
             ctx.beginPath();
-            ctx.arc(lx, capY + 9, 2.8, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.moveTo(ex + 2, fy);
+            ctx.lineTo(ex + 12, fy);
+            ctx.stroke();
           }
         });
 
@@ -6702,7 +7873,23 @@
           ctx.restore();
         }
 
-        // 8. Center Multiplier Overlay Badge
+        // 8. Instrument readouts tied to reactor heat and round state.
+        if (now - RX.hudTick > 180) {
+          RX.hudTick = now;
+          const temp = Math.round(320 + RX.heat * 4680);
+          const pressure = Math.round(18 + RX.heat * 222);
+          const stability = Math.max(0, Math.round(100 - RX.heat * 100));
+          $('rxTempReadout').textContent = `${temp.toLocaleString('ru-RU')} K`;
+          $('rxPressureReadout').textContent = `${String(pressure).padStart(3, '0')} bar`;
+          $('rxStabilityReadout').textContent = `${stability}%`;
+          $('rxTempReadout').className = `font-display text-sm font-bold tabular-nums ${RX.heat > 0.72 ? 'text-rose' : RX.heat > 0.4 ? 'text-amber-300' : 'text-sulfur'}`;
+          $('rxStabilityReadout').className = `font-display text-sm font-bold tabular-nums ${stability < 30 ? 'text-rose' : stability < 60 ? 'text-amber-300' : 'text-emerald'}`;
+          $('rxStage').dataset.rxState = RX.state;
+          const modeLabel = RX.chargeAnim ? RX_MODES[RX.chargeAnim.mode].name.toUpperCase() : RX.on ? 'CORE / ONLINE' : RX.state === 'meltdown' ? 'CORE / MELTDOWN' : RX.state === 'cashed' ? 'CORE / SECURED' : 'CORE / STANDBY';
+          $('rxTelemetry').textContent = modeLabel;
+        }
+
+        // 9. Center Multiplier Overlay Badge
         ctx.save();
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -6756,6 +7943,7 @@
 
       function rxUpdateUI() {
         $('rxStepsLbl').textContent = RX.steps;
+        $('rxStage').dataset.rxState = RX.state;
         const canAct = RX.on && !RX.busy;
         $('rxPulseBtn').disabled = !canAct;
         $('rxBoostBtn').disabled = !canAct;
@@ -6811,6 +7999,7 @@
         const payout = +(RX.bet * mult).toFixed(2);
         RX.on = false;
         RX.busy = false;
+        $('rxStage').dataset.rxState = win && payout > 0 ? 'cashed' : 'meltdown';
         if (win && payout > 0) {
           RX.state = 'cashed';
           RX.targetHeat = 0.08;
@@ -6828,7 +8017,7 @@
           SFX.boom();
           const st = $('rxStage');
           const W = st.clientWidth || 600, H = st.clientHeight || 360;
-          const vw = Math.min(200, W * 0.42), vh = Math.min(238, H * 0.68);
+          const vw = Math.min(238, W * 0.48), vh = Math.min(258, H * 0.74);
           rxGenCracks(W / 2, H / 2 + 4, vw, vh);
           RX.shocks.push({ x: W / 2, y: H / 2, r: 16, vr: 9, a: 1, col: '#f43f5e' });
           rxSpawnParticles(W / 2, H / 2, 46, '#f43f5e', 6.5, 1);
@@ -6861,11 +8050,13 @@
         RX.busy = false;
         RX.state = 'active';
         RX.shake = ca.mode === 'over' ? 9 : ca.mode === 'boost' ? 5 : 2.5;
+        RX.flash = Math.max(RX.flash, ca.mode === 'over' ? 0.95 : 0.42);
         RX.flash = 0.7;
         RX.flashCol = cfg.col;
         const st = $('rxStage');
         const cx = (st.clientWidth || 600) / 2, cy = (st.clientHeight || 360) / 2;
         RX.shocks.push({ x: cx, y: cy - 8, r: 18, vr: 6.5, a: 0.95, col: cfg.col });
+        rxHitEffect();
         rxSpawnParticles(cx, cy - 8, ca.mode === 'over' ? 28 : 16, cfg.col, 4.2, 0.8);
         RX.popups.push({ x: cx, y: cy - 42, txt: `${cfg.name} ×${cfg.mul}`, col: cfg.col, life: 1 });
         SFX.gem(RX.steps);
@@ -6907,6 +8098,8 @@
         RX.targetHeat = 0.14;
         RX.state = 'active';
         RX.cracks = [];
+        RX.motes = [];
+        RX.lastTick = 0;
         RX.chargeAnim = null;
         $('rxMsg').textContent = 'Ядро запущено! Выберите мощность заряда.';
         rxUpdateUI();
@@ -7198,6 +8391,7 @@
         function evalAaBonus(ev) {
           if (!ev) return 0;
           if (ev.cat > 1) return TH_AA_PAY[ev.cat] || 7;
+          // Pair of Aces (rank index 12)
           if (ev.cat === 1 && ev.kickers[0] === 12) return 7;
           return 0;
         }
