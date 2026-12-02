@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SULFUR — демо-казино (Crash v4.2)</title>
+  <title>SULFUR — Кибер-лаборатория демо-казино</title>
   <link rel="icon" href="logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1335,6 +1335,755 @@
         font-size: 1.5rem;
       }
     }
+
+    /* ================= NEO-SULFUR CYBER-LAB UI/UX OVERHAUL ================= */
+    body {
+      background-color: #090b11;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 18% -8%, rgba(124, 92, 255, 0.16), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 88% 8%, rgba(212, 248, 51, 0.09), transparent 55%),
+        radial-gradient(ellipse 70% 55% at 50% 105%, rgba(56, 189, 248, 0.08), transparent 60%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.34;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 90% 85% at 50% 35%, #000 35%, transparent 100%);
+    }
+
+    /* Glass & Depth Surfaces */
+    #sidebar {
+      background: linear-gradient(180deg, rgba(20, 23, 35, 0.96) 0%, rgba(13, 16, 25, 0.98) 100%);
+      border-right: 1px solid rgba(124, 92, 255, 0.18);
+      box-shadow: 12px 0 40px rgba(0, 0, 0, 0.45);
+    }
+    header {
+      background: rgba(15, 18, 28, 0.82) !important;
+      backdrop-filter: blur(16px) saturate(135%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
+    }
+    .b-subtle {
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    /* Tactile 3D Mechanical Buttons */
+    button.bg-sulfur {
+      background: linear-gradient(180deg, #e3ff59 0%, #d4f833 58%, #b9de14 100%) !important;
+      color: #090b11 !important;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow:
+        0 4px 0 #7b9605,
+        0 10px 24px -4px rgba(212, 248, 51, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+      transition: transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.14s ease, filter 0.18s ease !important;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      button.bg-sulfur:not(:disabled):hover {
+        transform: translateY(-2px) !important;
+        filter: brightness(1.05);
+        box-shadow:
+          0 6px 0 #7b9605,
+          0 16px 32px -4px rgba(212, 248, 51, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+      }
+    }
+    button.bg-sulfur:not(:disabled):active {
+      transform: translateY(3px) scale(0.99) !important;
+      box-shadow:
+        0 1px 0 #7b9605,
+        0 4px 12px rgba(212, 248, 51, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+    }
+
+    button.bg-violet {
+      background: linear-gradient(180deg, #8e72ff 0%, #7c5cff 58%, #6241eb 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 4px 0 #3f26a8,
+        0 10px 24px -4px rgba(124, 92, 255, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+      transition: transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.14s ease, filter 0.18s ease !important;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      button.bg-violet:not(:disabled):hover {
+        transform: translateY(-2px) !important;
+        filter: brightness(1.07);
+        box-shadow:
+          0 6px 0 #3f26a8,
+          0 16px 32px -4px rgba(124, 92, 255, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+      }
+    }
+    button.bg-violet:not(:disabled):active {
+      transform: translateY(3px) scale(0.99) !important;
+      box-shadow:
+        0 1px 0 #3f26a8,
+        0 4px 12px rgba(124, 92, 255, 0.3) !important;
+    }
+
+    button.bg-emerald {
+      background: linear-gradient(180deg, #34d86e 0%, #22c55e 60%, #16a34a 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow:
+        0 4px 0 #116932,
+        0 10px 24px -4px rgba(34, 197, 94, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    }
+    button.bg-emerald:not(:disabled):active {
+      transform: translateY(3px) scale(0.99) !important;
+      box-shadow: 0 1px 0 #116932 !important;
+    }
+
+    /* Tactile secondary & quick-bet buttons */
+    button.bg-panel2,
+    [data-half],
+    [data-dbl],
+    [data-cr-add],
+    [data-cr-auto],
+    [data-vault-pct] {
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 2px 0 rgba(7, 9, 14, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    button.bg-panel2:not(:disabled):active,
+    [data-half]:active,
+    [data-dbl]:active,
+    [data-cr-add]:active,
+    [data-cr-auto]:active {
+      transform: translateY(2px) scale(0.97) !important;
+      box-shadow: 0 0 0 rgba(7, 9, 14, 0.85) !important;
+    }
+
+    /* Live Win Ticker — Vertical Showcase Strip (Reference-inspired) */
+    .live-ticker-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background:
+        radial-gradient(ellipse 38% 85% at 6% 50%, rgba(124, 92, 255, 0.16), transparent 70%),
+        radial-gradient(ellipse 35% 85% at 94% 50%, rgba(212, 248, 51, 0.08), transparent 70%),
+        linear-gradient(180deg, rgba(20, 23, 36, 0.96) 0%, rgba(12, 14, 23, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      box-shadow:
+        0 20px 44px -18px rgba(0, 0, 0, 0.88),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .live-ticker-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 56px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(12, 14, 23, 0.96));
+      z-index: 3;
+    }
+    .live-ticker-track {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      padding: 4px 36px 4px 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .live-ticker-track::-webkit-scrollbar { display: none; }
+    .win-showcase-card {
+      --tier-rgb: 56, 189, 248;
+      --tier-hex: #38bdf8;
+      position: relative;
+      flex: 0 0 auto;
+      min-width: 112px;
+      padding: 10px 10px 11px;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      background:
+        radial-gradient(ellipse 85% 58% at 50% 96%, rgba(var(--tier-rgb), 0.22), transparent 72%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0.005) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      animation: tickerPop 0.38s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    .win-showcase-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(var(--tier-rgb), 0.48);
+      background:
+        radial-gradient(ellipse 90% 65% at 50% 96%, rgba(var(--tier-rgb), 0.34), transparent 74%),
+        linear-gradient(180deg, rgba(31, 36, 54, 0.72) 0%, rgba(16, 19, 30, 0.88) 100%);
+      box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.75), 0 0 22px -8px rgba(var(--tier-rgb), 0.55);
+    }
+    .win-showcase-card.tier-minor  { --tier-rgb: 212, 248, 51; --tier-hex: #d4f833; }
+    .win-showcase-card.tier-decent { --tier-rgb: 52, 211, 153; --tier-hex: #34d399; }
+    .win-showcase-card.tier-good   { --tier-rgb: 56, 189, 248; --tier-hex: #38bdf8; }
+    .win-showcase-card.tier-super  { --tier-rgb: 34, 197, 94;  --tier-hex: #22c55e; }
+    .win-showcase-card.tier-huge   { --tier-rgb: 168, 85, 247; --tier-hex: #c084fc; }
+    .win-showcase-card.tier-epic   { --tier-rgb: 244, 63, 94;  --tier-hex: #fb3778; }
+    .win-showcase-card.tier-sens   { --tier-rgb: 251, 191, 36; --tier-hex: #fbbf24; }
+
+    .win-sc-game {
+      font-size: 10px;
+      font-weight: 600;
+      color: #94a3b8;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+      max-width: 98px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 6px;
+    }
+    .win-sc-thumb {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #252b42, #151826);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .win-showcase-card:hover .win-sc-thumb {
+      transform: scale(1.06);
+      border-color: rgba(var(--tier-rgb), 0.7);
+    }
+    .win-sc-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .win-sc-tier {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--tier-hex);
+      text-shadow: 0 0 12px rgba(var(--tier-rgb), 0.55);
+    }
+    .win-sc-amt {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .win-sc-meta {
+      font-size: 10px;
+      font-weight: 500;
+      color: #7c859c;
+      line-height: 1.15;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .win-sc-meta b {
+      font-weight: 600;
+      color: #9aa3ba;
+    }
+
+    /* Sidebar Rich Polish */
+    #sidebar .side-link.bg-panel,
+    #sidebar .side-link[aria-current="page"] {
+      background: linear-gradient(90deg, rgba(212, 248, 51, 0.14), rgba(124, 92, 255, 0.14) 65%, rgba(30, 35, 52, 0.85)) !important;
+      border: 1px solid rgba(212, 248, 51, 0.24);
+      box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    #sideOrigList button[data-open-orig] {
+      border: 1px solid transparent;
+      border-radius: 11px;
+    }
+    #sideOrigList button[data-open-orig].is-active {
+      background: linear-gradient(90deg, rgba(212, 248, 51, 0.16), rgba(124, 92, 255, 0.16) 70%, rgba(26, 30, 46, 0.9)) !important;
+      border: 1px solid rgba(212, 248, 51, 0.28);
+      color: #ffffff !important;
+      font-weight: 600;
+      box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .side-orig-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    #sideOrigList button[data-open-orig]:hover .side-orig-icon,
+    #sideOrigList button[data-open-orig].is-active .side-orig-icon {
+      transform: scale(1.06);
+      background: rgba(212, 248, 51, 0.12);
+      border-color: rgba(212, 248, 51, 0.3);
+    }
+    #sidebar .p-3.border-t > .rounded-xl.bg-panel {
+      background: linear-gradient(145deg, rgba(31, 36, 54, 0.9), rgba(16, 19, 30, 0.96));
+      border: 1px solid rgba(34, 197, 94, 0.22);
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    @keyframes tickerPop {
+      from { opacity: 0; transform: translateX(-14px) scale(0.94); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Enhanced Promo Cards */
+    .promo-card {
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .promo-card:hover {
+      transform: translateY(-4px) scale(1.008) !important;
+      box-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.82), 0 0 28px -8px rgba(124, 92, 255, 0.45) !important;
+    }
+
+    /* Dramatic 3D Tilt & Spotlight Cards for SULFUR Originals */
+    .orig-item-wrap {
+      perspective: 900px;
+    }
+    .orig-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 16px;
+      border: 1.5px solid rgba(124, 92, 255, 0.28);
+      background: linear-gradient(165deg, #1a1f32 0%, #0f121d 100%);
+      box-shadow:
+        0 12px 26px -10px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition:
+        transform 0.26s cubic-bezier(0.2, 0.85, 0.25, 1),
+        box-shadow 0.26s ease,
+        border-color 0.26s ease;
+    }
+    .orig-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      background: radial-gradient(
+        220px circle at var(--mx, 50%) var(--my, 35%),
+        rgba(212, 248, 51, 0.28),
+        rgba(124, 92, 255, 0.14) 45%,
+        transparent 75%
+      );
+      transition: opacity 0.25s ease;
+    }
+    .orig-card::after {
+      content: "";
+      position: absolute;
+      inset: -30% auto -30% -85%;
+      width: 52%;
+      z-index: 5;
+      pointer-events: none;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .orig-card:hover {
+        border-color: rgba(212, 248, 51, 0.85);
+        box-shadow:
+          0 22px 42px -10px rgba(0, 0, 0, 0.85),
+          0 0 32px -4px rgba(212, 248, 51, 0.42),
+          0 0 18px -2px rgba(124, 92, 255, 0.5),
+          inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      }
+      .orig-card:hover::before {
+        opacity: 1;
+      }
+      .orig-card:hover::after {
+        left: 145%;
+      }
+    }
+    .orig-card:active {
+      transform: scale(0.96) !important;
+    }
+    .orig-card-img {
+      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
+    }
+    .orig-card:hover .orig-card-img {
+      transform: scale(1.07);
+      filter: contrast(1.05) saturate(1.1);
+    }
+    .orig-badge {
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      letter-spacing: 0.06em;
+    }
+    .orig-play-pill {
+      background: linear-gradient(180deg, #e5ff63 0%, #d4f833 100%);
+      color: #090b11;
+      box-shadow: 0 8px 24px rgba(212, 248, 51, 0.55), 0 3px 0 #7a9406;
+    }
+
+    /* Category & Filter Pills */
+    #catTabs, .feed-tab-wrap {
+      background: rgba(18, 21, 33, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    /* Live Feed Table Polish */
+    #feedBody tr {
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+    #feedBody tr:hover {
+      background-color: rgba(124, 92, 255, 0.07) !important;
+    }
+
+
+    /* Per-icon accent highlight for sidebar navigation & games */
+    .side-acc-sulfur { --acc-rgb: 212, 248, 51; --acc-hex: #d4f833; }
+    .side-acc-violet { --acc-rgb: 167, 139, 250; --acc-hex: #a78bfa; }
+    .side-acc-emerald { --acc-rgb: 34, 197, 94; --acc-hex: #22c55e; }
+    .side-acc-sky { --acc-rgb: 56, 189, 248; --acc-hex: #38bdf8; }
+    .side-acc-rose { --acc-rgb: 244, 63, 94; --acc-hex: #f43f5e; }
+    .side-acc-amber { --acc-rgb: 251, 191, 36; --acc-hex: #fbbf24; }
+    .side-acc-purple { --acc-rgb: 192, 132, 252; --acc-hex: #c084fc; }
+    .side-acc-orange { --acc-rgb: 251, 146, 60; --acc-hex: #fb923c; }
+    .side-acc-slate { --acc-rgb: 148, 163, 184; --acc-hex: #94a3b8; }
+
+    #sidebar .side-link[data-acc] {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid transparent;
+      transition: background-color .2s ease, color .2s ease, transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    #sidebar .side-link[data-acc]::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 5px auto 5px 0;
+      width: 3px;
+      border-radius: 0 4px 4px 0;
+      background: var(--acc-hex, #d4f833);
+      box-shadow: 0 0 10px rgba(var(--acc-rgb, 212, 248, 51), 0.75);
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform .2s ease;
+    }
+    #sidebar .side-link[data-acc]:hover,
+    #sidebar .side-link[data-acc].is-active {
+      background: linear-gradient(90deg, rgba(var(--acc-rgb, 212, 248, 51), 0.16), rgba(var(--acc-rgb, 212, 248, 51), 0.05) 70%, rgba(26, 30, 46, 0.88)) !important;
+      border-color: rgba(var(--acc-rgb, 212, 248, 51), 0.34);
+      color: #ffffff !important;
+      box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55), 0 0 18px -8px rgba(var(--acc-rgb, 212, 248, 51), 0.45);
+    }
+    #sidebar .side-link[data-acc]:hover::before,
+    #sidebar .side-link[data-acc].is-active::before {
+      transform: scaleY(1);
+    }
+
+    #sideOrigList button[data-open-orig] {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      transition: background-color .2s ease, color .2s ease, transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    #sideOrigList button[data-open-orig]::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 5px auto 5px 0;
+      width: 3px;
+      border-radius: 0 4px 4px 0;
+      background: var(--acc-hex, #d4f833);
+      box-shadow: 0 0 10px rgba(var(--acc-rgb, 212, 248, 51), 0.75);
+      transform: scaleY(0);
+      transition: transform .2s ease;
+    }
+    #sideOrigList button[data-open-orig]:hover,
+    #sideOrigList button[data-open-orig].is-active {
+      background: linear-gradient(90deg, rgba(var(--acc-rgb, 212, 248, 51), 0.17), rgba(var(--acc-rgb, 212, 248, 51), 0.05) 72%, rgba(26, 30, 46, 0.9)) !important;
+      border-color: rgba(var(--acc-rgb, 212, 248, 51), 0.36);
+      color: #ffffff !important;
+      font-weight: 600;
+      transform: translateX(3px);
+      box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.55), 0 0 16px -7px rgba(var(--acc-rgb, 212, 248, 51), 0.45);
+    }
+    #sideOrigList button[data-open-orig]:hover::before,
+    #sideOrigList button[data-open-orig].is-active::before {
+      transform: scaleY(1);
+    }
+    #sideOrigList button[data-open-orig]:hover .side-orig-icon,
+    #sideOrigList button[data-open-orig].is-active .side-orig-icon {
+      transform: scale(1.06);
+      background: rgba(var(--acc-rgb, 212, 248, 51), 0.16);
+      border-color: rgba(var(--acc-rgb, 212, 248, 51), 0.42);
+      box-shadow: 0 0 12px -3px rgba(var(--acc-rgb, 212, 248, 51), 0.55);
+    }
+
+    /* Fix #2: Do NOT zoom the cover image on hover so artwork title/text stays crisp and readable */
+    .orig-card:hover .orig-card-img {
+      transform: none !important;
+      filter: brightness(1.04) saturate(1.06) !important;
+    }
+
+    /* Compact Rules button in game modal header */
+    .gm-rules-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: rgba(124, 92, 255, 0.14);
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      color: #ddd6fe;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform .15s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .gm-rules-btn:hover {
+      background: rgba(124, 92, 255, 0.25);
+      border-color: rgba(212, 248, 51, 0.55);
+      color: #ffffff;
+    }
+
+
+    /* Redesigned Texas Hold'em Cards & Live Dealer Hand-Deal Animation */
+    #gameModal [data-game="holdem"] .pcard {
+      width: 84px;
+      height: 120px;
+      perspective: 900px;
+      filter: drop-shadow(0 12px 16px rgba(0,0,0,.38));
+      animation: holdemHandDeal 0.48s cubic-bezier(0.22, 0.95, 0.32, 1) both;
+    }
+    #gameModal [data-game="holdem"] .pcard-inner {
+      transition: transform 0.52s cubic-bezier(0.22, 0.9, 0.3, 1);
+    }
+    #gameModal [data-game="holdem"] .pcard-face {
+      border-radius: 13px;
+      border: 1.5px solid rgba(15, 23, 42, 0.18);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    #gameModal [data-game="holdem"] .pcard-front {
+      padding: 8px 9px;
+      background: linear-gradient(165deg, #ffffff 0%, #f8fafc 62%, #eef2f7 100%);
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    #gameModal [data-game="holdem"] .pcard-front.red {
+      color: #e11d48;
+    }
+    #gameModal [data-game="holdem"] .th-corner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      width: fit-content;
+    }
+    #gameModal [data-game="holdem"] .th-corner-rank {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+    }
+    #gameModal [data-game="holdem"] .th-corner-suit {
+      font-size: 16px;
+      margin-top: 2px;
+      line-height: 1;
+    }
+    #gameModal [data-game="holdem"] .th-center-suit {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      line-height: 1;
+      pointer-events: none;
+      opacity: 0.92;
+      text-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+    #gameModal [data-game="holdem"] .th-corner-btm {
+      align-self: flex-end;
+      transform: rotate(180deg);
+    }
+    #gameModal [data-game="holdem"] .th-corner-btm .th-corner-rank {
+      font-size: 14px;
+    }
+    #gameModal [data-game="holdem"] .th-corner-btm .th-corner-suit {
+      font-size: 14px;
+    }
+
+    /* Card placed onto the felt table from a dealing hand motion */
+    @keyframes holdemHandDeal {
+      0% {
+        opacity: 0;
+        transform: translate3d(54px, -58px, 0) rotate(22deg) scale(0.84);
+      }
+      62% {
+        opacity: 1;
+        transform: translate3d(-4px, 4px, 0) rotate(-3deg) scale(1.03);
+      }
+      82% {
+        transform: translate3d(1px, -1px, 0) rotate(1deg) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      }
+    }
+
+
+    /* Rich Game Header, "В лобби" Button, Balance Capsule & Text Effects */
+    .gm-topbar {
+      position: relative;
+      background:
+        radial-gradient(ellipse 35% 120% at 15% 50%, rgba(124, 92, 255, 0.14), transparent 70%),
+        radial-gradient(ellipse 35% 120% at 88% 50%, rgba(212, 248, 51, 0.08), transparent 70%),
+        linear-gradient(180deg, rgba(28, 32, 48, 0.96), rgba(18, 21, 33, 0.98));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.085);
+      box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .gm-lobby-btn {
+      position: relative;
+      overflow: hidden;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(212, 248, 51, 0.16), rgba(124, 92, 255, 0.18) 65%, rgba(24, 28, 44, 0.95));
+      border: 1px solid rgba(212, 248, 51, 0.36);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px -8px rgba(212, 248, 51, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .gm-lobby-btn::after {
+      content: "";
+      position: absolute;
+      inset: -30% auto -30% -80%;
+      width: 55%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+    .gm-lobby-btn:hover {
+      border-color: #d4f833;
+      box-shadow: 0 8px 22px -6px rgba(212, 248, 51, 0.55), 0 0 16px -4px rgba(124, 92, 255, 0.45);
+    }
+    .gm-lobby-btn:hover::after {
+      left: 140%;
+    }
+    .gm-lobby-arrow {
+      color: #d4f833;
+      font-weight: 800;
+      transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    .gm-lobby-btn:hover .gm-lobby-arrow {
+      transform: translateX(-3px);
+    }
+    .gm-orig-pill {
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.32), rgba(167, 139, 250, 0.14));
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      color: #ddd6fe;
+      box-shadow: 0 0 14px -4px rgba(124, 92, 255, 0.55);
+    }
+    .gm-title-glow {
+      background: linear-gradient(90deg, #ffffff 0%, #f5f3ff 55%, #e8ff78 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.28));
+    }
+    .gm-action-pill {
+      background: linear-gradient(180deg, rgba(28, 33, 50, 0.92), rgba(14, 17, 27, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .gm-pill-stats {
+      border-color: rgba(212, 248, 51, 0.25);
+      background: linear-gradient(135deg, rgba(212, 248, 51, 0.11), rgba(16, 19, 30, 0.95));
+    }
+    .gm-pill-stats:hover {
+      border-color: rgba(212, 248, 51, 0.55);
+      box-shadow: 0 6px 18px -6px rgba(212, 248, 51, 0.35);
+    }
+    .gm-pill-pf {
+      border-color: rgba(34, 197, 94, 0.26);
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.11), rgba(16, 19, 30, 0.95));
+    }
+    .gm-pill-pf:hover {
+      border-color: rgba(34, 197, 94, 0.55);
+      box-shadow: 0 6px 18px -6px rgba(34, 197, 94, 0.35);
+    }
+    .gm-bal-capsule {
+      background:
+        linear-gradient(125deg, rgba(212, 248, 51, 0.14), rgba(124, 92, 255, 0.14) 58%, rgba(12, 15, 24, 0.96));
+      border: 1px solid rgba(212, 248, 51, 0.34);
+      box-shadow:
+        0 6px 18px -8px rgba(212, 248, 51, 0.35),
+        0 0 16px -8px rgba(124, 92, 255, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .gm-bal-coin {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #e8ff66, #d4f833);
+      color: #090b11;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px rgba(212, 248, 51, 0.55);
+      flex-shrink: 0;
+    }
+    main h1, main h2 {
+      text-shadow: 0 2px 16px rgba(124, 92, 255, 0.18);
+    }
+    #toggleOrigExpand,
+    #origPrev,
+    #origNext,
+    .cat-tab.bg-panel2,
+    .feed-tab.bg-panel2 {
+      background: linear-gradient(145deg, rgba(42, 48, 72, 0.95), rgba(24, 28, 44, 0.98)) !important;
+      border-color: rgba(167, 139, 250, 0.32) !important;
+      box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex bg-base text-slate-100 antialiased selection:bg-sulfur selection:text-base">
@@ -1375,16 +2124,16 @@
     <div class="flex-1 overflow-y-auto no-scrollbar p-3 space-y-5">
       <!-- Основные разделы -->
       <nav class="space-y-1">
-        <button data-nav="all" class="side-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-panel text-white font-semibold text-sm transition">
+        <button data-nav="all" data-acc="sulfur" class="side-link side-acc-sulfur is-active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-white font-semibold text-sm">
           <svg class="w-4 h-4 shrink-0 text-sulfur" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
           <span class="side-label truncate">Лобби</span>
         </button>
-        <button data-nav="orig" class="side-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-muted hover:text-white hover:bg-panel/70 font-medium text-sm transition">
+        <button data-nav="orig" data-acc="violet" class="side-link side-acc-violet w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-muted hover:text-white font-medium text-sm">
           <svg class="w-4 h-4 shrink-0 text-violet" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
           <span class="side-label truncate">Оригиналы</span>
         </button>
-        <button data-nav="table" class="side-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-muted hover:text-white hover:bg-panel/70 font-medium text-sm transition">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+        <button data-nav="table" data-acc="sky" class="side-link side-acc-sky w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-muted hover:text-white font-medium text-sm">
+          <svg class="w-4 h-4 shrink-0 text-sky" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
           <span class="side-label truncate">Настольные игры</span>
         </button>
       </nav>
@@ -1549,6 +2298,11 @@
         </div>
       </section>
 
+      <!-- LIVE WINS TICKER (Under Promo Cards) -->
+      <section aria-label="Live заносы" class="live-ticker-wrap px-2.5 py-2">
+        <div id="liveTickerTrack" class="live-ticker-track"></div>
+      </section>
+
       <!-- 2. VIP PROGRESS BAR (Interactive Stake / Shuffle style) -->
       <section id="vipSection" hidden class="rounded-2xl bg-panel b-subtle p-4 sm:p-5 flex flex-col md:flex-row md:items-center gap-4 hover:border-white/15 transition">
         <div class="flex items-center gap-3.5 shrink-0">
@@ -1605,9 +2359,14 @@
       <!-- 4. SULFUR ORIGINALS SECTION (10 COVERS) -->
       <section id="origSection" class="space-y-4">
         <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <span class="w-2 h-5 rounded-full bg-sulfur"></span>
-            <h2 class="font-display font-bold text-lg sm:text-xl text-white">SULFUR Originals</h2>
+          <div class="flex items-center gap-3">
+            <span class="w-2 h-6 rounded-full bg-gradient-to-b from-sulfur to-violet shadow-[0_0_12px_#d4f833]"></span>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="font-display font-bold text-lg sm:text-xl text-white tracking-tight">SULFUR Originals</h2>
+                <span id="origCountBadge" class="px-2 py-0.5 rounded-md bg-violet/20 border border-violet/35 text-[11px] font-display font-bold text-[#c4b5fd]">17 игр</span>
+              </div>
+            </div>
           </div>
           <div class="flex items-center gap-2">
             <button id="toggleOrigExpand" class="px-3.5 py-1.5 rounded-xl bg-panel hover:bg-panel2 b-subtle text-xs font-semibold text-slate-200 transition">
@@ -2113,25 +2872,29 @@
           </div>
         </div>
       </div>
-      <!-- Top Game Header -->
-      <div class="h-14 px-3 sm:px-5 bg-panel/90 border-b border-white/[0.07] flex items-center justify-between gap-2 sm:gap-3 shrink-0">
+      <!-- Top Game Header (Styled Cyber-Lab Bar) -->
+      <div class="gm-topbar h-14 px-3 sm:px-5 flex items-center justify-between gap-2 sm:gap-3 shrink-0">
         <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-          <button data-close class="px-2.5 py-1.5 rounded-lg bg-base hover:bg-panel2 b-subtle text-xs font-semibold text-slate-300 hover:text-white transition shrink-0" aria-label="В лобби">
-            ←<span class="hidden sm:inline"> В лобби</span>
+          <button data-close class="gm-lobby-btn shrink-0" aria-label="В лобби">
+            <span class="gm-lobby-arrow">←</span><span class="hidden sm:inline">В лобби</span>
           </button>
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-violet/20 text-[#c4b5fd] text-[10px] font-display font-bold uppercase tracking-wider shrink-0">Original</span>
-            <h3 id="gmTitle" class="font-display font-bold text-[15px] sm:text-lg text-white truncate">Game</h3>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="gm-orig-pill hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-display font-extrabold uppercase tracking-widest shrink-0">Original</span>
+            <h3 id="gmTitle" class="gm-title-glow font-display font-bold text-[16px] sm:text-[19px] tracking-tight truncate">Game</h3>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
-          <button id="openLiveStatsBtn" type="button" title="Live Stats (статистика сессии)" class="px-2 sm:px-2.5 h-8 rounded-lg bg-base hover:bg-panel2 b-subtle text-[11px] font-semibold text-sulfur flex items-center gap-1 transition"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 7h4v4"/></svg><span class="hidden sm:inline">Live Stats</span></button>
-          <button id="openPfGameBtn" type="button" title="Проверить честность (Provably Fair)" class="px-2 sm:px-2.5 h-8 rounded-lg bg-base hover:bg-panel2 b-subtle text-[11px] font-semibold text-emerald flex items-center gap-1 transition"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5l1.8 1.8 3.7-4"/></svg><span class="hidden sm:inline">Честность</span></button>
-          <button id="sfxBtn" type="button" class="w-8 h-8 rounded-lg bg-base hover:bg-panel2 b-subtle text-sm flex items-center justify-center transition" aria-label="Звук">🔊</button>
-          <div id="gmBalWrap" hidden class="px-2.5 sm:px-3 py-1 rounded-lg bg-base b-subtle text-xs text-muted whitespace-nowrap">
-            <span class="hidden sm:inline">Баланс: </span><span id="gmBal" class="font-display font-bold text-white tabular-nums">0</span> ₽
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button id="openRulesBtn" type="button" title="Правила игры" class="gm-rules-btn gm-action-pill shrink-0"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.8 9a2.3 2.3 0 0 1 4.4.8c0 1.6-2.2 2.2-2.2 3.7M12 17h.01"/></svg><span class="hidden sm:inline">Правила</span></button>
+          <button id="openLiveStatsBtn" type="button" title="Live Stats (статистика сессии)" class="gm-action-pill gm-pill-stats px-2 sm:px-3 h-8 rounded-xl text-[11px] font-bold text-sulfur flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 7h4v4"/></svg><span class="hidden sm:inline">Live Stats</span></button>
+          <button id="openPfGameBtn" type="button" title="Проверить честность (Provably Fair)" class="gm-action-pill gm-pill-pf px-2 sm:px-3 h-8 rounded-xl text-[11px] font-bold text-emerald flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5l1.8 1.8 3.7-4"/></svg><span class="hidden sm:inline">Честность</span></button>
+          <button id="sfxBtn" type="button" class="gm-action-pill w-8 h-8 rounded-xl text-sm flex items-center justify-center" aria-label="Звук">🔊</button>
+          <div id="gmBalWrap" hidden class="gm-bal-capsule flex items-center gap-2 px-2.5 sm:px-3.5 h-8 rounded-xl whitespace-nowrap">
+            <span class="gm-bal-coin">₽</span>
+            <span class="hidden md:inline text-[11px] font-semibold text-slate-400">Баланс:</span>
+            <span id="gmBal" class="font-display font-extrabold text-xs sm:text-sm text-white tabular-nums tracking-tight">0</span>
+            <span class="text-[11px] font-bold text-sulfur">₽</span>
           </div>
-          <button data-close class="w-8 h-8 rounded-lg bg-base hover:bg-panel2 b-subtle text-muted hover:text-white flex items-center justify-center transition" aria-label="Закрыть">✕</button>
+          <button data-close class="gm-action-pill w-8 h-8 rounded-xl text-muted hover:text-white flex items-center justify-center" aria-label="Закрыть">✕</button>
         </div>
       </div>
 
@@ -2995,6 +3758,20 @@
     </div>
   </dialog>
 
+  <!-- GAME RULES MODAL -->
+  <dialog id="rulesModal">
+    <div class="w-[500px] max-w-[94vw] max-h-[86dvh] rounded-2xl bg-surface b-subtle shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 bg-panel/90 border-b border-white/[0.08] flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-7 h-7 rounded-lg bg-violet/20 border border-violet/35 text-[#c4b5fd] flex items-center justify-center text-xs font-bold shrink-0">?</span>
+          <h3 id="rulesTitle" class="font-display font-bold text-base sm:text-[17px] !text-white tracking-tight truncate" style="color:#ffffff !important;">Правила игры</h3>
+        </div>
+        <button data-close class="w-8 h-8 rounded-lg bg-base hover:bg-panel2 text-muted hover:text-white flex items-center justify-center shrink-0">✕</button>
+      </div>
+      <div id="rulesBody" class="p-5 overflow-y-auto space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed"></div>
+    </div>
+  </dialog>
+
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-12 opacity-0 pointer-events-none z-50 px-5 py-3 rounded-xl bg-sulfur text-base font-bold text-xs sm:text-sm shadow-xl"></div>
 
@@ -3703,6 +4480,68 @@
               <td class="py-3 px-4 text-right font-display font-bold tabular-nums ${win ? 'text-emerald' : 'text-muted'}">${win ? '+' + fmt(r.payout) + ' ₽' : '0 ₽'}</td>
             </tr>`;
         }).join('');
+
+        const ticker = $('liveTickerTrack');
+        if (ticker) {
+          const wins = feedRows.filter(r => r.payout > 0).slice(0, 12);
+          const getWinTier = (mult, payout) => {
+            if (mult >= 100 || payout >= 25000) return { label: 'SENSATIONAL', cls: 'tier-sens' };
+            if (mult >= 35 || payout >= 10000) return { label: 'EPIC WIN', cls: 'tier-epic' };
+            if (mult >= 15 || payout >= 4000) return { label: 'HUGE WIN', cls: 'tier-huge' };
+            if (mult >= 7 || payout >= 1500) return { label: 'SUPER WIN', cls: 'tier-super' };
+            if (mult >= 3.5 || payout >= 500) return { label: 'GOOD WIN', cls: 'tier-good' };
+            if (mult >= 2 || payout >= 180) return { label: 'DECENT WIN', cls: 'tier-decent' };
+            return { label: 'MINOR WIN', cls: 'tier-minor' };
+          };
+          const maskNick = (nick, isUser) => {
+            if (isUser) return nick;
+            const clean = String(nick || 'Player').replace(/^👻\s*/, '');
+            return clean.slice(0, 3) + '***';
+          };
+          const findGameMeta = (gName) => {
+            const low = String(gName || '').toLowerCase();
+            return ORIGINALS.find(g => g.name.toLowerCase() === low || low.includes(g.name.toLowerCase())) || ORIGINALS[0];
+          };
+          ticker.innerHTML = wins.map(r => {
+            const tier = getWinTier(r.mult, r.payout);
+            const gm = findGameMeta(r.game);
+            const nickLabel = maskNick(r.player, r.isUser);
+            const xStr = 'x' + (+r.mult.toFixed(2));
+            return `
+              <div data-open-orig="${gm.id}" title="Открыть ${r.game}" class="win-showcase-card ${tier.cls}">
+                <div class="win-sc-game">${r.game}</div>
+                <div class="win-sc-thumb">
+                  <img src="${gm.img}" alt="${r.game}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                  <div style="display:none" class="w-full h-full sulfur-cover items-center justify-center p-1.5">${gm.svg}</div>
+                </div>
+                <div class="win-sc-tier">${tier.label}</div>
+                <div class="win-sc-amt">${fmt(r.payout)} ₽</div>
+                <div class="win-sc-meta">${nickLabel} <b>${xStr}</b></div>
+              </div>`;
+          }).join('');
+        }
+      }
+
+      /* 3D Interactive Spotlight & Tilt on SULFUR Originals Cards */
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        $('origList').addEventListener('pointermove', e => {
+          const card = e.target.closest('.orig-card');
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rx = ((y / rect.height) - 0.5) * -11;
+          const ry = ((x / rect.width) - 0.5) * 13;
+          card.style.setProperty('--mx', `${x.toFixed(0)}px`);
+          card.style.setProperty('--my', `${y.toFixed(0)}px`);
+          card.style.transform = `translateY(-6px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        });
+        $('origList').addEventListener('pointerout', e => {
+          const card = e.target.closest('.orig-card');
+          if (card && !card.contains(e.relatedTarget)) {
+            card.style.transform = '';
+          }
+        });
       }
 
       /* ================= ALL 10 ORIGINALS WITH UPLOADED COVERS ================= */
@@ -3864,24 +4703,55 @@
       }
 
       /* Render sidebar quick list & modal tabs */
+      function accClassForColor(colorStr = '') {
+        if (colorStr.includes('sulfur')) return 'side-acc-sulfur';
+        if (colorStr.includes('violet') || colorStr.includes('a78bfa')) return 'side-acc-violet';
+        if (colorStr.includes('emerald')) return 'side-acc-emerald';
+        if (colorStr.includes('sky')) return 'side-acc-sky';
+        if (colorStr.includes('rose')) return 'side-acc-rose';
+        if (colorStr.includes('amber')) return 'side-acc-amber';
+        if (colorStr.includes('c084fc')) return 'side-acc-purple';
+        if (colorStr.includes('orange')) return 'side-acc-orange';
+        return 'side-acc-sulfur';
+      }
+
       function renderSidebarOriginals() {
-        $('sideOrigList').innerHTML = ORIGINALS.map(g => `
-          <button data-open-orig="${g.id}" aria-current="${g.id === activeGameId ? 'page' : 'false'}" class="group w-full flex items-center gap-3 px-3 py-2 rounded-xl text-muted hover:text-white hover:bg-panel/70 text-xs font-medium transition${g.id === activeGameId ? ' is-active' : ''}">
-            <span class="w-4 h-4 shrink-0 ${g.color} transition-transform duration-200 group-hover:scale-110">${g.icon}</span>
+        $('sideOrigList').innerHTML = ORIGINALS.map(g => {
+          const accCls = accClassForColor(g.color);
+          return `
+          <button data-open-orig="${g.id}" aria-current="${g.id === activeGameId ? 'page' : 'false'}" class="${accCls} group w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-muted hover:text-white text-xs font-medium${g.id === activeGameId ? ' is-active' : ''}">
+            <span class="side-orig-icon shrink-0"><span class="w-3.5 h-3.5 block ${g.color}">${g.icon}</span></span>
             <span class="side-label truncate">${g.name}</span>
-          </button>`).join('');
+          </button>`;
+        }).join('');
+      }
+
+      function accStyleForColor(colorStr = '') {
+        if (colorStr.includes('sulfur')) return { hex: '#d4f833', rgb: '212, 248, 51', darkText: true };
+        if (colorStr.includes('violet') || colorStr.includes('a78bfa')) return { hex: '#a78bfa', rgb: '167, 139, 250', darkText: false };
+        if (colorStr.includes('emerald')) return { hex: '#22c55e', rgb: '34, 197, 94', darkText: true };
+        if (colorStr.includes('sky')) return { hex: '#38bdf8', rgb: '56, 189, 248', darkText: true };
+        if (colorStr.includes('rose')) return { hex: '#f43f5e', rgb: '244, 63, 94', darkText: false };
+        if (colorStr.includes('amber')) return { hex: '#fbbf24', rgb: '251, 191, 36', darkText: true };
+        if (colorStr.includes('c084fc')) return { hex: '#c084fc', rgb: '192, 132, 252', darkText: false };
+        if (colorStr.includes('orange')) return { hex: '#fb923c', rgb: '251, 146, 60', darkText: true };
+        return { hex: '#d4f833', rgb: '212, 248, 51', darkText: true };
       }
 
       function renderModalTabs() {
         $('gameTabsBar').innerHTML = ORIGINALS.map(g => {
           const on = g.id === activeGameId;
+          const acc = accStyleForColor(g.color);
+          const activeStyle = on
+            ? `style="background: linear-gradient(135deg, rgba(${acc.rgb}, 0.26), rgba(${acc.rgb}, 0.11)); border: 1px solid rgba(${acc.rgb}, 0.65); color: #ffffff; box-shadow: 0 4px 16px -4px rgba(${acc.rgb}, 0.45);"`
+            : `style="border: 1px solid rgba(255,255,255,0.06);"`;
           return `
-            <button data-switch-game="${g.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${
+            <button data-switch-game="${g.id}" ${activeStyle} class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${
               on
-                ? 'bg-sulfur text-base shadow-sm'
+                ? 'text-white shadow-sm'
                 : 'bg-panel/70 text-muted hover:text-white hover:bg-panel2'
             }">
-              <span class="w-4 h-4 shrink-0 ${on ? 'text-base' : g.color}">${g.icon}</span>
+              <span class="w-4 h-4 shrink-0 ${g.color}">${g.icon}</span>
               <span>${g.name}</span>
             </button>`;
         }).join('');
@@ -3914,22 +4784,64 @@
           return;
         }
 
-        origList.innerHTML = filteredOrig.map(g => `
-          <div class="${asGrid ? '' : 'w-[148px] sm:w-[164px] shrink-0'} flex flex-col">
-            <button data-open-orig="${g.id}" aria-label="${g.name}" class="orig-card relative w-full overflow-hidden bg-[#12141e] group">
-              ${g.img ? `<img src="${g.img}" alt="${g.name}" loading="lazy" class="w-full h-full object-cover block" onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"><div hidden class="absolute inset-0">${buildSulfurFallback(g)}</div>` : `<div class="absolute inset-0">${buildSulfurFallback(g)}</div>`}
-              <div class="pointer-events-none absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center z-10">
-                <span class="px-3.5 py-1.5 rounded-full bg-base/85 backdrop-blur-md border border-white/20 text-xs font-bold text-white flex items-center gap-1.5 shadow-lg transform scale-95 group-hover:scale-100 transition-transform duration-200">
-                  <svg class="w-3.5 h-3.5 text-sulfur fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                  Play
+        if ($('origCountBadge')) {
+          $('origCountBadge').textContent = `${filteredOrig.length} ${filteredOrig.length === 1 ? 'игра' : filteredOrig.length < 5 ? 'игры' : 'игр'}`;
+        }
+
+        const ORIG_META = {
+          crash:    { tag: 'HOT',    tagCls: 'bg-sulfur text-base', maxX: '×100' },
+          reactor:  { tag: 'NEW',    tagCls: 'bg-violet text-white', maxX: '×500' },
+          plinko:   { tag: '×1000',  tagCls: 'bg-rose text-white', maxX: '×1000' },
+          mines:    { tag: 'TOP',    tagCls: 'bg-emerald text-base', maxX: '×240' },
+          holdem:   { tag: '1v1',    tagCls: 'bg-sky text-base', maxX: '100:1' },
+          cases:    { tag: 'BATTLE', tagCls: 'bg-amber-400 text-base', maxX: '×50' },
+          chicken:  { tag: 'ARCADE', tagCls: 'bg-emerald/90 text-base', maxX: '×180' },
+          tower:    { tag: 'EXTREME',tagCls: 'bg-rose/90 text-white', maxX: '×19K' },
+          limbo:    { tag: '×1000',  tagCls: 'bg-sulfur/90 text-base', maxX: '×1000' },
+          roulette: { tag: 'x14',    tagCls: 'bg-emerald/90 text-base', maxX: '×14' }
+        };
+
+        origList.innerHTML = filteredOrig.map(g => {
+          const meta = ORIG_META[g.id] || { tag: '98% RTP', tagCls: 'bg-panel2/90 text-slate-200 border border-white/15', maxX: '98%' };
+          return `
+          <div class="orig-item-wrap ${asGrid ? '' : 'w-[154px] sm:w-[172px] shrink-0'} flex flex-col">
+            <button data-open-orig="${g.id}" aria-label="${g.name}" class="orig-card relative w-full overflow-hidden bg-[#12141e] group text-left">
+              ${g.img ? `<img src="${g.img}" alt="${g.name}" loading="lazy" class="orig-card-img w-full h-full object-cover block" onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"><div hidden class="absolute inset-0">${buildSulfurFallback(g)}</div>` : `<div class="absolute inset-0">${buildSulfurFallback(g)}</div>`}
+
+              <!-- Top Badges -->
+              <div class="pointer-events-none absolute top-2.5 left-2.5 right-2.5 z-10 flex items-center justify-between gap-1">
+                <span class="orig-badge px-2 py-0.5 rounded-md text-[9px] font-display font-extrabold uppercase ${meta.tagCls}">${meta.tag}</span>
+                <span class="orig-badge px-1.5 py-0.5 rounded-md bg-base/80 border border-white/15 text-[9px] font-display font-bold text-sulfur">${meta.maxX}</span>
+              </div>
+
+              <!-- Bottom Gradient & Game Title Bar -->
+              <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-2.5 pt-10 bg-gradient-to-t from-[#080a10] via-[#080a10]/75 to-transparent flex items-end justify-between gap-1.5">
+                <div class="min-w-0">
+                  <div class="font-display font-bold text-xs sm:text-[13px] text-white truncate drop-shadow">${g.name}</div>
+                  <div class="text-[10px] text-slate-300/80 font-medium">${g.cat === 'table' ? 'Table' : 'Original'}</div>
+                </div>
+                <span class="w-6 h-6 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-sulfur shrink-0 group-hover:bg-sulfur group-hover:text-base transition-colors">
+                  <svg class="w-3 h-3 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+              </div>
+
+              <!-- Center Hover Play Overlay -->
+              <div class="pointer-events-none absolute inset-0 bg-[#090b11]/35 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center z-20">
+                <span class="orig-play-pill px-4 py-2 rounded-full text-xs font-display font-extrabold uppercase tracking-wider flex items-center gap-1.5 transform scale-90 group-hover:scale-100 transition-transform duration-200">
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  Играть
                 </span>
               </div>
             </button>
-            <div class="flex items-center gap-1.5 mt-2 px-1 text-[11px] text-muted">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald"></span>
-              <span class="text-white/90 font-semibold">${fmtInt(g.online)}</span> в игре
+            <div class="flex items-center justify-between gap-1.5 mt-2 px-1 text-[11px] text-muted">
+              <span class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald shadow-[0_0_6px_#22c55e]"></span>
+                <span class="text-white/90 font-semibold tabular-nums">${fmtInt(g.online)}</span>
+              </span>
+              <span class="text-[10px] text-muted/80">в игре</span>
             </div>
-          </div>`).join('');
+          </div>`;
+        }).join('');
       }
 
       /* ================= NAVIGATION & UI ================= */
@@ -3940,9 +4852,13 @@
           b.setAttribute('aria-pressed', String(on));
           b.className = `cat-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm whitespace-nowrap transition ${on ? 'font-semibold bg-panel2 text-white' : 'font-medium text-muted hover:text-white'}`;
         });
-        document.querySelectorAll('.side-link').forEach(b => {
+        document.querySelectorAll('.side-link[data-nav]').forEach(b => {
           const on = b.dataset.nav === cat;
-          b.className = `side-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition ${on ? 'bg-panel text-white font-semibold' : 'text-muted hover:text-white hover:bg-panel/70 font-medium'}`;
+          b.classList.toggle('is-active', on);
+          b.classList.toggle('text-white', on);
+          b.classList.toggle('font-semibold', on);
+          b.classList.toggle('text-muted', !on);
+          b.classList.toggle('font-medium', !on);
         });
         renderCatalog();
       }
@@ -8401,13 +9317,22 @@
         function thCardEl(card, down = false) {
           const [r, s] = card;
           const red = s === 1 || s === 2;
+          const suitGlyph = TH_SUITS[s];
+          const rankGlyph = TH_RANKS[r];
           const wrap = document.createElement('div');
           wrap.className = 'pcard';
           wrap.innerHTML = `
             <div class="pcard-inner ${down ? 'down' : ''}">
               <div class="pcard-face pcard-front ${red ? 'red' : ''}">
-                <div>${TH_RANKS[r]}<div class="text-xs sm:text-sm">${TH_SUITS[s]}</div></div>
-                <div class="self-end text-base sm:text-xl">${TH_SUITS[s]}</div>
+                <div class="th-corner">
+                  <span class="th-corner-rank">${rankGlyph}</span>
+                  <span class="th-corner-suit">${suitGlyph}</span>
+                </div>
+                <div class="th-center-suit" aria-hidden="true">${suitGlyph}</div>
+                <div class="th-corner th-corner-btm">
+                  <span class="th-corner-rank">${rankGlyph}</span>
+                  <span class="th-corner-suit">${suitGlyph}</span>
+                </div>
               </div>
               <div class="pcard-face pcard-back"></div>
             </div>`;
@@ -8739,6 +9664,168 @@
           <div class="text-[10px] font-mono text-muted break-all">SHA-256(serverSeed): ${sHash}</div>
           <div class="text-[10px] font-mono text-muted break-all">HMAC-SHA256: ${hash}</div>`;
       });
+
+
+      /* ================= COMPACT PER-GAME RULES ================= */
+      const GAME_RULES = {
+        crash: {
+          title: 'Crash — Правила',
+          items: [
+            'Выберите ставку и при необходимости задайте авто-вывод (например, 2.00x).',
+            'Множитель растёт с начала раунда. Нажмите кнопку вывода до того, как график упадёт (краш).',
+            'При краше неснятая ставка сгорает; исход раунда задаётся по Provably Fair (HMAC-SHA256).'
+          ]
+        },
+        plinko: {
+          title: 'Plinko — Правила',
+          items: [
+            'Укажите ставку за шарик, уровень риска и число рядов (8, 12 или 16).',
+            'Шарик падает сверху вниз, отскакивая от штифтов, и попадает в ячейку с множителем.',
+            'Крайние лузы дают самые высокие множители, центральные — чаще и ближе к базовым.'
+          ]
+        },
+        mines: {
+          title: 'Mines — Правила',
+          items: [
+            'Выберите ставку и количество мин на поле 5×5 (от 1 до 24).',
+            'Каждый открытый алмаз повышает текущий множитель. Выплату можно забрать в любой момент.',
+            'Попадание на мину завершает раунд потерей ставки.'
+          ]
+        },
+        dice: {
+          title: 'Dice — Правила',
+          items: [
+            'Задайте ставку и ползунком выберите шанс победы (от 2% до 95%).',
+            'Выигрыш засчитывается, если выпавшее число (0.00–99.99) меньше выбранного порога.',
+            'Меньший шанс означает больший множитель (RTP 98%).'
+          ]
+        },
+        bj: {
+          title: 'Blackjack — Правила',
+          items: [
+            'Цель — набрать очков ближе к 21, чем у дилера, не превысив 21.',
+            'Доступны действия: «Ещё», «Хватит», «Удвоить» и «Сплит» для пары одинаковых карт.',
+            'Блэкджек (туз + карта номинала 10 на первых двух картах) оплачивается 3:2.'
+          ]
+        },
+        coin: {
+          title: 'Coin Flip — Правила',
+          items: [
+            'Выберите ставку и сторону монеты («Молния» или «Алмаз»).',
+            'Каждая угаданная сторона увеличивает множитель серии; можно забрать выигрыш или идти дальше.',
+            'Неверный выбор обнуляет текущий множитель серии.'
+          ]
+        },
+        keno: {
+          title: 'Keno — Правила',
+          items: [
+            'Отметьте от 1 до 10 чисел на сетке или используйте «Авто-выбор».',
+            'Система вытягивает выигрышные числа; выплата зависит от числа совпадений и выбранного риска.',
+            'Таблица выплат под полем показывает множители для текущего количества выбранных чисел.'
+          ]
+        },
+        limbo: {
+          title: 'Limbo — Правила',
+          items: [
+            'Задайте ставку и целевой множитель (от 1.01x до 1000x).',
+            'Раунд выигрывает, если итоговый множитель раунда равен или выше вашей цели.',
+            'Чем выше цель, тем меньше шанс, но крупнее потенциальная выплата.'
+          ]
+        },
+        hilo: {
+          title: 'Hi-Lo — Правила',
+          items: [
+            'Туз — младшая карта (1), Король — старшая (13).',
+            'Угадайте, будет ли следующая карта выше/равна или ниже/равна текущей.',
+            'Карту можно пропустить («Пропустить») или зафиксировать выигрыш («Забрать»).'
+          ]
+        },
+        wheel: {
+          title: 'Wheel — Правила',
+          items: [
+            'Выберите ставку и уровень риска колеса (Низкий, Средний, Высокий).',
+            'Запустите вращение: сектор под верхним указателем определяет множитель выплаты.',
+            'Высокий риск добавляет крупные множители и больше секторов с низким возвратом.'
+          ]
+        },
+        tower: {
+          title: 'Tower — Правила',
+          items: [
+            'Выберите ставку и сложность башни (от 9 этажей снизу вверх).',
+            'На каждом этаже откройте безопасную ячейку, чтобы поднять множитель и перейти выше.',
+            'Выплату можно забрать после любого пройденного этажа до попадания на мину.'
+          ]
+        },
+        roulette: {
+          title: 'Roulette — Правила',
+          items: [
+            'Сделайте ставку и выберите цвет: красное (x2), чёрное (x2) или зелёный Zero (x14).',
+            'Лента прокручивается до остановки под центральным указателем.',
+            'При совпадении цвета ставка умножается на соответствующий множитель.'
+          ]
+        },
+        cases: {
+          title: 'Cases & Case Battles — Правила',
+          items: [
+            'В режиме «Соло» открывается один кейс с выпадением предмета из списка дропа.',
+            'В «Баттл 1v1» вы и бот открываете выбранное число кейсов; побеждает больший суммарный дроп.',
+            'При победе в баттле весь банк раундов зачисляется на баланс.'
+          ]
+        },
+        scratch: {
+          title: 'Scratch — Правила',
+          items: [
+            'Купите билет выбранного уровня и откройте 4 слота вручную или кнопкой авто-открытия.',
+            'Три одинаковых призовых символа приносят соответствующую награду.',
+            'Четыре одинаковых символа удваивают приз (x2).'
+          ]
+        },
+        chicken: {
+          title: 'Chicken Road — Правила',
+          items: [
+            'Начните переход и продвигайтесь по полосам трассы (до 10 полос).',
+            'Каждый успешный шаг повышает множитель; забрать выигрыш можно в любой момент.',
+            'Столкновение с трафиком на полосе завершает забег потерей ставки.'
+          ]
+        },
+        holdem: {
+          title: 'Texas Hold’em — Правила',
+          items: [
+            'Сделайте ставку Ante (и при желании побочную ставку AA Bonus на пару тузов на флопе).',
+            'Посмотрите свои 2 карты и 3 карты флопа, затем нажмите «Колл (2×)» для открытия тёрна и ривера или «Фолд».',
+            'Дилер квалифицируется от пары четвёрок (44+); сравнение идёт по лучшей 5-карточной комбинации.'
+          ]
+        },
+        reactor: {
+          title: 'Sulfur Reactor — Правила',
+          items: [
+            'Запустите реактор и подавайте заряды в ядро: «Импульс» (стабильнее), «Форсаж» или «Сверхзаряд».',
+            'Каждый успешный заряд умножает текущий множитель, но повышает риск перегрева/срыва.',
+            'Нажмите «Забрать», чтобы зафиксировать накопленный выигрыш до перегрузки ядра.'
+          ]
+        }
+      };
+
+      const rulesModal = $('rulesModal');
+      if (rulesModal) {
+        rulesModal.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => rulesModal.close()));
+        rulesModal.addEventListener('click', e => { if (e.target === rulesModal) rulesModal.close(); });
+      }
+      if ($('openRulesBtn')) {
+        $('openRulesBtn').addEventListener('click', () => {
+          const info = GAME_RULES[activeGameId] || {
+            title: 'Правила игры',
+            items: ['Выберите сумму ставки и нажмите кнопку запуска раунда. Выигрыш зачисляется автоматически.']
+          };
+          $('rulesTitle').textContent = info.title;
+          $('rulesBody').innerHTML = info.items.map((txt, idx) => `
+            <div class="flex items-start gap-2.5 rounded-xl bg-base/80 b-subtle p-3">
+              <span class="w-5 h-5 rounded-md bg-violet/20 text-[#c4b5fd] font-display font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+              <span>${txt}</span>
+            </div>`).join('');
+          if (!rulesModal.open) rulesModal.showModal();
+        });
+      }
 
       PF.init();
       loadInitialState();
