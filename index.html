@@ -202,6 +202,34 @@
         box-shadow: 0 0 0 2px rgba(212,248,51,.3), 0 5px 16px rgba(0,0,0,.3);
       }
     }
+    /* ===== Фоновая текстура (тонкий шум поверх фона) ===== */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .05;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      background-size: 200px 200px;
+    }
+
+    /* ===== Кастомный скроллбар ===== */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #0c0e14; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #d4f833 0%, #7c5cff 100%);
+      border-radius: 999px;
+      border: 2px solid #0c0e14;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #e6ff5c 0%, #9a7bff 100%);
+    }
+    ::-webkit-scrollbar-corner { background: #0c0e14; }
+    @supports not selector(::-webkit-scrollbar) {
+      * { scrollbar-width: thin; scrollbar-color: #7c5cff #0c0e14; }
+    }
+
     /* VIP club visual system */
     #vipModal > div {
       border-color: rgba(255,255,255,.09);
@@ -1074,7 +1102,6 @@
       left: 135%;
     }
 
-
     /* ===== 11. Tower ===== */
     .tw-row{display:grid;gap:8px;align-items:center;padding:4px 6px;border-radius:11px;border:1px solid transparent;transition:all .2s ease}
     .tw-row.cur{background:rgba(212,248,51,.06);border-color:rgba(212,248,51,.42);box-shadow:0 0 18px -6px rgba(212,248,51,.45)}
@@ -1370,10 +1397,6 @@
       backdrop-filter: blur(16px) saturate(135%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
       box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
-    }
-    .b-subtle {
-      border: 1px solid rgba(255, 255, 255, 0.085);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
 
     /* Tactile 3D Mechanical Buttons */
@@ -1759,7 +1782,6 @@
       background-color: rgba(124, 92, 255, 0.07) !important;
     }
 
-
     /* Per-icon accent highlight for sidebar navigation & games */
     .side-acc-sulfur { --acc-rgb: 212, 248, 51; --acc-hex: #d4f833; }
     .side-acc-violet { --acc-rgb: 167, 139, 250; --acc-hex: #a78bfa; }
@@ -1871,7 +1893,6 @@
       color: #ffffff;
     }
 
-
     /* Redesigned Texas Hold'em Cards & Live Dealer Hand-Deal Animation */
     #gameModal [data-game="holdem"] .pcard {
       width: 84px;
@@ -1960,7 +1981,6 @@
         transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
       }
     }
-
 
     /* Rich Game Header, "В лобби" Button, Balance Capsule & Text Effects */
     .gm-topbar {
@@ -2082,6 +2102,860 @@
       background: linear-gradient(145deg, rgba(42, 48, 72, 0.95), rgba(24, 28, 44, 0.98)) !important;
       border-color: rgba(167, 139, 250, 0.32) !important;
       box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Quick Info button on game cards + enhanced rules button */
+    .orig-info-btn {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      z-index: 25;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(12, 14, 23, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+      transition: transform .15s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .orig-info-btn:hover {
+      background: #7c5cff;
+      border-color: #d4f833;
+      color: #ffffff;
+      transform: scale(1.08);
+    }
+    .gm-rules-btn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.24), rgba(212, 248, 51, 0.12));
+      border: 1px solid rgba(212, 248, 51, 0.34);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 14px -6px rgba(124, 92, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .gm-rules-btn:hover {
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.36), rgba(212, 248, 51, 0.2));
+      border-color: #d4f833;
+      box-shadow: 0 6px 18px -5px rgba(212, 248, 51, 0.45);
+    }
+
+    /* ===== Unified game top bar (v2) ===== */
+    .gm-bar {
+      position: relative;
+      background: linear-gradient(180deg, #1a1e2c 0%, #121522 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 6px 20px -14px rgba(0, 0, 0, 0.8);
+    }
+    .gm-bar::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124, 92, 255, 0.5), rgba(212, 248, 51, 0.35), transparent);
+      pointer-events: none;
+    }
+    .gm-divider {
+      width: 1px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+    .gm-title {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      text-shadow: none;
+      filter: none;
+      background: none;
+      -webkit-text-fill-color: #ffffff;
+    }
+    .gm-orig-pill {
+      height: 22px;
+      padding: 0 8px;
+      align-items: center;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ddd6fe;
+      background: rgba(124, 92, 255, 0.18);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      box-shadow: none;
+    }
+
+    /* Buttons: one height, one radius, one type scale */
+    .gm-btn {
+      --acc: #e2e8f0;
+      height: 36px;
+      min-width: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      color: #e2e8f0;
+      background: transparent;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      box-shadow: none;
+    }
+    .gm-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--acc);
+    }
+    .gm-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      box-shadow: none;
+    }
+    .gm-btn:hover svg {
+      filter: drop-shadow(0 0 4px color-mix(in srgb, var(--acc) 70%, transparent));
+    }
+    .gm-btn-icon {
+      width: 36px;
+      padding: 0;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .gm-btn-icon svg { color: #cbd5e1; }
+    .gm-btn-icon-sm { padding: 0 10px; }
+    @media (max-width: 639px) {
+      .gm-btn-icon-sm { width: 36px; padding: 0; }
+    }
+
+    /* Lobby: the single primary action */
+    .gm-btn-lobby {
+      color: #ffffff;
+      background: rgba(212, 248, 51, 0.1);
+      border-color: rgba(212, 248, 51, 0.35);
+      padding: 0 14px;
+    }
+    .gm-btn-lobby:hover {
+      background: rgba(212, 248, 51, 0.18);
+      border-color: rgba(212, 248, 51, 0.6);
+    }
+    .gm-lobby-arrow { color: #d4f833; font-size: 14px; }
+    .gm-btn-lobby:hover .gm-lobby-arrow { transform: translateX(-2px); }
+    .gm-btn-lobby::after { display: none; }
+
+    /* Utility cluster: tiles grouped in one container */
+    .gm-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Balance: the only highlighted element */
+    .gm-bal {
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px 0 6px;
+      border-radius: 12px;
+      white-space: nowrap;
+      background: rgba(212, 248, 51, 0.07);
+      border: 1px solid rgba(212, 248, 51, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .gm-bal-coin {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #d4f833;
+      color: #0c0e14;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      box-shadow: none;
+    }
+    .gm-bal-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+    .gm-bal-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+    .gm-bal-cur {
+      font-size: 12px;
+      font-weight: 600;
+      color: #d4f833;
+    }
+
+    /* ===== Game tab bar: pill tabs with accent glow ===== */
+    #gameTabsBar {
+      position: relative;
+      gap: 8px;
+      padding: 10px 16px;
+      background: linear-gradient(180deg, rgba(18, 21, 32, 0.92), rgba(12, 14, 20, 0.9));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+    }
+    .gt-tab {
+      --acc-rgb: 255, 255, 255;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 12px 0 6px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: none;
+      transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .gt-ico {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: rgba(var(--acc-rgb), 0.12);
+      color: rgb(var(--acc-rgb));
+    }
+    .gt-ico svg { width: 15px; height: 15px; }
+    .gt-tab:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.14);
+      transform: none;
+    }
+    .gt-tab.is-active {
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(var(--acc-rgb), 0.22), rgba(var(--acc-rgb), 0.07));
+      border-color: rgba(var(--acc-rgb), 0.55);
+      box-shadow: 0 6px 18px -8px rgba(var(--acc-rgb), 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .gt-tab.is-active .gt-ico {
+      background: rgba(var(--acc-rgb), 0.25);
+    }
+    .gt-tab.is-active::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: -11px;
+      height: 2px;
+      border-radius: 2px;
+      background: rgb(var(--acc-rgb));
+      box-shadow: 0 0 10px rgba(var(--acc-rgb), 0.8);
+    }
+
+    /* ===== Round 3: модальные окна, типографика, игровое поле ===== */
+
+    /* Модалки: плавное появление, затемнение с размытием, мягкая тень */
+    dialog[open] {
+      animation: dlgIn .28s cubic-bezier(.2,.8,.2,1) both;
+    }
+    dialog[open]::backdrop {
+      background: rgba(4, 6, 11, .66);
+      backdrop-filter: blur(6px) saturate(110%);
+      -webkit-backdrop-filter: blur(6px) saturate(110%);
+      animation: dlgFade .25s ease both;
+    }
+    dialog[open] > div {
+      box-shadow: 0 30px 80px -24px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .05);
+      border-color: rgba(255, 255, 255, .1);
+    }
+    dialog h2, dialog h3 {
+      letter-spacing: -0.01em;
+    }
+    @keyframes dlgIn {
+      from { opacity: 0; transform: translateY(12px) scale(.97); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes dlgFade {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Игровое поле: глубина сцены и акцентное свечение сверху */
+    .game-pane .bg-base {
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 0%, rgba(124, 92, 255, .14), transparent 70%),
+        #0b0d13 !important;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .035), inset 0 40px 70px -50px rgba(0, 0, 0, .9);
+    }
+    .game-pane .bg-panel {
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, .035), transparent 40%);
+    }
+
+    /* Типографика: мелкие подписи поднимаем до читаемых размеров */
+    [class*="text-[9px]"]  { font-size: 11px !important; }
+    [class*="text-[10px]"] { font-size: 11.5px !important; }
+    [class*="text-[11px]"] { font-size: 12.5px !important; }
+
+    /* Вторичный текст светлее, чтобы читался на тёмном фоне */
+    .text-muted { color: #a7afc4 !important; }
+
+    /* ===== Личный кабинет: шапка, вкладки, карточки ===== */
+    #profileModal > div > div:first-child {
+      background: linear-gradient(180deg, #1c2132 0%, #161a27 100%) !important;
+      padding-top: 18px;
+      padding-bottom: 18px;
+      position: relative;
+    }
+    #profileModal > div > div:first-child::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124, 92, 255, .6), rgba(212, 248, 51, .35), transparent);
+    }
+    #profileModal > div > div:first-child h3 {
+      font-size: 19px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #profileModal > div > div:first-child h3::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d4f833;
+      box-shadow: 0 0 10px rgba(212, 248, 51, .7);
+    }
+
+    /* Вкладки: компактные пилюли вместо «ярлыков» */
+    #profileModal > div > div:nth-child(2) {
+      gap: 6px;
+      padding: 10px 20px;
+      background: rgba(12, 14, 20, .6) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, .06) !important;
+    }
+    #profileModal .cab-tab {
+      height: 34px;
+      padding: 0 12px !important;
+      border-radius: 10px !important;
+      border: 1px solid transparent !important;
+      font-size: 12px;
+      color: #94a3b8 !important;
+      background: transparent;
+      gap: 7px !important;
+    }
+    #profileModal .cab-tab:hover {
+      color: #ffffff !important;
+      background: rgba(255, 255, 255, .06) !important;
+    }
+    #profileModal .cab-tab[aria-selected="true"] {
+      color: #ffffff !important;
+      background: linear-gradient(135deg, rgba(124, 92, 255, .26), rgba(124, 92, 255, .08)) !important;
+      border-color: rgba(167, 139, 250, .5) !important;
+      box-shadow: 0 6px 16px -8px rgba(124, 92, 255, .6), inset 0 1px 0 rgba(255, 255, 255, .08);
+    }
+    #profileModal .cab-tab-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Карточки обзора: единый стиль и одинаковый отступ */
+    #cabPaneOverview > div {
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      background: linear-gradient(180deg, rgba(28, 32, 48, .72), rgba(16, 19, 30, .92));
+      box-shadow: 0 12px 26px -20px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .04);
+      padding: 16px;
+    }
+
+    /* ===== VIP-клуб: шапка и баннер текущего уровня ===== */
+    #vipModal > div > div:first-child {
+      background: linear-gradient(180deg, #1c2132 0%, #161a27 100%) !important;
+      padding-top: 18px !important;
+      padding-bottom: 18px !important;
+      position: relative;
+    }
+    #vipModal > div > div:first-child::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124, 92, 255, .6), rgba(212, 248, 51, .35), transparent);
+    }
+    #vipModal > div > div:first-child h3 {
+      font-size: 19px;
+      letter-spacing: -0.01em;
+    }
+    #vipModal > div > div:first-child p {
+      font-size: 12.5px !important;
+      color: #a7afc4 !important;
+      margin-top: 2px;
+    }
+
+    /* Баннер уровня: крупный уровень, один акцент для прогресса */
+    #vipModal > div > div:nth-child(2) > div:first-child {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 120% at 0% 0%, rgba(124, 92, 255, .22), transparent 60%),
+        linear-gradient(160deg, #1b1f2f 0%, #121522 100%) !important;
+      border-color: rgba(167, 139, 250, .25) !important;
+    }
+    #vmRank {
+      font-size: 28px;
+      letter-spacing: -0.01em;
+      background: linear-gradient(90deg, #ffffff, #e9e3ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(0 0 10px rgba(167, 139, 250, .35));
+    }
+    #vmPct {
+      color: #d4f833 !important;
+      font-size: 22px;
+      text-shadow: 0 0 12px rgba(212, 248, 51, .35);
+    }
+    #vipModal [data-vip-progress] {
+      height: 10px;
+      background: rgba(0, 0, 0, .35);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5);
+    }
+    #vmBar {
+      background: linear-gradient(90deg, #7c5cff, #a78bfa) !important;
+      box-shadow: 0 0 12px rgba(124, 92, 255, .6);
+    }
+
+    /* ===== Wheel: футуристичное колесо ===== */
+    #wheelRot {
+      filter: drop-shadow(0 0 22px rgba(124, 92, 255, .32));
+    }
+    #wheelRot svg { overflow: visible; }
+
+    /* ===== Dice: перетаскиваемый шанс, редактируемый икс, турбо ===== */
+    #dcBar { height: 20px; }
+    .dc-knob {
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      margin-top: -11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff, #d4f833 62%, #8ba600);
+      box-shadow: 0 0 0 3px rgba(12, 14, 20, .92), 0 0 16px rgba(212, 248, 51, .75);
+      pointer-events: none;
+      transition: left .12s ease;
+    }
+    #dcBar:active .dc-knob { transition: none; }
+    .dc-mult-in {
+      width: 64px;
+      background: transparent;
+      text-align: right;
+      color: #d4f833;
+      font-weight: 800;
+      border-bottom: 1px solid rgba(212, 248, 51, .3);
+      outline: none;
+      -moz-appearance: textfield;
+    }
+    .dc-mult-in::-webkit-outer-spin-button,
+    .dc-mult-in::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .dc-mult-in:focus { border-color: #d4f833; }
+    .dc-turbo {
+      width: 56px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .1);
+      color: #fbbf24;
+      font-size: 18px;
+      transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .dc-turbo:hover { background: rgba(251, 191, 36, .1); border-color: rgba(251, 191, 36, .4); }
+    .dc-turbo.is-on {
+      background: linear-gradient(135deg, rgba(251, 191, 36, .32), rgba(251, 191, 36, .08));
+      border-color: rgba(251, 191, 36, .75);
+      box-shadow: 0 0 18px -4px rgba(251, 191, 36, .6);
+    }
+
+    /* ===== Dice: турбо как строка-переключатель, икс до 9900x ===== */
+    .dc-turbo {
+      width: 100%;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(255, 255, 255, .09);
+    }
+    .dc-turbo-ico { color: #fbbf24; font-size: 15px; line-height: 1; }
+    .dc-turbo-state {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    .dc-turbo:hover { background: rgba(251, 191, 36, .07); border-color: rgba(251, 191, 36, .35); }
+    .dc-turbo.is-on {
+      background: linear-gradient(90deg, rgba(251, 191, 36, .22), rgba(251, 191, 36, .06));
+      border-color: rgba(251, 191, 36, .6);
+      box-shadow: 0 0 16px -6px rgba(251, 191, 36, .55);
+      color: #ffffff;
+    }
+    .dc-turbo.is-on .dc-turbo-state { color: #fde68a; }
+
+    /* ===== Dice: Меньше/Больше порога ===== */
+    .dc-dir-btn {
+      height: 34px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+      background: transparent;
+      transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .dc-dir-btn:hover { color: #ffffff; background: rgba(255, 255, 255, .06); }
+    .dc-dir-btn.is-on {
+      color: #0c0e14;
+      background: #d4f833;
+      box-shadow: 0 0 14px -4px rgba(212, 248, 51, .6);
+    }
+
+    /* ===== Mines: выбранные клетки для автоигры ===== */
+    .mine-tile[data-pat="1"] {
+      outline: 2px solid #d4f833;
+      outline-offset: 2px;
+      box-shadow: 0 0 14px rgba(212, 248, 51, .45);
+    }
+
+    /* ===== Blackjack: метка мягкая / жёсткая ===== */
+    .bj-kind, .bj-kd span {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+    .bj-kind.soft, .bj-kd .soft {
+      color: #ddd6fe;
+      background: rgba(124, 92, 255, .24);
+      border: 1px solid rgba(167, 139, 250, .55);
+      box-shadow: 0 0 10px -3px rgba(124, 92, 255, .6);
+    }
+    .bj-kind.hard, .bj-kd .hard {
+      color: #94a3b8;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    /* ===== Game top bar: баланс с кнопкой пополнения, закрытие справа ===== */
+    .gm-bal { padding: 0 5px 0 6px; gap: 8px; }
+    .gm-bal-add {
+      width: 26px;
+      height: 26px;
+      margin-left: 2px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1;
+      color: #d4f833;
+      background: rgba(212, 248, 51, .14);
+      border: 1px solid rgba(212, 248, 51, .45);
+      transition: background-color .2s ease, box-shadow .2s ease;
+    }
+    .gm-bal-add:hover {
+      background: rgba(212, 248, 51, .3);
+      box-shadow: 0 0 12px -2px rgba(212, 248, 51, .6);
+    }
+    .gm-group-close { padding: 3px; }
+    .gm-close:hover { color: #ffffff; }
+
+    /* ===== Общие доработки: гость, телефон ===== */
+    .gm-login-btn {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0c0e14;
+      background: #d4f833;
+      box-shadow: 0 6px 18px -8px rgba(212, 248, 51, .7);
+      transition: background-color .2s ease, box-shadow .2s ease;
+    }
+    .gm-login-btn:hover { background: #e1ff57; box-shadow: 0 8px 22px -8px rgba(212, 248, 51, .9); }
+
+    @media (max-width: 639px) {
+      .gm-bar { gap: 6px; padding-left: 8px; padding-right: 8px; }
+      .gm-bar .gm-divider { display: none; }
+      .gm-title { font-size: 15px; }
+      .gm-btn-lobby { padding: 0 10px; }
+      #openRulesBtn { width: 36px; min-width: 36px; padding: 0; }
+      #openRulesBtn span { display: none; }
+      .gm-group { padding: 2px; gap: 0; }
+      .gm-btn-icon-sm { width: 34px; padding: 0; }
+      .gm-bal { height: 34px; padding: 0 4px 0 4px; gap: 5px; }
+      .gm-bal-value { font-size: 12px; }
+      .gm-bal-cur { display: none; }
+      .gm-bal-add { width: 24px; height: 24px; }
+      .gm-login-btn { height: 34px; padding: 0 12px; }
+      .gm-group-close .gm-btn { width: 32px; }
+    }
+
+    /* Турбо в Limbo и Plinko использует тот же переключатель, что и Dice */
+    .dc-turbo { margin-bottom: 8px; }
+
+    /* ===== Лобби: промо, лента, VIP, поиск, Originals, лента ставок, ритм ===== */
+
+    /* 1. Промо: бонус выделен, подписи читаются на картинке */
+    #promoBonusCard {
+      box-shadow: 0 0 0 1px rgba(212, 248, 51, .28), 0 16px 40px -20px rgba(212, 248, 51, .5);
+    }
+    .promo-card .promo-scrim {
+      background: linear-gradient(180deg, rgba(8, 10, 16, .05) 0%, rgba(8, 10, 16, .55) 55%, rgba(8, 10, 16, .92) 100%) !important;
+    }
+    .promo-card h2 {
+      font-size: 18px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, .7);
+    }
+
+    /* 2. Лента «Live заносы»: заметная полоса */
+    .live-ticker-wrap {
+      background: linear-gradient(90deg, rgba(124, 92, 255, .12), rgba(212, 248, 51, .05));
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 14px;
+    }
+
+    /* 3. VIP-полоса: один акцент для прогресса, крупная сумма */
+    #vipSection {
+      background: linear-gradient(120deg, #1b1d2d 0%, #121421 100%);
+      border-color: rgba(167, 139, 250, .25);
+    }
+    #vipBar {
+      background: linear-gradient(90deg, #7c5cff, #a78bfa) !important;
+      box-shadow: 0 0 12px rgba(124, 92, 255, .55);
+    }
+    #vipPct { color: #d4f833 !important; font-size: 16px; }
+    #vipBarRakeback { font-size: 18px; }
+
+    /* 4. Категории, сортировка, поиск: одна высота и стиль */
+    #catTabs { height: 40px; box-sizing: border-box; }
+    #catTabs .cat-tab { height: 32px; }
+    #sortSelect { height: 40px; box-sizing: border-box; }
+    #searchInput {
+      height: 40px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    #searchInput:focus {
+      border-color: rgba(212, 248, 51, .5);
+      box-shadow: 0 0 0 3px rgba(212, 248, 51, .12);
+    }
+
+    /* 5. Originals: заголовок-акцент и подсветка карточек */
+    #origSection h2 { position: relative; padding-left: 14px; }
+    #origSection h2::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 4px;
+      height: 70%;
+      transform: translateY(-50%);
+      border-radius: 4px;
+      background: linear-gradient(180deg, #d4f833, #7c5cff);
+    }
+    #origList .orig-card:hover { box-shadow: 0 16px 32px -16px rgba(124, 92, 255, .6); }
+
+    /* 6. Лента ставок: ровные строки и читаемые заголовки */
+    section:has(#feedBody) thead th {
+      font-size: 11px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+    #feedBody td { padding-top: 10px; padding-bottom: 10px; font-variant-numeric: tabular-nums; }
+    #feedBody tr:nth-child(odd) { background: rgba(255, 255, 255, .015); }
+
+    /* 7. Единый ритм между секциями */
+    main > * + * { margin-top: 24px !important; }
+    main > section.pt-2 { padding-top: 0 !important; }
+
+    /* 8. Подвал */
+    footer { font-size: 12px; color: #7d86a0; }
+
+    /* ===== Общий визуал: атмосфера, появление, акценты, призыв к действию ===== */
+
+    /* Атмосфера: мягкие световые пятна за всем интерфейсом */
+    body {
+      background-image:
+        radial-gradient(ellipse 60% 40% at 8% -5%, rgba(124, 92, 255, .16), transparent 60%),
+        radial-gradient(ellipse 50% 35% at 96% 8%, rgba(212, 248, 51, .07), transparent 60%),
+        radial-gradient(ellipse 70% 40% at 50% 110%, rgba(56, 189, 248, .07), transparent 60%);
+      background-attachment: fixed;
+    }
+
+    /* Появление блоков лобби: плавно, по очереди */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+    main > section {
+      animation: riseIn .55s cubic-bezier(.2, .8, .2, 1) both;
+    }
+    main > section:nth-child(2) { animation-delay: .05s; }
+    main > section:nth-child(3) { animation-delay: .1s; }
+    main > section:nth-child(4) { animation-delay: .15s; }
+    main > section:nth-child(5) { animation-delay: .2s; }
+    main > section:nth-child(6) { animation-delay: .25s; }
+
+    /* Главные кнопки: блик при наведении */
+    button.bg-sulfur { position: relative; overflow: hidden; }
+    button.bg-sulfur::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+      transform: skewX(-20deg);
+      pointer-events: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      button.bg-sulfur:hover::after {
+        left: 130%;
+        transition: left .7s ease;
+      }
+    }
+
+    /* Карточки игр: сильнее реагируют на наведение */
+    .orig-card, .game-card {
+      transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease, border-color .25s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .orig-card:hover, .game-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(212, 248, 51, .35);
+        box-shadow: 0 18px 36px -18px rgba(212, 248, 51, .35), 0 0 0 1px rgba(212, 248, 51, .12);
+      }
+    }
+
+    /* Заголовки секций: градиентный акцент, читаются как бренд */
+    main h2 {
+      background: linear-gradient(90deg, #ffffff 0%, #ffffff 60%, #d9e6ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    /* Заголовки внутри карточек оставляем белыми */
+    main h2 .text-white, .promo-card h2, #origSection h2 { -webkit-text-fill-color: #ffffff; color: #ffffff; background: none; }
+
+    /* Unified Cyber-Glass Tag Capsule on Game Covers */
+    .orig-tag-capsule {
+      --cap-rgb: 212, 248, 51;
+      --cap-hex: #d4f833;
+      --cap-grad: linear-gradient(135deg, #e7ff6b 0%, #d4f833 55%, #a8cc0c 100%);
+      --cap-fg: #090b11;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 9px;
+      padding: 2px;
+      background: rgba(10, 12, 20, 0.82);
+      border: 1px solid rgba(var(--cap-rgb), 0.45);
+      backdrop-filter: blur(10px) saturate(140%);
+      box-shadow:
+        0 6px 16px -4px rgba(0, 0, 0, 0.72),
+        0 0 14px -4px rgba(var(--cap-rgb), 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .orig-tag-capsule.cap-sulfur  { --cap-rgb: 212, 248, 51; --cap-hex: #d4f833; --cap-grad: linear-gradient(135deg, #ecff78 0%, #d4f833 60%, #a5c908 100%); --cap-fg: #090b11; }
+    .orig-tag-capsule.cap-emerald { --cap-rgb: 34, 197, 94;  --cap-hex: #4ade80; --cap-grad: linear-gradient(135deg, #4ade80 0%, #22c55e 60%, #15803d 100%); --cap-fg: #051b0e; }
+    .orig-tag-capsule.cap-rose    { --cap-rgb: 244, 63, 94;  --cap-hex: #fb7185; --cap-grad: linear-gradient(135deg, #fb7185 0%, #f43f5e 60%, #be123c 100%); --cap-fg: #ffffff; }
+    .orig-tag-capsule.cap-violet  { --cap-rgb: 139, 92, 246; --cap-hex: #c4b5fd; --cap-grad: linear-gradient(135deg, #a78bfa 0%, #7c5cff 60%, #5b21b6 100%); --cap-fg: #ffffff; }
+    .orig-tag-capsule.cap-sky     { --cap-rgb: 56, 189, 248; --cap-hex: #7dd3fc; --cap-grad: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 60%, #0284c7 100%); --cap-fg: #061826; }
+    .orig-tag-capsule.cap-amber   { --cap-rgb: 251, 191, 36; --cap-hex: #fde047; --cap-grad: linear-gradient(135deg, #fde047 0%, #f59e0b 60%, #b45309 100%); --cap-fg: #140c02; }
+
+    .orig-tag-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--cap-grad);
+      color: var(--cap-fg);
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .orig-tag-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: currentColor;
+      opacity: 0.85;
+    }
+    .orig-tag-mult {
+      padding: 2px 6px 2px 5px;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      color: var(--cap-hex);
+      text-shadow: 0 0 8px rgba(var(--cap-rgb), 0.45);
+      font-variant-numeric: tabular-nums;
     }
 
   </style>
@@ -2342,17 +3216,29 @@
 
 
       <!-- 3. NAVIGATION TABS & SEARCH BAR -->
-      <section class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <section class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
         <div id="catTabs" class="flex items-center gap-1 p-1 rounded-xl bg-panel b-subtle overflow-x-auto no-scrollbar">
           <button data-cat="all" aria-pressed="true" class="cat-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-panel2 text-white whitespace-nowrap transition">Лобби</button>
           <button data-cat="orig" aria-pressed="false" class="cat-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-white whitespace-nowrap transition">Оригиналы</button>
+          <button data-cat="hot" aria-pressed="false" class="cat-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-white whitespace-nowrap transition">🔥 Популярные</button>
+          <button data-cat="arcade" aria-pressed="false" class="cat-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-white whitespace-nowrap transition">⚡ Быстрые</button>
           <button data-cat="table" aria-pressed="false" class="cat-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-muted hover:text-white whitespace-nowrap transition">Настольные игры</button>
         </div>
 
-        <div class="relative md:w-72">
-          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
-          <input id="searchInput" type="search" aria-label="Поиск по играм" autocomplete="off" placeholder="Поиск игры..." class="w-full pl-10 pr-16 py-2.5 rounded-xl bg-panel b-subtle text-sm text-white placeholder-muted focus:outline-none focus:border-violet transition">
-          <kbd class="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-md bg-base b-subtle text-[10px] font-semibold text-muted">Ctrl K</kbd>
+        <div class="flex items-center gap-2 shrink-0">
+          <select id="sortSelect" aria-label="Сортировка игр" class="px-3 py-2.5 rounded-xl bg-panel b-subtle text-xs sm:text-sm font-semibold text-slate-200 focus:outline-none focus:border-violet transition cursor-pointer">
+            <option value="default">По умолчанию</option>
+            <option value="online">По онлайну ↓</option>
+            <option value="mult">По макс. иксу ↓</option>
+            <option value="az">По названию A–Z</option>
+          </select>
+
+          <div class="relative flex-1 sm:w-64 lg:w-72">
+            <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+            <input id="searchInput" type="text" aria-label="Поиск по играм" autocomplete="off" placeholder="Поиск (Crash, Мины, Покер...)" class="w-full pl-10 pr-16 py-2.5 rounded-xl bg-panel b-subtle text-sm text-white placeholder-muted focus:outline-none focus:border-violet transition">
+            <button id="searchClearBtn" type="button" hidden aria-label="Очистить поиск" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md bg-panel2 hover:bg-white/15 text-xs font-bold text-slate-300 hover:text-white flex items-center justify-center transition">✕</button>
+            <kbd id="searchKbdHint" class="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-md bg-base b-subtle text-[10px] font-semibold text-muted pointer-events-none">Ctrl K</kbd>
+          </div>
         </div>
       </section>
 
@@ -2553,6 +3439,15 @@
             </div>
           </div>
 
+          <!-- Achievements / Badges -->
+          <div class="rounded-2xl bg-panel b-subtle p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white">Достижения игрока</span>
+              <span id="achCountLbl" class="text-[11px] font-display font-bold text-sulfur">0 / 4</span>
+            </div>
+            <div id="profAchievements" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
           <!-- Actions -->
           <div class="grid grid-cols-2 gap-2.5 pt-1">
             <button id="profToVipBtn" class="py-2.5 rounded-xl bg-violet hover:bg-[#8c6eff] text-white font-bold text-xs sm:text-sm transition">VIP-клуб</button>
@@ -2593,9 +3488,13 @@
 
         <!-- TAB 3: TRANSACTIONS -->
         <div id="cabPaneTx" hidden class="cab-pane space-y-3">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-bold text-white">История операций и бонусов</span>
-            <span class="text-[11px] text-muted">Последние 40 записей</span>
+            <div id="txFilterBar" class="flex items-center gap-1 p-0.5 rounded-lg bg-base b-subtle text-[10px]">
+              <button type="button" data-tx-filter="all" class="tx-flt px-2.5 py-1 rounded-md font-bold bg-panel2 text-white transition">Все</button>
+              <button type="button" data-tx-filter="plus" class="tx-flt px-2.5 py-1 rounded-md font-semibold text-emerald/85 hover:text-white transition">Начисления</button>
+              <button type="button" data-tx-filter="vault" class="tx-flt px-2.5 py-1 rounded-md font-semibold text-sulfur/85 hover:text-white transition">Сейф</button>
+            </div>
           </div>
           <div id="txList" class="space-y-2 max-h-[340px] overflow-y-auto pr-1"></div>
         </div>
@@ -2872,31 +3771,53 @@
           </div>
         </div>
       </div>
-      <!-- Top Game Header (Styled Cyber-Lab Bar) -->
-      <div class="gm-topbar h-14 px-3 sm:px-5 flex items-center justify-between gap-2 sm:gap-3 shrink-0">
-        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-          <button data-close class="gm-lobby-btn shrink-0" aria-label="В лобби">
-            <span class="gm-lobby-arrow">←</span><span class="hidden sm:inline">В лобби</span>
+      <!-- Top Game Header -->
+      <header class="gm-bar h-16 px-3 sm:px-5 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <button data-close class="gm-btn gm-btn-lobby shrink-0" aria-label="В лобби">
+            <span class="gm-lobby-arrow" aria-hidden="true">←</span><span class="hidden sm:inline">В лобби</span>
           </button>
+          <span class="gm-divider hidden sm:block" aria-hidden="true"></span>
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="gm-orig-pill hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-display font-extrabold uppercase tracking-widest shrink-0">Original</span>
-            <h3 id="gmTitle" class="gm-title-glow font-display font-bold text-[16px] sm:text-[19px] tracking-tight truncate">Game</h3>
+            <span class="gm-orig-pill hidden sm:inline-flex">Original</span>
+            <h3 id="gmTitle" class="gm-title truncate">Game</h3>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          <button id="openRulesBtn" type="button" title="Правила игры" class="gm-rules-btn gm-action-pill shrink-0"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.8 9a2.3 2.3 0 0 1 4.4.8c0 1.6-2.2 2.2-2.2 3.7M12 17h.01"/></svg><span class="hidden sm:inline">Правила</span></button>
-          <button id="openLiveStatsBtn" type="button" title="Live Stats (статистика сессии)" class="gm-action-pill gm-pill-stats px-2 sm:px-3 h-8 rounded-xl text-[11px] font-bold text-sulfur flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 7h4v4"/></svg><span class="hidden sm:inline">Live Stats</span></button>
-          <button id="openPfGameBtn" type="button" title="Проверить честность (Provably Fair)" class="gm-action-pill gm-pill-pf px-2 sm:px-3 h-8 rounded-xl text-[11px] font-bold text-emerald flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5l1.8 1.8 3.7-4"/></svg><span class="hidden sm:inline">Честность</span></button>
-          <button id="sfxBtn" type="button" class="gm-action-pill w-8 h-8 rounded-xl text-sm flex items-center justify-center" aria-label="Звук">🔊</button>
-          <div id="gmBalWrap" hidden class="gm-bal-capsule flex items-center gap-2 px-2.5 sm:px-3.5 h-8 rounded-xl whitespace-nowrap">
-            <span class="gm-bal-coin">₽</span>
-            <span class="hidden md:inline text-[11px] font-semibold text-slate-400">Баланс:</span>
-            <span id="gmBal" class="font-display font-extrabold text-xs sm:text-sm text-white tabular-nums tracking-tight">0</span>
-            <span class="text-[11px] font-bold text-sulfur">₽</span>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div class="gm-group">
+            <button id="openRulesBtn" type="button" title="Правила игры" class="gm-btn" style="--acc:#c4b5fd">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 0 1 4.4.8c0 1.6-2.2 2.2-2.2 3.7M12 17h.01"/></svg>
+              <span>Правила</span>
+            </button>
+            <button id="openLiveStatsBtn" type="button" title="Live Stats (статистика сессии)" class="gm-btn gm-btn-icon-sm sm:w-auto" style="--acc:#d4f833">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+              <span class="hidden sm:inline">Live Stats</span>
+            </button>
+            <button id="openPfGameBtn" type="button" title="Проверить честность (Provably Fair)" class="gm-btn gm-btn-icon-sm sm:w-auto" style="--acc:#22c55e">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/><path d="M9.5 12.5l1.8 1.8 3.7-4"/></svg>
+              <span class="hidden sm:inline">Честность</span>
+            </button>
           </div>
-          <button data-close class="gm-action-pill w-8 h-8 rounded-xl text-muted hover:text-white flex items-center justify-center" aria-label="Закрыть">✕</button>
+
+          <div class="gm-group">
+            <button id="sfxBtn" type="button" class="gm-btn gm-btn-icon" aria-label="Звук"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>
+          </div>
+          <div id="gmBalWrap" hidden class="gm-bal">
+            <span class="gm-bal-coin" aria-hidden="true">₽</span>
+            <span class="gm-bal-label hidden md:inline">Баланс</span>
+            <span id="gmBal" class="gm-bal-value">0</span>
+            <span class="gm-bal-cur">₽</span>
+            <button id="gmTopup" type="button" class="gm-bal-add" aria-label="Пополнить баланс" title="Пополнить баланс">+</button>
+          </div>
+          <button id="gmLogin" type="button" class="gm-login-btn" hidden>Войти</button>
+          <div class="gm-group gm-group-close">
+            <button data-close class="gm-btn gm-btn-icon" aria-label="Закрыть">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
       <!-- Quick-Switch Game Tabs Bar -->
       <div id="gameTabsBar" class="px-3 sm:px-4 py-2 bg-base/70 border-b border-white/[0.07] flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0"></div>
@@ -2995,20 +3916,26 @@
             </div>
             <div>
               <div class="flex justify-between text-xs mb-1.5"><span class="text-muted">Шанс выигрыша</span><span class="font-display font-bold text-white"><span id="dcChance">50</span>%</span></div>
-              <input id="dcRange" type="range" min="2" max="95" value="50" class="w-full accent-sulfur">
+              <input id="dcRange" type="range" min="0.01" max="99.99" step="0.01" value="50" class="w-full accent-sulfur">
+            </div>
+            <div class="dc-dir grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-base b-subtle">
+              <button type="button" data-dir="under" class="dc-dir-btn is-on">Меньше порога</button>
+              <button type="button" data-dir="over" class="dc-dir-btn">Больше порога</button>
             </div>
             <div class="flex justify-between text-xs bg-base b-subtle rounded-xl p-3">
-              <span class="text-muted">Множитель (RTP 98%)</span>
-              <span id="dcMult" class="font-display font-bold text-sulfur">x1.96</span>
+              <span class="text-muted">Целевой икс (RTP 98%)</span>
+              <span class="flex items-center gap-0.5 font-display font-bold text-sulfur">x<input id="dcMultIn" type="number" min="0.98" max="9900" step="0.01" value="1.96" class="dc-mult-in" aria-label="Целевой множитель"></span>
             </div>
+            <button id="dcTurbo" type="button" class="dc-turbo" aria-pressed="false" title="Турбо: раунд без анимации"><span class="dc-turbo-ico">⚡</span><span class="dc-turbo-txt">Турбо-раунд</span><span class="dc-turbo-state">выкл</span></button>
             <button id="dcBtn" class="w-full py-3.5 rounded-xl bg-sulfur hover:bg-[#e1ff57] text-base font-bold text-sm transition active:scale-95">Бросить</button>
             <p id="dcMsg" class="text-xs text-muted">Выпавшее число должно быть меньше выбранного шанса.</p>
           </div>
           <div class="p-4 sm:p-6 flex flex-col justify-center gap-5 sm:gap-8 min-h-[205px] md:min-h-[380px]">
             <div id="dcVal" class="font-display font-bold text-5xl sm:text-7xl text-center text-white tabular-nums">50.00</div>
-            <div class="relative h-4 rounded-full bg-rose/80 overflow-visible mx-2">
+            <div id="dcBar" class="relative h-5 rounded-full bg-rose/80 overflow-visible mx-2 cursor-pointer select-none touch-none" title="Потяни, чтобы выбрать шанс">
               <div id="dcFill" class="absolute inset-y-0 left-0 rounded-full bg-emerald transition-all duration-150" style="width:50%"></div>
               <div id="dcPin" class="absolute -top-2 w-1.5 h-8 rounded-full bg-white shadow-[0_0_12px_#fff] transition-all duration-500" style="left:calc(50% - 3px)"></div>
+              <div id="dcKnob" class="dc-knob" aria-hidden="true"></div>
             </div>
             <div id="dcHist" class="flex flex-wrap justify-center gap-1.5 min-h-[28px]"></div>
           </div>
@@ -3098,7 +4025,7 @@
           </div>
           <div class="p-3.5 sm:p-6 flex flex-col justify-around gap-4 sm:gap-6 min-h-[240px] md:min-h-[380px]">
             <div>
-              <div class="text-xs font-semibold text-muted mb-2">Дилер · <span id="bjDScore" class="text-white">0</span></div>
+              <div class="text-xs font-semibold text-muted mb-2">Дилер · <span id="bjDScore" class="text-white">0</span> <span id="bjDKind"></span></div>
               <div id="bjDHand" class="flex flex-wrap gap-2 sm:gap-2.5 min-h-[78px] sm:min-h-[96px]"></div>
             </div>
             <div><div id="bjPHands" class="flex flex-wrap gap-3"></div></div>
@@ -3156,6 +4083,7 @@
               <span class="text-muted">Шанс: <b id="lmChance" class="text-white">49.00</b>%</span>
               <span class="text-muted">Выплата: <b id="lmWin" class="text-sulfur">100 ₽</b></span>
             </div>
+            <button id="lmTurbo" type="button" class="dc-turbo" aria-pressed="false" title="Турбо: раунд без анимации"><span class="dc-turbo-ico">⚡</span><span class="dc-turbo-txt">Турбо-раунд</span><span class="dc-turbo-state">выкл</span></button>
             <button id="lmBtn" class="w-full py-3.5 rounded-xl bg-sulfur hover:bg-[#e1ff57] text-base font-bold text-sm transition active:scale-95">Играть</button>
             <p id="lmMsg" class="text-xs text-muted">Выпавший множитель должен быть не ниже целевого.</p>
           </div>
@@ -3252,6 +4180,7 @@
                 <option value="16">16 рядов</option>
               </select>
             </div>
+            <button id="plTurbo" type="button" class="dc-turbo" aria-pressed="false" title="Турбо: шарик падает сразу"><span class="dc-turbo-ico">⚡</span><span class="dc-turbo-txt">Турбо-раунд</span><span class="dc-turbo-state">выкл</span></button>
             <button id="plBtn" class="w-full py-3.5 rounded-xl bg-sulfur hover:bg-[#e1ff57] text-base font-bold text-sm transition active:scale-95">Бросить шарик</button>
             <p id="plMsg" class="text-xs text-muted leading-relaxed">Можно бросать несколько шариков подряд!</p>
             <div class="mt-auto pt-2">
@@ -3758,6 +4687,49 @@
     </div>
   </dialog>
 
+  <!-- GAME QUICK PREVIEW MODAL -->
+  <dialog id="gamePreviewModal">
+    <div class="w-[460px] max-w-[94vw] rounded-2xl bg-surface b-subtle shadow-2xl overflow-hidden flex flex-col">
+      <div class="relative h-44 bg-[#12141e] overflow-hidden">
+        <img id="gpImg" src="" alt="" class="w-full h-full object-cover">
+        <div id="gpFallback" hidden class="absolute inset-0"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/45 to-transparent"></div>
+        <button data-close class="absolute top-3 right-3 w-8 h-8 rounded-xl bg-base/80 hover:bg-panel2 b-subtle text-slate-200 hover:text-white flex items-center justify-center backdrop-blur-xs">✕</button>
+        <div class="absolute bottom-3 left-5 right-5 flex items-end justify-between gap-2">
+          <div>
+            <span id="gpTag" class="inline-block px-2 py-0.5 rounded-md bg-sulfur text-base font-display font-extrabold text-[10px] uppercase tracking-wider mb-1">ORIGINAL</span>
+            <h3 id="gpTitle" class="font-display font-bold text-2xl text-white leading-tight">Game</h3>
+          </div>
+          <div class="px-2.5 py-1 rounded-lg bg-base/85 b-subtle text-xs font-semibold text-emerald flex items-center gap-1.5 shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse"></span>
+            <span id="gpOnline">0</span> в игре
+          </div>
+        </div>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="gpDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="rounded-xl bg-base b-subtle p-2.5 text-center">
+            <div class="text-[10px] text-muted uppercase">RTP</div>
+            <div id="gpRtp" class="font-display font-bold text-sm text-emerald mt-0.5">98%</div>
+          </div>
+          <div class="rounded-xl bg-base b-subtle p-2.5 text-center">
+            <div class="text-[10px] text-muted uppercase">Макс. икс</div>
+            <div id="gpMaxX" class="font-display font-bold text-sm text-sulfur mt-0.5">×100</div>
+          </div>
+          <div class="rounded-xl bg-base b-subtle p-2.5 text-center">
+            <div class="text-[10px] text-muted uppercase">Волатильность</div>
+            <div id="gpVol" class="font-display font-bold text-sm text-white mt-0.5">Средняя</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 pt-1">
+          <button id="gpRulesBtn" type="button" class="px-4 py-3 rounded-xl bg-panel2 hover:bg-white/10 text-xs sm:text-sm font-bold text-slate-200 hover:text-white transition shrink-0">Правила</button>
+          <button id="gpPlayBtn" type="button" class="flex-1 py-3 rounded-xl bg-sulfur hover:bg-[#e1ff57] text-base font-display font-extrabold text-sm transition active:scale-95">Играть сейчас →</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <!-- GAME RULES MODAL -->
   <dialog id="rulesModal">
     <div class="w-[500px] max-w-[94vw] max-h-[86dvh] rounded-2xl bg-surface b-subtle shadow-2xl flex flex-col overflow-hidden">
@@ -3916,6 +4888,7 @@
       const rng = () => PF.next();
 
       /* ================= SFX (WebAudio, без файлов) ================= */
+      const SFX_ICON_ON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>`, SFX_ICON_OFF = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>`;
       const SFX = (() => {
         let ctx = null, master = null, muted = false, lastCT = 0;
         try { muted = localStorage.getItem('sulfur_mute') === '1'; } catch (e) {}
@@ -4202,6 +5175,7 @@
         if (!isAuth) bal = 0;
         if ($('hdrWalletWrap')) $('hdrWalletWrap').hidden = !isAuth;
         if ($('gmBalWrap')) $('gmBalWrap').hidden = !isAuth;
+        if ($('gmLogin')) $('gmLogin').hidden = isAuth;
         $('balDisplay').textContent = isAuth ? fmt(bal) : '—';
         $('gmBal').textContent = isAuth ? fmt(bal) : '—';
         if (isAuth) saveProgress();
@@ -4289,6 +5263,26 @@
         const pf = stats.netProfit;
         $('stProfit').textContent = (pf >= 0 ? '+' : '−') + fmt(Math.abs(pf)) + ' ₽';
         $('stProfit').className = `font-display font-bold text-lg mt-0.5 tabular-nums ${pf >= 0 ? 'text-emerald' : 'text-rose'}`;
+
+        const achBox = $('profAchievements');
+        if (achBox) {
+          const achs = [
+            { id: 'first_bet', icon: '⚡', title: 'Первый запуск', sub: 'Сделайте ставку', done: stats.bets >= 1 },
+            { id: 'high_x',    icon: '🚀', title: 'Ловец иксов',   sub: 'Множитель ≥ 5x',  done: stats.maxMult >= 5 },
+            { id: 'wager_10k', icon: '💎', title: 'Активный оборот',sub: 'Оборот ≥ 10 000 ₽',done: wagered >= 10000 },
+            { id: 'vault_pro', icon: '🛡️', title: 'Хранитель сейфа',sub: 'В сейфе ≥ 500 ₽', done: vault >= 500 }
+          ];
+          const doneCnt = achs.filter(a => a.done).length;
+          if ($('achCountLbl')) $('achCountLbl').textContent = `${doneCnt} / ${achs.length}`;
+          achBox.innerHTML = achs.map(a => `
+            <div class="rounded-xl p-2.5 border flex items-center gap-2.5 ${a.done ? 'bg-sulfur/10 border-sulfur/35' : 'bg-base/70 border-white/[0.06] opacity-60'}">
+              <span class="w-8 h-8 rounded-lg ${a.done ? 'bg-sulfur/20 text-sulfur' : 'bg-panel2 text-muted'} flex items-center justify-center text-base shrink-0">${a.icon}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold ${a.done ? 'text-white' : 'text-slate-300'} truncate">${a.title}</div>
+                <div class="text-[10px] text-muted truncate">${a.done ? 'Открыто ✓' : a.sub}</div>
+              </div>
+            </div>`).join('');
+        }
       }
 
       function updateVipUI() {
@@ -4742,76 +5736,131 @@
         $('gameTabsBar').innerHTML = ORIGINALS.map(g => {
           const on = g.id === activeGameId;
           const acc = accStyleForColor(g.color);
-          const activeStyle = on
-            ? `style="background: linear-gradient(135deg, rgba(${acc.rgb}, 0.26), rgba(${acc.rgb}, 0.11)); border: 1px solid rgba(${acc.rgb}, 0.65); color: #ffffff; box-shadow: 0 4px 16px -4px rgba(${acc.rgb}, 0.45);"`
-            : `style="border: 1px solid rgba(255,255,255,0.06);"`;
           return `
-            <button data-switch-game="${g.id}" ${activeStyle} class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${
-              on
-                ? 'text-white shadow-sm'
-                : 'bg-panel/70 text-muted hover:text-white hover:bg-panel2'
-            }">
-              <span class="w-4 h-4 shrink-0 ${g.color}">${g.icon}</span>
-              <span>${g.name}</span>
+            <button data-switch-game="${g.id}" style="--acc-rgb: ${acc.rgb};" class="gt-tab${on ? ' is-active' : ''}" aria-pressed="${on}">
+              <span class="gt-ico ${g.color}">${g.icon}</span>
+              <span class="gt-name">${g.name}</span>
             </button>`;
         }).join('');
       }
 
+      const GAME_DETAILS = {
+        crash:    { tag: 'HOT',     capCls: 'cap-sulfur',  tagCls: 'bg-sulfur text-base', maxX: '×100',   maxVal: 100,   rtp: '96%', vol: 'Высокая',   groups: ['hot', 'arcade'], kw: 'краш ракета график икс', desc: 'Следите за ростом множителя и успейте зафиксировать выплату до момента краша.' },
+        plinko:   { tag: 'PLINKO',  capCls: 'cap-rose',    tagCls: 'bg-rose text-white',  maxX: '×1000',  maxVal: 1000,  rtp: '98%', vol: 'Настраив.', groups: ['hot', 'arcade'], kw: 'плинко шарики пирамида', desc: 'Бросайте шарики через пирамиду штифтов и ловите множители до ×1000 по краям.' },
+        mines:    { tag: 'TOP',     capCls: 'cap-emerald', tagCls: 'bg-emerald text-base',maxX: '×240',   maxVal: 240,   rtp: '98%', vol: 'Настраив.', groups: ['hot', 'arcade'], kw: 'мины сапер алмазы', desc: 'Открывайте алмазы на поле 5×5, обходя скрытые мины, и забирайте куш на любом шаге.' },
+        dice:     { tag: '98% RTP', capCls: 'cap-sky',     tagCls: 'bg-sky text-base',    maxX: '×49',    maxVal: 49,    rtp: '98%', vol: 'Гибкая',    groups: ['arcade'],        kw: 'дайс кости кубик шанс', desc: 'Настройте ползунком свой шанс победы от 2% до 95% и проверьте удачу за секунду.' },
+        bj:       { tag: 'TABLE',   capCls: 'cap-rose',    tagCls: 'bg-rose text-white',  maxX: '×2.5',   maxVal: 2.5,   rtp: '99%', vol: 'Низкая',    groups: ['table', 'hot'],  kw: 'блэкджек карты 21 дилер сплит', desc: 'Классический блэкджек 3:2 с удвоением и сплитом пары против дилера.' },
+        coin:     { tag: '50/50',   capCls: 'cap-amber',   tagCls: 'bg-amber-400 text-base',maxX: '×500', maxVal: 500,   rtp: '98%', vol: 'Средняя',   groups: ['arcade'],        kw: 'монетка орел решка флип', desc: 'Угадывайте сторону 3D-монеты серией подряд и удваивайте множитель с каждым броском.' },
+        keno:     { tag: 'KENO',    capCls: 'cap-violet',  tagCls: 'bg-violet text-white',maxX: '×500',   maxVal: 500,   rtp: '98%', vol: 'Настраив.', groups: ['arcade'],        kw: 'кено лотерея числа', desc: 'Выберите до 10 счастливых чисел на сетке и собирайте кристаллы совпадений.' },
+        limbo:    { tag: 'FAST',    capCls: 'cap-sulfur',  tagCls: 'bg-sulfur/90 text-base',maxX: '×1000',maxVal: 1000,  rtp: '98%', vol: 'Высокая',   groups: ['hot', 'arcade'], kw: 'лимбо цель множитель', desc: 'Задайте любой целевой множитель до ×1000 и получите мгновенный расчёт раунда.' },
+        hilo:     { tag: 'CARDS',   capCls: 'cap-sky',     tagCls: 'bg-sky text-base',    maxX: '×100',   maxVal: 100,   rtp: '98%', vol: 'Средняя',   groups: ['table'],         kw: 'хай ло карты выше ниже', desc: 'Угадывайте, будет ли следующая карта выше или ниже текущей, наращивая серию.' },
+        wheel:    { tag: 'SPIN',    capCls: 'cap-amber',   tagCls: 'bg-amber-400 text-base',maxX: '×50',  maxVal: 50,    rtp: '97%', vol: 'Настраив.', groups: ['arcade'],        kw: 'колесо фортуны спин', desc: 'Выберите уровень риска и вращайте секторное колесо SULFUR.' },
+        tower:    { tag: 'EXTREME', capCls: 'cap-rose',    tagCls: 'bg-rose/90 text-white',maxX: '×19K',  maxVal: 19289, rtp: '98%', vol: 'Экстрим',   groups: ['hot', 'arcade'], kw: 'башня этажи подъем', desc: 'Поднимайтесь на 9 этажей вверх, выбирая безопасные плитки и умножая ставку.' },
+        roulette: { tag: 'ZERO',    capCls: 'cap-emerald', tagCls: 'bg-emerald/90 text-base',maxX: '×14', maxVal: 14,    rtp: '97%', vol: 'Средняя',   groups: ['table', 'hot'],  kw: 'рулетка зеро красное черное', desc: 'Быстрая рулетка на 15 секторов: красное и чёрное ×2, зелёный Zero ×14.' },
+        cases:    { tag: 'BATTLE',  capCls: 'cap-amber',   tagCls: 'bg-amber-400 text-base',maxX: '×50',  maxVal: 50,    rtp: '96%', vol: 'Высокая',   groups: ['hot'],           kw: 'кейсы баттл открытие дроп', desc: 'Открывайте кейсы в соло-режиме или сражайтесь в Case Battle 1v1 против бота.' },
+        scratch:  { tag: 'TICKET',  capCls: 'cap-sky',     tagCls: 'bg-sky text-base',    maxX: '×25',    maxVal: 25,    rtp: '97%', vol: 'Средняя',   groups: ['arcade'],        kw: 'скретч билет лотерея', desc: 'Стирайте защитный слой с 4 слотов и собирайте 3 или 4 одинаковых призовых символа.' },
+        chicken:  { tag: 'ARCADE',  capCls: 'cap-emerald', tagCls: 'bg-emerald/90 text-base',maxX: '×180',maxVal: 180,   rtp: '98%', vol: 'Настраив.', groups: ['arcade', 'hot'], kw: 'курица дорога трафик аркада', desc: 'Проведите курочку через 10 полос скоростного трафика, забирая куш на любом шаге.' },
+        holdem:   { tag: '1v1',     capCls: 'cap-violet',  tagCls: 'bg-sky text-base',    maxX: '100:1',  maxVal: 100,   rtp: '98%', vol: 'Средняя',   groups: ['table', 'hot'],  kw: 'покер техасский холдем карты дилер', desc: 'Техасский холдем 1 на 1 против дилера с побочной ставкой AA Bonus на флопе.' },
+        reactor:  { tag: 'NEW',     capCls: 'cap-violet',  tagCls: 'bg-violet text-white',maxX: '×500',   maxVal: 500,   rtp: '98%', vol: 'Высокая',   groups: ['hot', 'arcade'], kw: 'реактор ядро заряд импульс', desc: 'Эксклюзив SULFUR: подавайте импульсы в ядро реактора и сбрасывайте энергию до перегрузки.' }
+      };
+
+      let tickerTierFilter = 'all';
+      let tickerPaused = false;
+      let tickerHovered = false;
+      let previewGameId = null;
+
+      function openGamePreview(id) {
+        const g = ORIGINALS.find(x => x.id === id);
+        if (!g) return;
+        const meta = GAME_DETAILS[g.id] || { tag: 'ORIGINAL', tagCls: 'bg-sulfur text-base', maxX: '×100', rtp: '98%', vol: 'Средняя', desc: '' };
+        previewGameId = g.id;
+        $('gpTitle').textContent = g.name;
+        $('gpTag').textContent = meta.tag;
+        $('gpTag').className = `inline-block px-2 py-0.5 rounded-md font-display font-extrabold text-[10px] uppercase tracking-wider mb-1 ${meta.tagCls}`;
+        $('gpOnline').textContent = fmtInt(g.online);
+        $('gpDesc').textContent = meta.desc;
+        $('gpRtp').textContent = meta.rtp;
+        $('gpMaxX').textContent = meta.maxX;
+        $('gpVol').textContent = meta.vol;
+        const img = $('gpImg');
+        const fb = $('gpFallback');
+        if (g.img) {
+          img.style.display = 'block';
+          fb.hidden = true;
+          img.src = g.img;
+          img.onerror = () => { img.style.display = 'none'; fb.hidden = false; fb.innerHTML = buildSulfurFallback(g); };
+        } else {
+          img.style.display = 'none';
+          fb.hidden = false;
+          fb.innerHTML = buildSulfurFallback(g);
+        }
+        if (!$('gamePreviewModal').open) $('gamePreviewModal').showModal();
+      }
+
       function renderCatalog() {
         const q = $('searchInput').value.trim().toLowerCase();
+        const sortBy = $('sortSelect') ? $('sortSelect').value : 'default';
 
-        const filteredOrig = ORIGINALS.filter(g => {
-          const matchCat = currentCat === 'all' || currentCat === 'orig' || g.cat === currentCat;
-          const matchQ = !q || g.name.toLowerCase().includes(q);
+        if ($('searchClearBtn')) $('searchClearBtn').hidden = !q;
+        if ($('searchKbdHint')) $('searchKbdHint').classList.toggle('sm:inline-block', !q);
+
+        let filteredOrig = ORIGINALS.filter(g => {
+          const det = GAME_DETAILS[g.id] || { groups: [], kw: '' };
+          const matchCat =
+            currentCat === 'all' ||
+            (currentCat === 'orig' && g.cat === 'orig') ||
+            (currentCat === 'table' && g.cat === 'table') ||
+            (det.groups && det.groups.includes(currentCat));
+          const matchQ = !q || g.name.toLowerCase().includes(q) || (det.kw && det.kw.includes(q));
           return matchCat && matchQ;
         });
 
+        if (sortBy === 'online') {
+          filteredOrig = [...filteredOrig].sort((a, b) => b.online - a.online);
+        } else if (sortBy === 'mult') {
+          filteredOrig = [...filteredOrig].sort((a, b) => ((GAME_DETAILS[b.id]?.maxVal || 0) - (GAME_DETAILS[a.id]?.maxVal || 0)));
+        } else if (sortBy === 'az') {
+          filteredOrig = [...filteredOrig].sort((a, b) => a.name.localeCompare(b.name));
+        }
+
         const origList = $('origList');
         $('origSection').hidden = false;
-        const asGrid = origExpanded || Boolean(q) || currentCat !== 'all';
+        const asGrid = origExpanded || Boolean(q) || currentCat !== 'all' || sortBy !== 'default';
         $('origSection').setAttribute('aria-label', q ? 'Результаты поиска по играм' : 'Каталог SULFUR Originals');
         $('origList').setAttribute('aria-live', q ? 'polite' : 'off');
         $('origScrollBtns').classList.toggle('hidden', asGrid);
         $('origScrollBtns').classList.toggle('sm:flex', !asGrid);
 
-        origList.className = asGrid
-          ? 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5'
-          : 'flex gap-3.5 overflow-x-auto no-scrollbar pb-2 scroll-smooth';
-
-        if (!filteredOrig.length) {
-          origList.className = 'py-10 text-center text-sm text-muted rounded-2xl bg-panel/40 b-subtle';
-          origList.innerHTML = 'Игры по вашему запросу не найдены.';
-          return;
-        }
-
         if ($('origCountBadge')) {
           $('origCountBadge').textContent = `${filteredOrig.length} ${filteredOrig.length === 1 ? 'игра' : filteredOrig.length < 5 ? 'игры' : 'игр'}`;
         }
 
-        const ORIG_META = {
-          crash:    { tag: 'HOT',    tagCls: 'bg-sulfur text-base', maxX: '×100' },
-          reactor:  { tag: 'NEW',    tagCls: 'bg-violet text-white', maxX: '×500' },
-          plinko:   { tag: '×1000',  tagCls: 'bg-rose text-white', maxX: '×1000' },
-          mines:    { tag: 'TOP',    tagCls: 'bg-emerald text-base', maxX: '×240' },
-          holdem:   { tag: '1v1',    tagCls: 'bg-sky text-base', maxX: '100:1' },
-          cases:    { tag: 'BATTLE', tagCls: 'bg-amber-400 text-base', maxX: '×50' },
-          chicken:  { tag: 'ARCADE', tagCls: 'bg-emerald/90 text-base', maxX: '×180' },
-          tower:    { tag: 'EXTREME',tagCls: 'bg-rose/90 text-white', maxX: '×19K' },
-          limbo:    { tag: '×1000',  tagCls: 'bg-sulfur/90 text-base', maxX: '×1000' },
-          roulette: { tag: 'x14',    tagCls: 'bg-emerald/90 text-base', maxX: '×14' }
-        };
+        if (!filteredOrig.length) {
+          origList.className = 'py-10 px-4 text-center text-sm text-muted rounded-2xl bg-panel/40 b-subtle flex flex-col items-center gap-3';
+          origList.innerHTML = `
+            <div>По запросу «<b class="text-white">${q}</b>» ничего не найдено.</div>
+            <button type="button" id="resetFilterBtn" class="px-4 py-2 rounded-xl bg-panel2 hover:bg-white/10 text-xs font-bold text-sulfur transition">Сбросить фильтры</button>`;
+          return;
+        }
+
+        origList.className = asGrid
+          ? 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5'
+          : 'flex gap-3.5 overflow-x-auto no-scrollbar pb-2 scroll-smooth';
 
         origList.innerHTML = filteredOrig.map(g => {
-          const meta = ORIG_META[g.id] || { tag: '98% RTP', tagCls: 'bg-panel2/90 text-slate-200 border border-white/15', maxX: '98%' };
+          const meta = GAME_DETAILS[g.id] || { tag: '98% RTP', tagCls: 'bg-panel2/90 text-slate-200 border border-white/15', maxX: '98%' };
           return `
-          <div class="orig-item-wrap ${asGrid ? '' : 'w-[154px] sm:w-[172px] shrink-0'} flex flex-col">
+          <div class="orig-item-wrap ${asGrid ? '' : 'w-[154px] sm:w-[172px] shrink-0'} flex flex-col relative">
+            <button type="button" data-preview-orig="${g.id}" title="Подробнее об игре ${g.name}" aria-label="Подробнее: ${g.name}" class="orig-info-btn">i</button>
             <button data-open-orig="${g.id}" aria-label="${g.name}" class="orig-card relative w-full overflow-hidden bg-[#12141e] group text-left">
               ${g.img ? `<img src="${g.img}" alt="${g.name}" loading="lazy" class="orig-card-img w-full h-full object-cover block" onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"><div hidden class="absolute inset-0">${buildSulfurFallback(g)}</div>` : `<div class="absolute inset-0">${buildSulfurFallback(g)}</div>`}
 
-              <!-- Top Badges -->
-              <div class="pointer-events-none absolute top-2.5 left-2.5 right-2.5 z-10 flex items-center justify-between gap-1">
-                <span class="orig-badge px-2 py-0.5 rounded-md text-[9px] font-display font-extrabold uppercase ${meta.tagCls}">${meta.tag}</span>
-                <span class="orig-badge px-1.5 py-0.5 rounded-md bg-base/80 border border-white/15 text-[9px] font-display font-bold text-sulfur">${meta.maxX}</span>
+              <!-- Top Badges (Unified Cyber-Glass Capsule) -->
+              <div class="pointer-events-none absolute top-2 left-2 right-9 z-10 flex items-center">
+                <div class="orig-tag-capsule ${meta.capCls || 'cap-sulfur'}">
+                  <span class="orig-tag-main"><i class="orig-tag-dot"></i>${meta.tag}</span>
+                  <span class="orig-tag-mult">${meta.maxX}</span>
+                </div>
               </div>
 
               <!-- Bottom Gradient & Game Title Bar -->
@@ -4882,6 +5931,52 @@
           renderCatalog();
         }
       });
+      if ($('searchClearBtn')) {
+        $('searchClearBtn').addEventListener('click', () => {
+          $('searchInput').value = '';
+          $('searchInput').focus();
+          renderCatalog();
+        });
+      }
+      if ($('sortSelect')) {
+        $('sortSelect').addEventListener('change', renderCatalog);
+      }
+
+      // Quick Preview Modal & Reset Filters delegation
+      document.addEventListener('click', e => {
+        const prevBtn = e.target.closest('[data-preview-orig]');
+        if (prevBtn) {
+          e.stopPropagation();
+          openGamePreview(prevBtn.dataset.previewOrig);
+          return;
+        }
+        if (e.target.closest('#resetFilterBtn')) {
+          $('searchInput').value = '';
+          if ($('sortSelect')) $('sortSelect').value = 'default';
+          setCategory('all');
+        }
+      });
+      if ($('gpPlayBtn')) {
+        $('gpPlayBtn').addEventListener('click', () => {
+          const id = previewGameId;
+          $('gamePreviewModal').close();
+          if (id) switchGameTab(id);
+        });
+      }
+      if ($('gpRulesBtn')) {
+        $('gpRulesBtn').addEventListener('click', () => {
+          const id = previewGameId;
+          $('gamePreviewModal').close();
+          if (id) {
+            const prevActive = activeGameId;
+            activeGameId = id;
+            $('openRulesBtn').click();
+            activeGameId = prevActive;
+          }
+        });
+      }
+
+
 
       $('toggleOrigExpand').addEventListener('click', () => {
         origExpanded = !origExpanded;
@@ -4939,6 +6034,11 @@
       document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
       // Wallet modal (authorized users only)
+      $('gmLogin').addEventListener('click', () => openAuth('in'));
+      $('gmTopup').addEventListener('click', () => {
+        if (!currentUser) { showToast('Кошелёк доступен только авторизованным игрокам'); openAuth('up'); return; }
+        $('walletModal').showModal();
+      });
       $('openWalletBtn').addEventListener('click', () => {
         if (!currentUser) {
           showToast('Кошелёк доступен только авторизованным игрокам');
@@ -5046,7 +6146,7 @@
       $('setSound').addEventListener('change', e => {
         const muted = !e.target.checked;
         SFX.setMuted(muted);
-        $('sfxBtn').textContent = muted ? '🔇' : '🔊';
+        $('sfxBtn').innerHTML = muted ? SFX_ICON_OFF : SFX_ICON_ON;
         if (!muted) SFX.click();
       });
 
@@ -5453,15 +6553,21 @@
         showToast(`+${fmt(amt)} ₽ возвращено на баланс`);
       });
 
+      let txFilterMode = 'all';
       function renderTxUI() {
         const el = $('txList');
         if (!el) return;
         if ($('cabVaultBadge')) $('cabVaultBadge').textContent = fmt(vault) + ' ₽';
-        if (!txHistory.length) {
-          el.innerHTML = '<div class="rounded-xl bg-base b-subtle p-6 text-center text-xs text-muted">Операций пока не было. Пополните кошелёк, активируйте промокод или воспользуйтесь сейфом.</div>';
+        const filteredTx = txHistory.filter(t => {
+          if (txFilterMode === 'plus') return t.sign === '+';
+          if (txFilterMode === 'vault') return t.sign === '→' || t.sign === '←';
+          return true;
+        });
+        if (!filteredTx.length) {
+          el.innerHTML = '<div class="rounded-xl bg-base b-subtle p-6 text-center text-xs text-muted">Операций по выбранному фильтру пока нет.</div>';
           return;
         }
-        el.innerHTML = txHistory.map(t => {
+        el.innerHTML = filteredTx.map(t => {
           const isPlus = t.sign === '+';
           const isVault = t.sign === '→' || t.sign === '←';
           const badgeCls = isPlus
@@ -6003,27 +7109,69 @@
 
       /* ================= 2. DICE ================= */
       let dcBusy = false, dcHist = [];
+      let dcTurbo = false, dcC = 50, dcDir = 'under';
       function dcUpd() {
-        const c = +$('dcRange').value;
-        $('dcChance').textContent = c;
-        $('dcMult').textContent = 'x' + (98 / c).toFixed(2);
+        const c = dcC;
+        $('dcChance').textContent = +c.toPrecision(4);
+        $('dcRange').value = c;
+        if (document.activeElement !== $('dcMultIn')) $('dcMultIn').value = (98 / c).toFixed(2);
+        $('dcKnob').style.left = `calc(${dcDir === 'over' ? 100 - c : c}% - 11px)`;
         $('dcFill').style.width = c + '%';
+        $('dcFill').style.left = dcDir === 'over' ? 'auto' : '0';
+        $('dcFill').style.right = dcDir === 'over' ? '0' : 'auto';
       }
-      $('dcRange').addEventListener('input', dcUpd);
+      $('dcRange').addEventListener('input', () => { dcC = +$('dcRange').value; dcUpd(); });
+      (() => {
+        const bar = $('dcBar'); let drag = false;
+        const setFromEvent = e => {
+          const rect = bar.getBoundingClientRect();
+          const raw = (e.clientX - rect.left) / rect.width * 100;
+          const p = Math.round(Math.min(99.99, Math.max(0.01, dcDir === 'over' ? 100 - raw : raw)) * 100) / 100;
+          dcC = p; dcUpd();
+        };
+        bar.addEventListener('pointerdown', e => { drag = true; bar.setPointerCapture(e.pointerId); setFromEvent(e); });
+        bar.addEventListener('pointermove', e => { if (drag) setFromEvent(e); });
+        const end = () => { drag = false; };
+        bar.addEventListener('pointerup', end);
+        bar.addEventListener('pointercancel', end);
+      })();
+      $('dcMultIn').addEventListener('change', () => {
+        let x = parseFloat($('dcMultIn').value);
+        if (!isFinite(x)) x = 1.96;
+        x = Math.min(9900, Math.max(0.98, x));
+        dcC = Math.min(99.99, Math.max(0.01, 98 / x));
+        dcUpd();
+      });
+      document.querySelectorAll('.dc-dir-btn').forEach(b => b.addEventListener('click', () => {
+        dcDir = b.dataset.dir;
+        document.querySelectorAll('.dc-dir-btn').forEach(x => x.classList.toggle('is-on', x === b));
+        $('dcMsg').textContent = dcDir === 'under'
+          ? 'Выпавшее число должно быть меньше выбранного порога.'
+          : 'Выпавшее число должно быть больше порога (100 − шанс).';
+        dcUpd();
+      }));
+      $('dcTurbo').addEventListener('click', () => {
+        dcTurbo = !dcTurbo;
+        const b = $('dcTurbo');
+        b.classList.toggle('is-on', dcTurbo);
+        b.setAttribute('aria-pressed', String(dcTurbo));
+        b.querySelector('.dc-turbo-state').textContent = dcTurbo ? 'вкл' : 'выкл';
+      });
       dcUpd();
       $('dcBtn').addEventListener('click', async () => {
         if (dcBusy) return;
-        const bet = Math.floor(+$('dcBet').value), c = +$('dcRange').value;
+        const bet = Math.floor(+$('dcBet').value), c = dcC;
         if (!(bet >= 1)) return ($('dcMsg').textContent = 'Ставка от 1 ₽');
         if (bet > bal) return ($('dcMsg').textContent = 'Недостаточно демо-баланса');
         bal -= bet; addWager(bet, { game: 'dice', chance: c, mult: +(98 / c).toFixed(2) }); updateBalanceUI();
-        dcBusy = true; SFX.rattle();
+        dcBusy = true; const turboOn = dcTurbo; if (!turboOn) SFX.rattle();
         const pf = await PF.roll('Dice', 1, u => (u * 100).toFixed(2));
-        const r = pf.floats[0] * 100, win = r < c, t0 = performance.now();
+        const r = pf.floats[0] * 100, win = dcDir === 'under' ? r < c : r > 100 - c, t0 = performance.now();
+        $('dcPin').style.transition = turboOn ? 'none' : '';
         $('dcPin').style.left = `calc(${r}% - 3px)`;
         $('dcVal').className = 'font-display font-bold text-6xl sm:text-7xl text-center text-white tabular-nums';
         (function anim(now) {
-          if (now - t0 < 520) {
+          if (!turboOn && now - t0 < 520) {
             $('dcVal').textContent = (Math.random() * 100).toFixed(2);
             return requestAnimationFrame(anim);
           }
@@ -6037,7 +7185,7 @@
           $('dcHist').innerHTML = dcHist.map(h => `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${h[0] ? 'bg-emerald/15 text-emerald' : 'bg-rose/15 text-rose'}">${h[1].toFixed(2)}</span>`).join('');
           pushFeed($('gmTitle').textContent, 'Вы', bet, mult, payout, true);
           dcBusy = false;
-        })(t0);
+        })(turboOn ? Infinity : t0);
       });
 
       /* ================= 3. MINES ================= */
@@ -6047,7 +7195,7 @@
       const minesX = (k, m) => { let x = 0.98; for (let i = 0; i < k; i++) x *= (25 - i) / (25 - m - i); return x; };
       function minesReset() {
         M = { on: false };
-        $('mnGrid').querySelectorAll('.mine-tile').forEach(t => { t.className = 'mine-tile'; t.textContent = ''; t.disabled = true; });
+        $('mnGrid').querySelectorAll('.mine-tile').forEach(t => { t.className = 'mine-tile'; t.textContent = ''; t.disabled = false; });
         $('mnCount').disabled = $('mnBet').disabled = false;
         $('mnBtn').disabled = false; $('mnBtn').textContent = 'Начать игру';
         $('mnMult').textContent = 'x1.00'; $('mnMult').className = 'font-display font-bold text-3xl text-white';
@@ -6064,7 +7212,6 @@
           pushFeed('Mines', 'Вы', M.bet, 0, 0, true);
         }
         $('mnGrid').querySelectorAll('.mine-tile').forEach((t, i) => {
-          t.disabled = true;
           if (!t.classList.contains('gem') && !t.classList.contains('bomb')) {
             t.classList.add(M.mines.has(i) ? 'bomb' : 'gem', 'dim');
             t.innerHTML = M.mines.has(i) ? BOMB_SVG : GEM_SVG;
@@ -6091,7 +7238,14 @@
         $('mnMsg').textContent = 'Следующий шаг: x' + minesX(1, m).toFixed(2);
       });
       $('mnGrid').addEventListener('click', e => {
-        const t = e.target.closest('.mine-tile'); if (!t || !M.on || t.disabled) return;
+        const t = e.target.closest('.mine-tile'); if (!t) return;
+        if (!M.on) {
+          t.dataset.pat = t.dataset.pat === '1' ? '0' : '1';
+          const n = [...$('mnGrid').children].filter(x => x.dataset.pat === '1').length;
+          $('mnMsg').textContent = `Выбрано клеток: ${n}. Автоигра будет открывать их в каждом раунде.`;
+          return;
+        }
+        if (t.disabled) return;
         const i = +t.dataset.i;
         if (M.mines.has(i)) {
           t.className = 'mine-tile bomb'; t.innerHTML = BOMB_SVG; SFX.boom();
@@ -6260,6 +7414,15 @@
       }
       const deal1 = () => { if (shoe.length < 20) newShoe(); return shoe.pop(); };
       function score(h) { let s = 0, a = 0; h.forEach(c => { if (c[0] === 0) { a++; s += 11; } else s += c[0] >= 9 ? 10 : c[0] + 1; }); while (s > 21 && a) { s -= 10; a--; } return s; }
+      function bjKind(cards) {
+        if (!cards.length) return '';
+        let s = 0, a = 0;
+        cards.forEach(c => { if (c[0] === 0) { a++; s += 11; } else s += c[0] >= 9 ? 10 : c[0] + 1; });
+        while (s > 21 && a) { s -= 10; a--; }
+        return a > 0
+          ? '<span class="bj-kind soft" title="Туз считается за 11: перебора сейчас нет">мягкая</span>'
+          : '<span class="bj-kind hard" title="Все тузы считаются за 1">жёсткая</span>';
+      }
       function mkCard(c, cls = '') {
         const d = document.createElement('div');
         d.className = 'pcard ' + cls;
@@ -6269,7 +7432,7 @@
       const bjCardsEl = i => $('bjPHands').children[i].querySelector('.bj-cards');
       function bjHandHTML(B, i, h) {
         const multi = B.hands.length > 1;
-        return `<div class="text-xs font-semibold text-muted mb-2.5">${multi ? 'Рука ' + (i + 1) : 'Вы'} · <span class="text-white bj-sc">${score(h.c)}</span> · <span class="text-sulfur bj-bet">${fmt(h.bet)} ₽</span></div><div class="bj-cards flex flex-wrap gap-2.5 min-h-[96px]"></div>`;
+        return `<div class="text-xs font-semibold text-muted mb-2.5">${multi ? 'Рука ' + (i + 1) : 'Вы'} · <span class="text-white bj-sc">${score(h.c)}</span> <span class="bj-kd">${bjKind(h.c)}</span> · <span class="text-sulfur bj-bet">${fmt(h.bet)} ₽</span></div><div class="bj-cards flex flex-wrap gap-2.5 min-h-[96px]"></div>`;
       }
       function bjRenderHands(B) {
         const box = $('bjPHands'); box.innerHTML = '';
@@ -6287,8 +7450,10 @@
         B.hands.forEach((h, i) => {
           const w = $('bjPHands').children[i]; if (!w) return;
           w.querySelector('.bj-sc').textContent = score(h.c); w.querySelector('.bj-bet').textContent = fmt(h.bet) + ' ₽';
+          const kd = w.querySelector('.bj-kd'); if (kd) kd.innerHTML = bjKind(h.c);
         });
         $('bjDScore').textContent = B.d.length ? (B.hide ? score(B.d.slice(0, 1)) : score(B.d)) : 0;
+        $('bjDKind').innerHTML = B.d.length ? bjKind(B.hide ? B.d.slice(0, 1) : B.d) : '';
       }
       function bjBtns(on) {
         const B = bj, h = B.hands[B.cur], can = on && B.on && !B.busy && h;
@@ -6308,7 +7473,7 @@
       function bjReset() {
         bj = bjFresh();
         $('bjPHands').innerHTML = `<div class="bj-hand"><div class="text-xs font-semibold text-muted mb-2.5">Вы · <span class="text-white bj-sc">0</span> · <span class="text-sulfur bj-bet">0 ₽</span></div><div class="bj-cards flex flex-wrap gap-2.5 min-h-[96px]"></div></div>`;
-        $('bjDHand').innerHTML = ''; $('bjDScore').textContent = '0';
+        $('bjDHand').innerHTML = ''; $('bjDScore').textContent = '0'; $('bjDKind').innerHTML = '';
         bjBtns(false); $('bjBet').disabled = $('bjDeal').disabled = false;
         $('bjDeal').textContent = 'Раздать'; $('bjMsg').textContent = 'Блэкджек платит 3:2. Сплит доступен на пару одинаковых карт.';
       }
@@ -6500,7 +7665,14 @@
         $('lmChance').textContent = Math.min(97, 98 / t).toFixed(2);
         $('lmWin').textContent = fmt(+((Math.max(0, Math.floor(+$('lmBet').value) || 0)) * t).toFixed(2)) + ' ₽';
       }
+      let lmTurbo = false;
       $('lmTarget').addEventListener('input', limboUpd);
+      $('lmTurbo').addEventListener('click', () => {
+        lmTurbo = !lmTurbo;
+        const b = $('lmTurbo'); b.classList.toggle('is-on', lmTurbo);
+        b.setAttribute('aria-pressed', String(lmTurbo));
+        b.querySelector('.dc-turbo-state').textContent = lmTurbo ? 'вкл' : 'выкл';
+      });
       $('lmBet').addEventListener('input', limboUpd);
       $('lmBtn').addEventListener('click', async () => {
         if (lmBusy) return;
@@ -6512,9 +7684,9 @@
         $('lmVal').className = 'font-display font-bold text-6xl sm:text-7xl text-white tabular-nums';
         const pf = await PF.roll('Limbo', 1, u => Math.max(1, Math.floor(98 / (1 - u)) / 100).toFixed(2) + 'x');
         const res = Math.max(1, Math.floor(98 / (1 - pf.floats[0])) / 100);
-        const L = Math.log(res), D = 650, t0 = performance.now();
+        const L = Math.log(res), D = lmTurbo ? 0 : 650, t0 = performance.now();
         (function anim(now) {
-          const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+          const k = D ? Math.min(1, (now - t0) / D) : 1, e = 1 - Math.pow(1 - k, 3);
           $('lmVal').textContent = Math.exp(L * e).toFixed(2) + 'x';
           if (k < 1) return requestAnimationFrame(anim);
           $('lmVal').textContent = res.toFixed(2) + 'x';
@@ -6628,13 +7800,30 @@
         [...arr].sort((a, b) => a - b).forEach((m, i) => { seg[(i * 7) % 20] = m; });
         wSeg = seg;
         const pt = (a, r) => [(r * Math.sin(a * Math.PI / 180)).toFixed(2), (-r * Math.cos(a * Math.PI / 180)).toFixed(2)];
-        let h = '<svg viewBox="-112 -112 224 224" class="w-full h-full"><circle r="110" fill="#1c2030" stroke="#7c5cff" stroke-width="3"/>';
+        const RS = 94;
+        let h = `<svg viewBox="-116 -116 232 232" class="w-full h-full overflow-visible" aria-hidden="true">
+          <defs>
+            <linearGradient id="whRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d4f833"/><stop offset=".5" stop-color="#8b6bff"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+            <radialGradient id="whBase" cx="0" cy="0" r="104" gradientUnits="userSpaceOnUse"><stop offset="0.35" stop-color="#171b2a"/><stop offset="1" stop-color="#0a0c13"/></radialGradient>
+            <filter id="whGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <circle r="111" fill="none" stroke="url(#whRim)" stroke-width="2" opacity=".85" filter="url(#whGlow)"/>
+          <circle r="104" fill="url(#whBase)"/>`;
+        for (let t = 0; t < 60; t++) {
+          const big = t % 5 === 0;
+          const [x0, y0] = pt(t * 6, RS + 4), [x1, y1] = pt(t * 6, big ? RS + 10 : RS + 7);
+          h += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${big ? '#d4f833' : 'rgba(255,255,255,.22)'}" stroke-width="${big ? 1.6 : 0.9}" stroke-linecap="round"/>`;
+        }
         seg.forEach((m, i) => {
-          const a0 = i * 18, [x0, y0] = pt(a0, 98), [x1, y1] = pt(a0 + 18, 98), [c1, c2] = wCol(m), [tx, ty] = pt(a0 + 9, 72);
-          h += `<path d="M0 0L${x0} ${y0}A98 98 0 0 1 ${x1} ${y1}Z" fill="${c1}" stroke="#0c0e14" stroke-width="1.5"/>`;
-          h += `<text transform="translate(${tx} ${ty}) rotate(${a0 + 9})" text-anchor="middle" dominant-baseline="middle" font-size="${m >= 10 ? 10 : 12}" font-weight="700" fill="${c2}" font-family="Space Grotesk,sans-serif">${m ? m + 'x' : '0'}</text>`;
+          const a0 = i * 18, [x0, y0] = pt(a0, RS), [x1, y1] = pt(a0 + 18, RS), [c1, c2] = wCol(m), [tx, ty] = pt(a0 + 9, 60);
+          const glow = m >= 3 ? ' filter="url(#whGlow)"' : '';
+          h += `<path d="M0 0L${x0} ${y0}A${RS} ${RS} 0 0 1 ${x1} ${y1}Z" fill="${c1}" fill-opacity="${m === 0 ? 0.85 : 1}" stroke="#0a0c13" stroke-width="2" stroke-linejoin="round"${glow}/>`;
+          h += `<text transform="translate(${tx} ${ty}) rotate(${a0 + 9})" text-anchor="middle" dominant-baseline="middle" font-size="${m >= 10 ? 9.5 : 11}" font-weight="800" fill="${c2}" font-family="Space Grotesk,sans-serif">${m ? m + 'x' : '0'}</text>`;
         });
-        h += '<circle r="24" fill="#0c0e14" stroke="#d4f833" stroke-width="3"/><text text-anchor="middle" dominant-baseline="middle" font-size="16">⚡</text></svg>';
+        h += `<circle r="31" fill="none" stroke="rgba(212,248,51,.28)" stroke-width="1" stroke-dasharray="3 4"/>
+          <circle r="25" fill="#0a0c13" stroke="#d4f833" stroke-width="2.5" filter="url(#whGlow)"/>
+          <circle r="17" fill="none" stroke="rgba(139,107,255,.55)" stroke-width="1"/>
+          <text text-anchor="middle" dominant-baseline="middle" font-size="16" fill="#d4f833">⚡</text></svg>`;
         const r = $('wheelRot'); r.style.transition = 'none'; wRot = 0; r.style.transform = 'rotate(0deg)'; r.innerHTML = h; void r.offsetWidth; r.style.transition = '';
         $('whMsg').textContent = 'Выберите ставку и вращайте колесо.';
       }
@@ -6808,7 +7997,7 @@
         const ballR = Math.max(4.5, Math.min(8, cfg.colW * 0.24));
         for (let i = plBalls.length - 1; i >= 0; i--) {
           const b = plBalls[i];
-          const stepDur = 145; // ms per row bounce
+          const stepDur = b.turbo ? 1 : 145; // ms per row bounce
           const elapsed = now - b.startTime;
           const totalSteps = b.rows;
           const progress = elapsed / stepDur;
@@ -6889,6 +8078,13 @@
       $('plRisk').addEventListener('change', () => { plDraw(); });
       $('plRows').addEventListener('change', () => { plDraw(); });
 
+      let plTurbo = false;
+      $('plTurbo').addEventListener('click', () => {
+        plTurbo = !plTurbo;
+        const b = $('plTurbo'); b.classList.toggle('is-on', plTurbo);
+        b.setAttribute('aria-pressed', String(plTurbo));
+        b.querySelector('.dc-turbo-state').textContent = plTurbo ? 'вкл' : 'выкл';
+      });
       $('plBtn').addEventListener('click', async () => {
         const bet = Math.floor(+$('plBet').value);
         if (!(bet >= 1)) return ($('plMsg').textContent = 'Ставка от 1 ₽');
@@ -6917,6 +8113,7 @@
         plBalls.push({
           bet,
           rows: cfg.rows,
+          turbo: plTurbo,
           bucket,
           mult,
           nodes,
@@ -9066,15 +10263,16 @@
         crash: { btn: 'crBtn', bet: 'crBet', run: async () => { if (!(+$('crAuto').value > 1)) $('crAuto').value = '2.00'; return clickAndWait('crBtn'); } },
         dice: { btn: 'dcBtn', bet: 'dcBet', run: () => clickAndWait('dcBtn') },
         mines: {
-          btn: 'mnBtn', bet: 'mnBet', extra: { label: 'Клеток за раунд', value: 3, min: 1, max: 24 },
+          btn: 'mnBtn', bet: 'mnBet',
           run: async o => {
             if (M.on) return null;
+            const pat = [...$('mnGrid').children].filter(t => t.dataset.pat === '1');
+            if (!pat.length) { $('mnMsg').textContent = 'Сначала выберите клетки на поле'; return null; }
             const p = nextResult(); $('mnBtn').click(); await sleep(150);
-            const cells = Math.max(1, Math.min(25 - (+$('mnCount').value), Math.floor(+o.extra) || 3));
-            for (let i = 0; i < cells && M.on; i++) {
+            for (const t of pat) {
+              if (!M.on) break;
               await sleep(300);
-              const free = [...$('mnGrid').children].filter(t => !t.disabled); if (!free.length) break;
-              free[Math.floor(Math.random() * free.length)].click();
+              if (!t.disabled) t.click();
             }
             if (M.on) { await sleep(280); $('mnBtn').click(); }
             return p;
@@ -9229,7 +10427,7 @@
         });
       }
       function initSfxUi() {
-        const b = $('sfxBtn'), paint = () => { b.textContent = SFX.muted ? '🔇' : '🔊'; };
+        const b = $('sfxBtn'), paint = () => { b.innerHTML = SFX.muted ? SFX_ICON_OFF : SFX_ICON_ON; };
         paint();
         b.addEventListener('click', () => { SFX.setMuted(!SFX.muted); paint(); if ($('setSound')) $('setSound').checked = !SFX.muted; SFX.click(); });
         document.addEventListener('pointerdown', () => SFX.unlock(), { once: true });
@@ -9827,6 +11025,16 @@
         });
       }
 
+      document.querySelectorAll('.tx-flt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          txFilterMode = btn.dataset.txFilter || 'all';
+          document.querySelectorAll('.tx-flt').forEach(b => {
+            const on = b === btn;
+            b.className = `tx-flt px-2.5 py-1 rounded-md text-[10px] transition ${on ? 'font-bold bg-panel2 text-white' : 'font-semibold text-muted hover:text-white'}`;
+          });
+          renderTxUI();
+        });
+      });
       PF.init();
       loadInitialState();
       try {
