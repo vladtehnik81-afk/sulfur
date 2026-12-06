@@ -3414,18 +3414,128 @@
 
   <!-- WALLET MODAL -->
   <dialog id="walletModal">
-    <div class="w-[380px] max-w-[92vw] rounded-2xl bg-surface b-subtle p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-display font-bold text-lg text-white">Демо-кошелёк</h3>
-        <button data-close class="w-8 h-8 rounded-lg bg-panel hover:bg-panel2 text-muted hover:text-white flex items-center justify-center">✕</button>
+    <div class="w-full max-w-[460px] rounded-[24px] p-[1.5px] bg-gradient-to-br from-sulfur/45 via-violet/45 to-sky/35 shadow-[0_32px_90px_rgba(0,0,0,0.85),0_0_50px_-14px_rgba(124,92,255,0.35)] overflow-hidden">
+      <div class="w-full h-full rounded-[22.5px] bg-[#0e111b]/95 backdrop-blur-2xl p-5 sm:p-6 space-y-4 relative overflow-hidden">
+        <!-- Ambient cyber glow blobs inside modal -->
+        <div class="pointer-events-none absolute -top-20 -left-16 w-48 h-48 rounded-full bg-violet/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-20 -right-14 w-48 h-48 rounded-full bg-sulfur/12 blur-3xl"></div>
+
+        <!-- Header -->
+        <div class="relative z-10 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sulfur/20 to-violet/20 border border-white/15 flex items-center justify-center shrink-0 shadow-inner">
+              <span class="font-display font-extrabold text-base text-sulfur">₽</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-lg text-white leading-tight tracking-tight">Демо-кошелёк</h3>
+              <p class="text-[11px] text-muted mt-0.5 truncate">Мгновенное зачисление виртуальных средств</p>
+            </div>
+          </div>
+          <button data-close class="w-9 h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-slate-300 hover:text-white flex items-center justify-center shrink-0 transition">✕</button>
+        </div>
+
+        <!-- Платёжная система (демо) -->
+        <div class="relative z-10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-display font-bold uppercase tracking-[0.14em] text-muted">Платёжный шлюз</span>
+            <span class="text-[10px] font-semibold text-sulfur/90 px-2 py-0.5 rounded-full bg-sulfur/10 border border-sulfur/25">DEMO NODE</span>
+          </div>
+
+          <div id="walletPayMethods" class="grid grid-cols-2 gap-2.5">
+            <!-- СБП -->
+            <button type="button" data-pay-method="СБП" data-pay-demo="СБП · +7 (999) 000-00-00 · Мгновенно · 0%" class="pay-method-btn is-selected group relative overflow-hidden p-3 rounded-2xl bg-gradient-to-br from-sulfur/18 via-[#191f33] to-[#111524] border border-sulfur/65 shadow-[0_0_24px_-8px_rgba(212,248,51,0.45)] text-left transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-7 h-7 rounded-xl bg-sulfur/15 border border-sulfur/35 text-sulfur flex items-center justify-center text-xs font-bold shrink-0">⚡</span>
+                <span class="text-[10px] font-display font-bold px-1.5 py-0.5 rounded-md bg-sulfur/15 text-sulfur shrink-0">0%</span>
+              </div>
+              <div class="mt-2 font-display font-bold text-xs text-white truncate">СБП</div>
+              <div class="text-[10px] text-slate-400 truncate">Быстрый перевод</div>
+            </button>
+
+            <!-- Карта РФ -->
+            <button type="button" data-pay-method="Карта РФ" data-pay-demo="Карта · 2202 20•• •••• 4242 · 3DS / Instant" class="pay-method-btn group relative overflow-hidden p-3 rounded-2xl bg-gradient-to-br from-white/[0.04] via-[#161a2b] to-[#101320] hover:border-emerald/50 border border-white/[0.08] text-left transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-7 h-7 rounded-xl bg-emerald/15 border border-emerald/30 text-emerald flex items-center justify-center text-xs font-bold shrink-0">💳</span>
+                <span class="text-[10px] font-display font-bold px-1.5 py-0.5 rounded-md bg-emerald/15 text-emerald truncate max-w-[78px]">МИР · Visa</span>
+              </div>
+              <div class="mt-2 font-display font-bold text-xs text-white truncate">Карта РФ</div>
+              <div class="text-[10px] text-slate-400 truncate">Банковская карта</div>
+            </button>
+
+            <!-- SberPay -->
+            <button type="button" data-pay-method="SberPay" data-pay-demo="SberPay · +7 (999) •••-00-00 · QR / Pay Demo" class="pay-method-btn group relative overflow-hidden p-3 rounded-2xl bg-gradient-to-br from-white/[0.04] via-[#161a2b] to-[#101320] hover:border-emerald/50 border border-white/[0.08] text-left transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-7 h-7 rounded-xl bg-emerald/15 border border-emerald/30 text-emerald flex items-center justify-center shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-emerald shadow-[0_0_8px_#22c55e]"></span></span>
+                <span class="text-[10px] font-display font-bold px-1.5 py-0.5 rounded-md bg-emerald/15 text-emerald shrink-0">QR / Pay</span>
+              </div>
+              <div class="mt-2 font-display font-bold text-xs text-white truncate">SberPay</div>
+              <div class="text-[10px] text-slate-400 truncate">В 1 касание</div>
+            </button>
+
+            <!-- ЮMoney -->
+            <button type="button" data-pay-method="ЮMoney" data-pay-demo="ЮMoney · 4100118••••8910 · Мгновенно" class="pay-method-btn group relative overflow-hidden p-3 rounded-2xl bg-gradient-to-br from-white/[0.04] via-[#161a2b] to-[#101320] hover:border-violet/55 border border-white/[0.08] text-left transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-7 h-7 rounded-xl bg-violet/20 border border-violet/35 text-[#c4b5fd] flex items-center justify-center shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-[#a78bfa] shadow-[0_0_8px_#a78bfa]"></span></span>
+                <span class="text-[10px] font-display font-bold px-1.5 py-0.5 rounded-md bg-violet/20 text-[#c4b5fd] shrink-0">Instant</span>
+              </div>
+              <div class="mt-2 font-display font-bold text-xs text-white truncate">ЮMoney</div>
+              <div class="text-[10px] text-slate-400 truncate">E-кошелёк</div>
+            </button>
+
+            <!-- Крипто-кошелёк -->
+            <button type="button" data-pay-method="Крипто-кошелёк" data-pay-kind="crypto" data-pay-demo="TRC-20 · TSulf9xK...7mP2 · Комиссия 0%" class="pay-method-btn col-span-2 group relative overflow-hidden px-3.5 py-3 rounded-2xl bg-gradient-to-r from-sky/10 via-[#151b2e] to-violet/10 hover:border-sky/55 border border-white/[0.09] flex items-center justify-between gap-3 text-left transition">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-xl bg-sky/15 border border-sky/35 text-sky flex items-center justify-center font-display font-extrabold text-sm shrink-0">₮</span>
+                <div class="min-w-0">
+                  <div class="font-display font-bold text-xs text-white truncate">Крипто-кошелёк</div>
+                  <div class="text-[10px] text-slate-400 truncate">Перевод с выбором блокчейн-сети</div>
+                </div>
+              </div>
+              <span class="px-2 py-1 rounded-lg bg-sky/15 border border-sky/30 font-display font-bold text-[10px] text-sky shrink-0">USDT · TON</span>
+            </button>
+          </div>
+
+          <!-- Сеть крипто-кошелька -->
+          <div id="walletCryptoNetWrap" hidden class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-white/[0.03] border border-sky/25">
+            <span class="text-[11px] font-medium text-slate-400">Сеть:</span>
+            <div id="walletCryptoNets" class="flex items-center gap-1.5">
+              <button type="button" data-crypto-net="TRC-20" data-crypto-addr="TRC-20 · TSulf9xK...7mP2 · Комиссия 0%" class="crypto-net-btn px-2.5 py-1 rounded-lg bg-sky/20 border border-sky/60 text-[10px] font-display font-bold text-sky transition">TRC-20</button>
+              <button type="button" data-crypto-net="ERC-20" data-crypto-addr="ERC-20 · 0x742d...91aF · Instant Demo" class="crypto-net-btn px-2.5 py-1 rounded-lg bg-base/80 border border-white/10 text-[10px] font-display font-semibold text-slate-400 hover:text-white transition">ERC-20</button>
+              <button type="button" data-crypto-net="TON" data-crypto-addr="TON · UQDr8k...4vN1 · Fast Demo" class="crypto-net-btn px-2.5 py-1 rounded-lg bg-base/80 border border-white/10 text-[10px] font-display font-semibold text-slate-400 hover:text-white transition">TON</button>
+            </div>
+          </div>
+
+          <!-- Статус / реквизиты выбранного метода -->
+          <div id="walletPayDemoInfo" class="px-3.5 py-2.5 rounded-xl bg-base/90 border border-white/[0.08] text-[11px] text-slate-200 flex items-center justify-between gap-2 font-mono">
+            <span class="truncate">СБП · +7 (999) 000-00-00 · Мгновенно · 0%</span>
+            <span class="px-1.5 py-0.5 rounded bg-sulfur/15 text-sulfur font-display font-bold text-[9px] shrink-0">DEMO</span>
+          </div>
+        </div>
+
+        <!-- Быстрые демо-суммы -->
+        <div class="relative z-10 space-y-1.5">
+          <div class="text-[10px] font-display font-bold uppercase tracking-[0.14em] text-muted">Быстрый пресет</div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-topup="500" class="py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] font-display font-bold text-xs text-white transition">+500 ₽</button>
+            <button type="button" data-topup="1000" class="py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] font-display font-bold text-xs text-white transition">+1 000 ₽</button>
+            <button type="button" data-topup="5000" class="py-2 rounded-xl bg-sulfur/10 hover:bg-sulfur/20 border border-sulfur/30 font-display font-bold text-xs text-sulfur transition">+5 000 ₽</button>
+            <button type="button" data-topup="10000" class="py-2 rounded-xl bg-violet/15 hover:bg-violet/25 border border-violet/35 font-display font-bold text-xs text-[#c4b5fd] transition">+10 000 ₽</button>
+          </div>
+        </div>
+
+        <!-- Ручной ввод суммы и кнопка пополнения -->
+        <form id="walletCustomForm" class="relative z-10 space-y-2.5 pt-2 border-t border-white/[0.08]">
+          <label for="walletCustomAmt" class="block text-xs font-medium text-slate-300">Сумма пополнения, ₽</label>
+          <input id="walletCustomAmt" type="number" min="1" max="1000000" step="1" value="1500" placeholder="Например: 1500" class="w-full px-3.5 py-2.5 rounded-xl bg-base/95 border border-white/10 text-sm font-display font-bold text-white tabular-nums focus:outline-none focus:border-sulfur transition">
+          <button id="walletCustomTopupBtn" type="submit" class="w-full py-3 rounded-xl bg-sulfur hover:bg-[#e1ff57] text-base font-display font-extrabold text-xs sm:text-sm tracking-wide transition active:scale-95">
+            Пополнить демо баланс
+          </button>
+        </form>
+
+        <button id="resetBalBtn" type="button" class="relative z-10 w-full py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.07] text-xs font-semibold text-slate-400 hover:text-white transition">
+          Сбросить баланс до 1 000 ₽
+        </button>
       </div>
-      <p class="text-xs text-muted mb-4">Пополните виртуальный баланс для тестирования всех 16 игр SULFUR Originals.</p>
-      <div class="grid grid-cols-3 gap-2 mb-4">
-        <button data-topup="500" class="py-2.5 rounded-xl bg-panel hover:bg-panel2 b-subtle font-display font-bold text-sm text-white transition">+500 ₽</button>
-        <button data-topup="1000" class="py-2.5 rounded-xl bg-panel hover:bg-panel2 b-subtle font-display font-bold text-sm text-white transition">+1 000 ₽</button>
-        <button data-topup="5000" class="py-2.5 rounded-xl bg-panel hover:bg-panel2 b-subtle font-display font-bold text-sm text-sulfur transition">+5 000 ₽</button>
-      </div>
-      <button id="resetBalBtn" class="w-full py-2.5 rounded-xl bg-panel hover:bg-panel2 b-subtle text-xs font-semibold text-muted hover:text-white transition">Сбросить баланс до 1 000 ₽</button>
     </div>
   </dialog>
 
@@ -6136,7 +6246,7 @@
 
       // Modals close
       document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
-      document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+      document.querySelectorAll('dialog:not(#gameModal)').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
       // Wallet modal (authorized users only)
       $('gmLogin').addEventListener('click', () => openAuth('in'));
@@ -6152,14 +6262,80 @@
         }
         $('walletModal').showModal();
       });
-      document.querySelectorAll('[data-topup]').forEach(b => b.addEventListener('click', () => {
-        const amt = +b.dataset.topup;
-        bal += amt;
+      let selectedPayMethod = 'СБП';
+      let selectedPayKind = 'fiat';
+      let selectedCryptoNet = 'TRC-20';
+      let selectedCryptoAddr = 'Адрес TRC-20: TSulf9xK...7mP2 · Комиссия 0%';
+
+      function syncWalletPayUi(demoTextOverride = null) {
+        const isCrypto = selectedPayKind === 'crypto';
+        if ($('walletCryptoNetWrap')) $('walletCryptoNetWrap').hidden = !isCrypto;
+        const infoText = demoTextOverride || (isCrypto ? selectedCryptoAddr : '');
+        if ($('walletPayDemoInfo') && infoText) {
+          $('walletPayDemoInfo').innerHTML = `<span>${infoText}</span><span class="text-[10px] text-sulfur font-semibold shrink-0">DEMO</span>`;
+        }
+      }
+
+      document.querySelectorAll('[data-pay-method]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedPayKind = btn.dataset.payKind || 'fiat';
+          const baseMethod = btn.dataset.payMethod || 'СБП';
+          selectedPayMethod = selectedPayKind === 'crypto' ? `Крипто (${selectedCryptoNet})` : baseMethod;
+          document.querySelectorAll('[data-pay-method]').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-selected', active);
+            b.classList.toggle('border-sulfur/65', active);
+            b.classList.toggle('shadow-[0_0_24px_-8px_rgba(212,248,51,0.45)]', active);
+            b.classList.toggle('border-white/[0.08]', !active);
+          });
+          syncWalletPayUi(btn.dataset.payDemo || '');
+          SFX.click();
+        });
+      });
+
+      document.querySelectorAll('[data-crypto-net]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCryptoNet = btn.dataset.cryptoNet || 'TRC-20';
+          selectedCryptoAddr = btn.dataset.cryptoAddr || '';
+          if (selectedPayKind === 'crypto') {
+            selectedPayMethod = `Крипто (${selectedCryptoNet})`;
+          }
+          document.querySelectorAll('[data-crypto-net]').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-panel2', active);
+            b.classList.toggle('border-sky/60', active);
+            b.classList.toggle('text-sky', active);
+            b.classList.toggle('bg-base', !active);
+            b.classList.toggle('text-muted', !active);
+          });
+          syncWalletPayUi(selectedCryptoAddr);
+          SFX.click();
+        });
+      });
+
+      function applyWalletTopup(rawAmt) {
+        const amt = Math.round(Number(rawAmt));
+        if (!Number.isFinite(amt) || amt <= 0) {
+          showToast('Введите корректную сумму больше 0 ₽');
+          return;
+        }
+        bal = +(bal + amt).toFixed(2);
         updateBalanceUI();
-        logTx('topup', 'Пополнение демо-кошелька', amt, '+');
+        logTx('topup', `Пополнение (${selectedPayMethod})`, amt, '+');
         $('walletModal').close();
-        showToast(`Демо-баланс пополнен на +${fmt(amt)} ₽`);
+        showToast(`Баланс пополнен на +${fmt(amt)} ₽ через ${selectedPayMethod}`);
+      }
+
+      document.querySelectorAll('[data-topup]').forEach(b => b.addEventListener('click', () => {
+        applyWalletTopup(+b.dataset.topup);
       }));
+
+      if ($('walletCustomForm')) {
+        $('walletCustomForm').addEventListener('submit', e => {
+          e.preventDefault();
+          applyWalletTopup($('walletCustomAmt') ? $('walletCustomAmt').value : 0);
+        });
+      }
       $('resetBalBtn').addEventListener('click', () => {
         bal = 1000;
         updateBalanceUI();
