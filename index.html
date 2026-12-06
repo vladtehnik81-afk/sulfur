@@ -2897,6 +2897,101 @@
     /* Заголовки внутри карточек оставляем белыми */
     main h2 .text-white, .promo-card h2, #origSection h2 { -webkit-text-fill-color: #ffffff; color: #ffffff; background: none; }
 
+    /* ===== Заставка SULFUR: один раз за загрузку страницы ===== */
+    #introSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #07080c;
+      overflow: hidden;
+      cursor: pointer;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    #introSplash.is-out { opacity: 0; visibility: hidden; }
+    .intro-glow {
+      position: absolute;
+      width: 70vmax;
+      height: 70vmax;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 248, 51, .2), rgba(124, 92, 255, .12) 40%, transparent 68%);
+      animation: introGlow 1.6s cubic-bezier(.2, .8, .2, 1) both;
+    }
+    .intro-stack {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .intro-logo {
+      width: clamp(72px, 14vw, 128px);
+      height: auto;
+      border-radius: 22px;
+      object-fit: contain;
+      opacity: 0;
+      transform: scale(.7);
+      filter: drop-shadow(0 0 24px rgba(212, 248, 51, .45));
+      animation: introLogo .9s cubic-bezier(.2, .8, .2, 1) .05s forwards;
+    }
+    @keyframes introLogo {
+      from { opacity: 0; transform: scale(.7); }
+      to   { opacity: 1; transform: none; }
+    }
+    .intro-line {
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #d4f833, transparent);
+      box-shadow: 0 0 18px rgba(212, 248, 51, .9);
+      animation: introLine .9s .15s cubic-bezier(.6, 0, .2, 1) forwards;
+    }
+    .intro-word {
+      margin-top: 22px;
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(34px, 8vw, 84px);
+      letter-spacing: .28em;
+      padding-left: .28em;
+      color: #ffffff;
+      text-shadow: 0 0 30px rgba(212, 248, 51, .45);
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(8px);
+      animation: introWord 1s .7s cubic-bezier(.2, .8, .2, 1) forwards;
+    }
+    @keyframes introGlow {
+      from { opacity: 0; transform: scale(.6); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes introLine {
+      to { width: min(40vw, 320px); }
+    }
+    @keyframes introWord {
+      to { opacity: 1; filter: blur(0); transform: none; }
+    }
+
+    /* ===== Световой курсор: мягкое свечение за мышью ===== */
+    #lightCursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 380px;
+      height: 380px;
+      margin: -190px 0 0 -190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 248, 51, .1), rgba(124, 92, 255, .07) 40%, transparent 70%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+    #lightCursor.is-on { opacity: 1; }
+    @media (pointer: coarse) {
+      #lightCursor { display: none; }
+    }
+
     /* Unified Cyber-Glass Tag Capsule on Game Covers */
     .orig-tag-capsule {
       --cap-rgb: 212, 248, 51;
@@ -2961,6 +3056,16 @@
   </style>
 </head>
 <body class="min-h-screen flex bg-base text-slate-100 antialiased selection:bg-sulfur selection:text-base">
+<div id="introSplash" aria-hidden="true">
+  <div class="intro-glow"></div>
+  <div class="intro-stack">
+    <img class="intro-logo" src="logo.png" alt="SULFUR" onerror="this.remove()">
+    <div class="intro-line"></div>
+    <div class="intro-word">SULFUR</div>
+  </div>
+</div>
+<div id="lightCursor" aria-hidden="true"></div>
+
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="gmFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dff96"/><stop offset=".55" stop-color="#2ee85a"/><stop offset="1" stop-color="#12b83a"/></linearGradient>
@@ -11054,5 +11159,44 @@
       initSfxUi();
     })();
   </script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Заставка: показываем один раз за загрузку страницы, закрывается кликом или по таймеру
+  const splash = document.getElementById('introSplash');
+  if (splash) {
+    if (reduce) {
+      splash.remove();
+    } else {
+      const close = () => {
+        if (splash.classList.contains('is-out')) return;
+        splash.classList.add('is-out');
+        setTimeout(() => splash.remove(), 650);
+      };
+      splash.addEventListener('click', close);
+      setTimeout(close, 2600);
+    }
+  }
+
+  // Световой курсор: плавно догоняет мышь, только на устройствах с мышью
+  const lc = document.getElementById('lightCursor');
+  if (lc && !reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let tx = 0, ty = 0, x = 0, y = 0, raf = null;
+    const loop = () => {
+      x += (tx - x) * 0.18;
+      y += (ty - y) * 0.18;
+      lc.style.transform = `translate(${x}px, ${y}px)`;
+      raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.5) ? requestAnimationFrame(loop) : null;
+    };
+    addEventListener('pointermove', e => {
+      tx = e.clientX; ty = e.clientY;
+      lc.classList.add('is-on');
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => lc.classList.remove('is-on'));
+  }
+})();
+</script>
 </body>
 </html>
